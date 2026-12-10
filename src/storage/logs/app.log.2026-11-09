@@ -1,0 +1,10 @@
+[2m2026-11-09T23:04:45.184530Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-09T23:05:34.685566Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-09T23:05:40.941934Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-09T23:08:27.506732Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-09T23:11:40.159699Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-09T23:11:59.452183Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-09T23:13:29.267980Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-09T23:13:31.621513Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-09T23:15:40.284882Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-09T23:15:47.735085Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com

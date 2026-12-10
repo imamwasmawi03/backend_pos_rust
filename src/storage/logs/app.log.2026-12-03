@@ -1,0 +1,127 @@
+[2m2026-12-03T04:32:49.931370Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-03T04:32:56.778776Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-03T04:40:04.378941Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-03T04:40:11.011328Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-03T04:43:59.531679Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-03T04:44:03.288114Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-03T04:44:06.852074Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-03T04:44:14.837024Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-03T04:53:25.419447Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-03T04:53:52.372814Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-03T04:53:56.238256Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-03T04:54:26.737035Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-03T04:54:31.333690Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-03T04:59:01.400645Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-03T04:59:40.447472Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-03T05:02:27.656572Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-03T05:02:56.269762Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-03T05:03:24.171489Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: officialimam03@gmail.com
+[2m2026-12-03T05:13:18.213445Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-03T05:13:38.878924Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-03T05:14:00.950472Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-03T05:14:02.743711Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:14:50.557550Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:16:25.894376Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:17:00.623153Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:20:13.646721Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-03T05:20:21.199764Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-03T05:20:43.690827Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: officialimam03@gmail.com
+[2m2026-12-03T05:21:03.829860Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-03T05:21:22.382527Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-03T05:21:41.363327Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-03T05:21:44.973308Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:22:44.821604Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-03T05:22:53.845663Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-03T05:23:03.539933Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-03T05:23:11.341318Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:23:35.960305Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: officialimam03@gmail.com
+[2m2026-12-03T05:23:59.591494Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:24:07.753065Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T05:29:34.768271Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-03T05:32:00.098101Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-03T05:32:12.477074Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-03T05:34:56.109278Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:34:56.492781Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:40:53.825224Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-03T05:41:02.463891Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:46:10.215658Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-03T05:46:33.672627Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🚨 Refresh token reuse detected for user: guest040310@gmail.com. Revoking all sessions.
+[2m2026-12-03T05:46:52.880318Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❗ Revoked refresh token presented for user: guest040310@gmail.com
+[2m2026-12-03T05:51:45.938310Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-03T05:52:00.213531Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-03T05:52:20.976926Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:52:23.743295Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:52:25.971078Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T05:56:24.473646Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:00:23.859910Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-03T06:00:42.846652Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-03T06:01:00.752753Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-03T06:01:20.445958Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: ResponseError: unknown command 'PING', with args beginning with: 
+[2m2026-12-03T06:01:35.248635Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: ResponseError: unknown command 'PING', with args beginning with: 
+[2m2026-12-03T06:01:54.371929Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: ResponseError: unknown command 'PING', with args beginning with: 
+[2m2026-12-03T06:01:56.595745Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: ResponseError: unknown command 'PING', with args beginning with: 
+[2m2026-12-03T06:02:06.075193Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-03T06:02:44.355077Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: officialimam03@gmail.com
+[2m2026-12-03T06:03:32.849036Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-03T06:03:43.026032Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-03T06:07:05.250551Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:07:05.284090Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:07:27.759777Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:07:27.993679Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:07:31.212429Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:07:31.283249Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:07:33.677382Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:07:34.323432Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:07:39.163177Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:07:39.463626Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:08:01.419801Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:08:01.578486Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:19:00.791338Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:20:49.553711Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:20:49.971753Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:21:08.088514Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:21:14.726703Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:21:14.813650Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:21:18.989761Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:21:19.212628Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:21:21.815322Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:21:22.734659Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:22:07.041619Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:31:51.915737Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:32:47.753423Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:32:56.916841Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:39:30.077173Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T06:39:53.125218Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T06:39:53.200911Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T07:23:15.112432Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T07:25:32.161433Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-03T07:25:37.050233Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-03T07:25:59.848979Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: officialimam03@gmail.com
+[2m2026-12-03T07:26:46.840201Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-03T07:27:00.599646Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-03T07:27:04.294403Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-03T07:27:08.531132Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-03T07:27:40.555292Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T07:35:02.585174Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T07:35:03.752608Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T07:51:57.346721Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-03T07:53:06.823999Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-03T07:53:20.331397Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: officialimam03@gmail.com
+[2m2026-12-03T07:53:33.863980Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-03T07:53:47.532983Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-03T07:53:53.238429Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T07:56:26.013840Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T08:02:21.738126Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-03T08:02:30.038492Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-03T08:02:46.776935Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-03T08:02:54.253650Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: ResponseError: unknown command 'PING', with args beginning with: 
+[2m2026-12-03T08:03:21.756308Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T08:03:59.164132Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-03T08:04:44.950553Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: broken pipe
+[2m2026-12-03T08:08:13.323891Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-03T08:08:32.570374Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-03T08:14:11.397592Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-03T08:14:45.178328Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-03T08:15:06.025565Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-03T08:15:38.097583Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-03T08:15:55.965153Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out

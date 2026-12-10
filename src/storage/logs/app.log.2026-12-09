@@ -1,0 +1,33 @@
+[2m2026-12-09T01:43:47.693160Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-09T01:43:52.972052Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m WhatsApp manager siap (db: ./storage/whatsapp/whatsapp.db)
+[2m2026-12-09T01:43:58.110557Z[0m [33m WARN[0m [2mbackend_pos_rust::services::queue[0m[2m:[0m RabbitMQ tidak tersedia (rabbitmq connect: IO error: No connection could be made because the target machine actively refused it. (os error 10061)); memakai antrean in-process
+[2m2026-12-09T01:43:58.110658Z[0m [32m INFO[0m [2mbackend_pos_rust::services::queue[0m[2m:[0m Antrean WhatsApp memakai in-process fallback
+[2m2026-12-09T01:44:29.176744Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-09T01:44:50.820080Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-09T01:45:46.426865Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-09T01:46:05.806635Z[0m [32m INFO[0m [2mbackend_pos_rust::services::database_backup_service[0m[2m:[0m Database backup created [3mactor_id[0m[2m=[0m17 [3mactor_email[0m[2m=[0mguest040310@gmail.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261209_014604_451ea4d0.dump [3msize_bytes[0m[2m=[0m322804
+[2m2026-12-09T01:46:12.338143Z[0m [32m INFO[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup downloaded [3mactor_id[0m[2m=[0m17 [3mactor_email[0m[2m=[0mguest040310@gmail.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261209_014604_451ea4d0.dump
+[2m2026-12-09T01:46:37.058335Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Worker sesi 22 berhenti sendiri: Completed(ShutdownRequested)
+[2m2026-12-09T01:46:37.058660Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Runtime sesi 22 dilepas
+[2m2026-12-09T01:46:37.102886Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Worker sesi 7 berhenti sendiri: Completed(ShutdownRequested)
+[2m2026-12-09T01:46:37.102999Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Runtime sesi 7 dilepas
+[2m2026-12-09T01:46:37.118508Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Worker sesi 8 berhenti sendiri: Completed(ShutdownRequested)
+[2m2026-12-09T01:46:37.118605Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Runtime sesi 8 dilepas
+[2m2026-12-09T01:46:37.133634Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Worker sesi 21 berhenti sendiri: Completed(ShutdownRequested)
+[2m2026-12-09T01:46:37.133734Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Runtime sesi 21 dilepas
+[2m2026-12-09T01:46:37.149714Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Worker sesi 18 berhenti sendiri: Completed(ShutdownRequested)
+[2m2026-12-09T01:46:37.149847Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Runtime sesi 18 dilepas
+[2m2026-12-09T01:46:37.149973Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Worker sesi 14 berhenti sendiri: Completed(ShutdownRequested)
+[2m2026-12-09T01:46:37.150021Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Runtime sesi 14 dilepas
+[2m2026-12-09T01:46:37.195765Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Worker sesi 17 berhenti sendiri: Completed(ShutdownRequested)
+[2m2026-12-09T01:46:37.195856Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Runtime sesi 17 dilepas
+[2m2026-12-09T01:46:37.371740Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Worker sesi 13 berhenti sendiri: Completed(ShutdownRequested)
+[2m2026-12-09T01:46:37.371828Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Runtime sesi 13 dilepas
+[2m2026-12-09T15:57:18.467585Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-09T15:57:22.071731Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m WhatsApp manager siap (db: ./storage/whatsapp/whatsapp.db)
+[2m2026-12-09T16:04:22.169078Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-09T16:04:24.491749Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m WhatsApp manager siap (db: ./storage/whatsapp/whatsapp.db)
+[2m2026-12-09T16:04:59.475752Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-09T16:05:00.231024Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m WhatsApp manager siap (db: ./storage/whatsapp/whatsapp.db)
+[2m2026-12-09T16:05:02.270406Z[0m [33m WARN[0m [2mbackend_pos_rust::services::queue[0m[2m:[0m RabbitMQ tidak tersedia (rabbitmq connect: IO error: No connection could be made because the target machine actively refused it. (os error 10061)); memakai antrean in-process
+[2m2026-12-09T16:05:02.270651Z[0m [32m INFO[0m [2mbackend_pos_rust::services::queue[0m[2m:[0m Antrean WhatsApp memakai in-process fallback

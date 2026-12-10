@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Email Kasirin</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e8f0fe;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 30px auto;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 51, 102, 0.2);
+      overflow: hidden;
+    }
+
+    .header {
+      background-color: #003366;
+      color: #ffffff;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .header img {
+      height: 70px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .content {
+      padding: 30px;
+      color: #333333;
+    }
+
+    .content h2 {
+      color: #003366;
+      font-size: 22px;
+    }
+
+    .content p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .cta-buttons {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    a.button {
+      background-color: #007bff;
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      margin: 10px;
+      display: inline-block;
+      font-weight: bold;
+    }
+
+    a.button.secondary {
+      background-color: #28a745;
+    }
+
+    .info-box {
+      background-color: #f1f9ff;
+      padding: 20px;
+      border-left: 5px solid #007bff;
+      margin-top: 30px;
+      border-radius: 6px;
+    }
+
+    .footer {
+      background-color: #003366;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    @media only screen and (max-width: 600px) {
+      .content, .footer {
+        padding: 20px;
+      }
+
+      a.button {
+        width: 100%;
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <!-- <img src="https://kasirin.id/assets/images/logo/kasirin_logo_blue.svg" alt="Logo Kasirin" /> -->
+      <h1>Aplikasi Kasirin</h1>
+    </div>
+    <div class="content">
+      <h2>Halo {{ name }} 👋</h2>
+      <p>
+        Terima kasih telah mendaftar di <strong>Aplikasi trixora</strong>! Email ini merupakan konfirmasi pendaftaran kamu ke sistem Kasirin untuk memudahkan pengelolaan kasir dan penjualan usaha kamu.
+      </p>
+      <p>
+        Mulai sekarang, kamu bisa mengakses fitur lengkap trixora untuk membantu menjalankan bisnis dengan lebih efisien dan praktis.
+      </p>
+
+      <div class="cta-buttons">
+        <a href="https://trixora.id" class="button">🌐 Kunjungi Website trixora</a>
+        <a href="https://trixora.id/register" class="button secondary">📝 Lengkapi Pendaftaran</a>
+      </div>
+
+      <div class="info-box">
+        <h3>Kontak Kami 📞</h3>
+        <p>Email: <a href="mailto:support@trixora.id">support@trixora.id</a><br>
+        Telepon: 021-5083-8399<br>
+        Website: <a href="https://trixora.id">https://trixora.id</a></p>
+      </div>
+    </div>
+    <div class="footer">
+      © 2025 trixora — Solusi Kasir Digital<br>
+      Email ini dikirim otomatis, harap tidak membalas langsung.
+    </div>
+  </div>
+</body>
+</html>

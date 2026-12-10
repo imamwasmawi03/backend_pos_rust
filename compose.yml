@@ -1,0 +1,104 @@
+# Satu stack: PostgreSQL + Redis + aplikasi Trixora POS (+ migrasi otomatis).
+#
+# Pemakaian:
+#   1. Pastikan file `.env` ada (dipakai Compose untuk interpolasi & env_file).
+#   2. docker compose up -d --build
+#   3. Buka http://localhost:3030  (Swagger: http://localhost:3030/swagger-ui/)
+#
+# Catatan:
+# - Port aplikasi di-hardcode 3030 di `src/main.rs`, jadi mapping-nya 3030:3030.
+# - Password di DATABASE_URL harus URL-safe. Jika memakai karakter khusus,
+#   percent-encode (contoh `@` -> `%40`, `#` -> `%23`).
+
+name: trixora-pos
+
+services:
+  # ==================== DATABASE ====================
+  db:
+    image: postgres:15-alpine
+    container_name: trixora_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-trixora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trixora_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-db_pos_trixora}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-trixora} -d ${POSTGRES_DB:-db_pos_trixora}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    # Buka hanya bila perlu akses DB dari host (mis. DBeaver/psql lokal).
+    # ports:
+    #   - "5432:5432"
+
+  # ==================== REDIS ====================
+  redis:
+    image: redis:7-alpine
+    container_name: trixora_redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # ==================== MIGRASI ====================
+  # Menjalankan `migration up` sekali sebelum aplikasi start.
+  # Exit code 0 = sukses, lalu container ini berhenti.
+  migrate:
+    build: .
+    image: trixora-pos-api:latest
+    container_name: trixora_migrate
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-trixora}:${POSTGRES_PASSWORD:-trixora_pass}@db:5432/${POSTGRES_DB:-db_pos_trixora}
+      DATABASE_SCHEMA: ${DATABASE_SCHEMA:-public}
+    command: ["./migration", "up"]
+
+  # ==================== APLIKASI ====================
+  app:
+    build: .
+    image: trixora-pos-api:latest
+    container_name: trixora_app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "3030:3030"
+    # Semua variabel di .env ikut masuk ke container (SMTP, JWT, CORS, dll).
+    env_file:
+      - .env
+    environment:
+      # Nilai di bawah menimpa isi .env karena harus menunjuk ke service Compose.
+      DATABASE_URL: postgres://${POSTGRES_USER:-trixora}:${POSTGRES_PASSWORD:-trixora_pass}@db:5432/${POSTGRES_DB:-db_pos_trixora}
+      DATABASE_SCHEMA: ${DATABASE_SCHEMA:-public}
+      REDIS_URL: redis://redis:6379
+      DATABASE_BACKUP_DIR: /app/storage/backups/database
+      APP_ENV: ${APP_ENV:-production}
+    volumes:
+      # Gambar produk yang diupload (dilayani dari /uploads/...).
+      - uploads:/app/public/uploads
+      # Log harian (src/storage/logs).
+      - logs:/app/src/storage
+      # Hasil backup database (pg_dump).
+      - backups:/app/storage
+
+volumes:
+  pg_data:
+  redis_data:
+  uploads:
+  logs:
+  backups:

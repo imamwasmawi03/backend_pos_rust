@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kode OTP Login</title>
+  </head>
+  <body style="font-family: Arial, sans-serif; color: #222; line-height: 1.6;">
+    <h2>Kode OTP Login Trixora</h2>
+    <p>Halo {{ name }},</p>
+    <p>
+      Kami menerima permintaan masuk ke akun Trixora Anda. Gunakan kode OTP
+      berikut untuk menyelesaikan proses login:
+    </p>
+    <p
+      style="font-size: 32px; font-weight: bold; letter-spacing: 8px; padding: 16px 24px; background: #f3f4f6; border-radius: 8px; display: inline-block;"
+    >
+      {{ otp }}
+    </p>
+    <p>Kode ini berlaku selama {{ ttl_minutes }} menit dan hanya bisa dipakai sekali.</p>
+    <p>
+      Demi keamanan, jangan bagikan kode ini kepada siapa pun. Jika Anda tidak
+      merasa mencoba login, abaikan email ini dan segera ganti password akun
+      Anda.
+    </p>
+    <p>Terima kasih,<br /><strong>Trixora</strong></p>
+  </body>
+</html>

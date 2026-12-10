@@ -1,0 +1,25 @@
+target/
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+
+.vscode/
+.idea/
+
+# Log, backup, dan data lokal tidak perlu masuk image.
+storage/
+*.log
+clippy_out.txt
+server_err.log
+server_run.log
+
+# Upload lokal tidak ikut dibangun (dibuat ulang di image & di-mount volume).
+public/uploads/
+
+# Test tidak diperlukan untuk build runtime.
+tests/
+
+# AI Models
+/public/models/*.onnx*

@@ -1,0 +1,114 @@
+[2m2026-10-23T02:06:15.636169Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T02:07:52.423928Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T02:16:36.520408Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T02:22:34.840545Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T02:24:49.144755Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T02:26:13.960318Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T02:27:53.989082Z[0m [33m WARN[0m [2mbackend_rust::repositories::user[0m[2m:[0m ⚠️ Gagal menyimpan ke Redis: timed out
+[2m2026-10-23T02:40:48.347950Z[0m [33m WARN[0m [2mbackend_rust::repositories::user[0m[2m:[0m ⚠️ Gagal menyimpan ke Redis: broken pipe
+[2m2026-10-23T03:15:25.031456Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T03:18:14.939949Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T03:29:06.136735Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T03:30:00.134130Z[0m [33m WARN[0m [2mbackend_rust::services::user_service[0m[2m:[0m ⚠️ Gagal menyimpan ke Redis: ResponseError: unknown command 'SET', with args beginning with: 'userList' '[{"id":6,"name":"Imam Wasmawi","email":"imam@example.com","role":"ADMIN"},{"id":7,"name":"Budi Santoso","email":"budi' 
+[2m2026-10-23T03:30:33.200607Z[0m [33m WARN[0m [2mbackend_rust::services::user_service[0m[2m:[0m ⚠️ Gagal menyimpan ke Redis: ResponseError: unknown command 'SET', with args beginning with: 'userList' '[{"id":6,"name":"Imam Wasmawi","email":"imam@example.com","role":"ADMIN"},{"id":7,"name":"Budi Santoso","email":"budi' 
+[2m2026-10-23T03:30:53.980869Z[0m [33m WARN[0m [2mbackend_rust::services::user_service[0m[2m:[0m ⚠️ Gagal menyimpan ke Redis: ResponseError: unknown command 'SET', with args beginning with: 'userList' '[{"id":6,"name":"Imam Wasmawi","email":"imam@example.com","role":"ADMIN"},{"id":7,"name":"Budi Santoso","email":"budi' 
+[2m2026-10-23T03:32:34.935873Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T03:32:47.452957Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T08:33:16.821998Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T08:34:18.118816Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T08:39:31.774079Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T08:40:35.283784Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: joko@gmail.com
+[2m2026-10-23T08:41:47.992918Z[0m [31mERROR[0m [2mbackend_rust::handlers::user_handlers[0m[2m:[0m ❌ Create User failed: Internal("Type Error: Missing value for column 'status'")
+[2m2026-10-23T08:59:37.913685Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T09:00:34.033690Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T09:18:53.993718Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T09:21:59.391206Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T09:26:28.429636Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T09:28:35.695426Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T09:29:35.869779Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T09:32:42.868720Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T09:43:17.179246Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T09:50:30.677375Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T09:54:47.357066Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T09:55:44.650072Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:04:05.668530Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:08:01.609376Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:08:39.290980Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T10:09:25.771193Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T10:09:27.046978Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T10:11:33.044363Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:12:06.998098Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T10:12:43.936819Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:13:08.983389Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header api_key kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T10:14:59.480233Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:15:25.791537Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T10:18:11.448673Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:19:05.904154Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T10:21:47.517369Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:23:23.169196Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:29:17.026597Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:29:23.069755Z[0m [31mERROR[0m [2mbackend_rust::handlers::auth_handlers[0m[2m:[0m 🔥 Auth internal error: Type Error: Missing value for column 'status'
+[2m2026-10-23T10:29:39.691798Z[0m [31mERROR[0m [2mbackend_rust::handlers::auth_handlers[0m[2m:[0m 🔥 Auth internal error: Type Error: Missing value for column 'status'
+[2m2026-10-23T10:30:37.329020Z[0m [31mERROR[0m [2mbackend_rust::handlers::auth_handlers[0m[2m:[0m 🔥 Auth internal error: Type Error: Missing value for column 'status'
+[2m2026-10-23T10:32:37.381446Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: joko@gmail.com
+[2m2026-10-23T10:33:18.950687Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-23T10:34:16.537465Z[0m [33m WARN[0m [2mbackend_rust::services::user_service[0m[2m:[0m ⚠️ Gagal menyimpan ke Redis: timed out
+[2m2026-10-23T10:35:22.790294Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:46:07.791506Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T10:48:38.778422Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:49:32.884963Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T10:52:09.922602Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:52:32.859342Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:52:37.261863Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:52:37.866589Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:52:38.333800Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:52:38.628996Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:52:38.876045Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:52:39.086418Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:52:39.285284Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:52:39.463254Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:52:39.657601Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:52:39.841025Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:52:49.220682Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/refresh-token
+[2m2026-10-23T10:53:02.628172Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization/x-api-key kosong: POST /api/web/auth/login
+[2m2026-10-23T10:53:54.312641Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:54:07.563468Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T10:55:07.613609Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:58:37.036646Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T10:58:47.829564Z[0m [33m WARN[0m [2mbackend_rust::handlers::auth_handlers[0m[2m:[0m ⚠️ Validation failed for email: string. Errors: ValidationErrors({"email": Field([ValidationError { code: "email", message: Some("Email tidak valid"), params: {"value": String("string")} }])})
+[2m2026-10-23T10:59:33.530401Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/logout
+[2m2026-10-23T10:59:53.447635Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/logout
+[2m2026-10-23T11:00:40.020569Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T11:01:24.534626Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T11:01:28.702238Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T11:01:29.473956Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T11:01:30.042022Z[0m [33m WARN[0m [2mbackend_rust::config::api_key[0m[2m:[0m [api_key] header Authorization kosong/invalid: POST /api/web/auth/login
+[2m2026-10-23T11:02:28.993458Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T11:15:19.137534Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T11:18:12.834020Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T11:19:16.465165Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-23T11:19:45.461078Z[0m [32m INFO[0m [2mbackend_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m122024 [3mcompressed_size[0m[2m=[0m157760
+[2m2026-10-23T11:19:45.461957Z[0m [33m WARN[0m [2mbackend_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-10-23T11:19:45.462045Z[0m [32m INFO[0m [2mbackend_rust::handlers::face_spoofing_handlers[0m[2m:[0m File berhasil diupload [3msaved_filename[0m[2m=[0m"f5807b2a-b922-447f-9850-b248b296170d.jpg"
+[2m2026-10-23T11:19:47.481836Z[0m [32m INFO[0m [2mbackend_rust::helpers::spoof[0m[2m:[0m AntiSpoof ensemble (1 model): p_real=0.2748 p_spoof=0.7252 → SPOOF
+[2m2026-10-23T11:19:47.482689Z[0m [32m INFO[0m [2mbackend_rust::handlers::face_spoofing_handlers[0m[2m:[0m Anti-spoof layer: SPOOF [3mis_real[0m[2m=[0mfalse [3mdetail[0m[2m=[0m"SPOOF DETECTED [anti-spoof/model] — OK (p_real: 0.2748 | votes: 0/5 | lap: 1401.23 | noise: 8.21 | moire: 1.1655 | sat: 55.65 | glare: 0.0000 | file: f5807b2a-b922-447f-9850-b248b296170d.jpg)"
+[2m2026-10-23T11:19:58.181840Z[0m [32m INFO[0m [2mbackend_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m19454 [3mcompressed_size[0m[2m=[0m28905
+[2m2026-10-23T11:19:58.183006Z[0m [33m WARN[0m [2mbackend_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-10-23T11:19:58.183127Z[0m [32m INFO[0m [2mbackend_rust::handlers::face_spoofing_handlers[0m[2m:[0m File berhasil diupload [3msaved_filename[0m[2m=[0m"78686d93-a7d2-45d2-ac0a-bc790f53f469.jpg"
+[2m2026-10-23T11:19:58.933825Z[0m [32m INFO[0m [2mbackend_rust::helpers::spoof[0m[2m:[0m AntiSpoof ensemble (1 model): p_real=0.8667 p_spoof=0.1333 → REAL
+[2m2026-10-23T11:19:58.934111Z[0m [32m INFO[0m [2mbackend_rust::handlers::face_spoofing_handlers[0m[2m:[0m Anti-spoof layer: REAL (p_real=0.8667) — lanjut ke combined_liveness
+[2m2026-10-23T11:19:59.449768Z[0m [32m INFO[0m [2mbackend_rust::helpers::spoof[0m[2m:[0m Screen detection [3mscreen_frame[0m[2m=[0mfalse [3mbezel_sides[0m[2m=[0m1 [3mscreen_fft[0m[2m=[0mNone
+[2m2026-10-23T11:19:59.449822Z[0m [32m INFO[0m [2mbackend_rust::helpers::spoof[0m[2m:[0m Liveness analysis detail [3mmodel_score[0m[2m=[0m0.6585987210273743 [3mtexture_var[0m[2m=[0m6414.98193359375 [3mglare_ratio[0m[2m=[0m0.5934857130050659 [3mmoire_ratio[0m[2m=[0m0.11623213440179825 [3mlap_var[0m[2m=[0m2960.275146484375 [3mchannel_corr[0m[2m=[0m0.9655873775482178 [3mchroma_aber[0m[2m=[0m12.865653038024902 [3msat_uni[0m[2m=[0m0.07044250518083572 [3mbg_uni[0m[2m=[0m21758.673828125 [3mlighting_sym[0m[2m=[0m29.634136199951172 [3mnoise_lvl[0m[2m=[0m4.716917991638184 [3mface_bg_con[0m[2m=[0m60.0 [3mbg_noise[0m[2m=[0m0.2720397710800171 [3mdark_bg[0m[2m=[0m0.10738686472177505 [3msky_bg[0m[2m=[0m0.0 [3mskin_smooth[0m[2m=[0m0.29129013419151306
+[2m2026-10-23T11:19:59.450464Z[0m [32m INFO[0m [2mbackend_rust::handlers::face_spoofing_handlers[0m[2m:[0m Liveness check selesai [3mreport.final_score[0m[2m=[0m0.0 [3mreport.is_real[0m[2m=[0mfalse [3mreject_reason[0m[2m=[0mSome("glare layar terdeteksi")
+[2m2026-10-23T11:19:59.450523Z[0m [32m INFO[0m [2mbackend_rust::handlers::face_spoofing_handlers[0m[2m:[0m Liveness detail [3mdetail[0m[2m=[0m"SPOOF DETECTED — glare layar terdeteksi (final: 0.0000 | model: 0.6586 | file: 78686d93-a7d2-45d2-ac0a-bc790f53f469.jpg)"
+[2m2026-10-23T11:22:51.988840Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T11:31:20.924752Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T11:33:26.786042Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T11:33:57.738944Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-23T11:34:16.260441Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-10-23T11:36:55.779070Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T11:37:35.994623Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T11:37:51.591864Z[0m [31mERROR[0m [2mbackend_rust::handlers::email_handlers[0m[2m:[0m Email send failed: "Failed to send email: transient error (450): Relay failed: Custom sender domain ownership not verified"
+[2m2026-10-23T11:38:44.510830Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-23T11:39:20.746778Z[0m [31mERROR[0m [2mbackend_rust::handlers::email_handlers[0m[2m:[0m Email send failed: "Failed to send email: transient error (450): Relay failed: Custom sender domain ownership not verified"
+[2m2026-10-23T23:37:07.300942Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful

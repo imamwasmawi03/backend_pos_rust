@@ -1,0 +1,111 @@
+[2m2026-10-30T00:05:18.951955Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T00:10:32.706643Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T00:13:14.890089Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T00:13:19.624773Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T00:13:56.332492Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T00:14:00.238279Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T01:06:38.780757Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T01:10:28.853076Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T01:10:38.151482Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T01:10:45.254461Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T01:20:08.554892Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T01:37:13.661100Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T02:01:58.670266Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T02:17:59.474140Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T02:26:18.724758Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T02:26:21.312761Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T02:43:40.161437Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T02:59:06.527150Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T02:59:10.257991Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T03:37:17.711253Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T03:37:25.523593Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T03:47:21.805207Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T03:53:45.232991Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T03:59:16.426388Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T03:59:26.216892Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T04:18:06.061114Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T04:18:09.179361Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T04:24:45.751559Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T04:26:52.452582Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T04:26:55.702166Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T04:34:37.673998Z[0m [31mERROR[0m [2mbackend_rust::services::employee_service[0m[2m:[0m Create employee failed: "Query Error: error returned from database: duplicate key value violates unique constraint \"employees_pkey\" at line 673"
+[2m2026-10-30T04:34:37.674158Z[0m [31mERROR[0m [2mbackend_rust::handlers::employee_handlers[0m[2m:[0m Create employee failed: Internal("Failed to create employee: Query Error: error returned from database: duplicate key value violates unique constraint \"employees_pkey\" at line 673")
+[2m2026-10-30T04:35:43.124847Z[0m [31mERROR[0m [2mbackend_rust::services::employee_service[0m[2m:[0m Create employee failed: "Query Error: error returned from database: duplicate key value violates unique constraint \"employees_user_id_key\" at line 673"
+[2m2026-10-30T04:35:43.124965Z[0m [31mERROR[0m [2mbackend_rust::handlers::employee_handlers[0m[2m:[0m Create employee failed: Internal("Failed to create employee: Query Error: error returned from database: duplicate key value violates unique constraint \"employees_user_id_key\" at line 673")
+[2m2026-10-30T04:37:43.774098Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T04:38:59.513820Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T04:40:45.317448Z[0m [33m WARN[0m [2mbackend_rust::services::user_service[0m[2m:[0m ⚠️ Gagal menyimpan ke Redis: timed out
+[2m2026-10-30T18:25:30.676122Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T18:28:28.253385Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T18:31:01.479559Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T18:47:43.598141Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T18:47:51.367151Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T18:48:34.052925Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T18:48:37.817004Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T18:51:39.436117Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T18:54:52.651570Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T19:11:00.266866Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T19:11:03.106163Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T19:28:06.095724Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T19:29:28.258790Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T19:35:29.697390Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T19:54:16.118962Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T19:55:53.815846Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T19:56:47.514451Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T19:57:32.139373Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T20:06:58.857366Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T20:07:31.169231Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T20:07:43.481107Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T20:09:47.833144Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T20:09:51.874755Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T20:13:59.546451Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T20:15:09.913155Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T20:15:12.702733Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T20:25:03.882908Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T20:25:06.687458Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T20:25:27.944691Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T20:25:36.025674Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T20:28:52.747208Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T20:28:56.423486Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T20:46:13.734626Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T21:11:36.526957Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T21:13:13.919577Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T21:14:06.268735Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T21:15:28.185202Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T21:15:32.702421Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T21:16:22.048475Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T21:16:25.243482Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T21:16:57.183386Z[0m [33m WARN[0m [2mbackend_rust::services::user_service[0m[2m:[0m ⚠️ Gagal menyimpan ke Redis: timed out
+[2m2026-10-30T21:21:39.056531Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T21:21:40.942318Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T21:25:06.426250Z[0m [31mERROR[0m [2mbackend_rust::services::employee_service[0m[2m:[0m Create employee failed: "Query Error: error occurred while decoding column \"store_id\": mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`"
+[2m2026-10-30T21:25:06.426378Z[0m [31mERROR[0m [2mbackend_rust::handlers::employee_handlers[0m[2m:[0m Create employee failed: Internal("Failed to create employee: Query Error: error occurred while decoding column \"store_id\": mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`")
+[2m2026-10-30T21:25:17.528398Z[0m [31mERROR[0m [2mbackend_rust::services::employee_service[0m[2m:[0m Create employee failed: "Query Error: error occurred while decoding column \"store_id\": mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`"
+[2m2026-10-30T21:25:17.528535Z[0m [31mERROR[0m [2mbackend_rust::handlers::employee_handlers[0m[2m:[0m Create employee failed: Internal("Failed to create employee: Query Error: error occurred while decoding column \"store_id\": mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`")
+[2m2026-10-30T21:37:36.103483Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T21:38:55.595785Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T21:38:58.895697Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T21:52:42.530655Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T21:55:05.240657Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T21:56:48.064713Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T21:56:50.391343Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T22:07:38.618196Z[0m [31mERROR[0m [2mbackend_rust::services::employee_service[0m[2m:[0m Create employee failed: "Query Error: error returned from database: duplicate key value violates unique constraint \"employees_user_id_key\" at line 673"
+[2m2026-10-30T22:07:38.618507Z[0m [31mERROR[0m [2mbackend_rust::handlers::employee_handlers[0m[2m:[0m Create employee failed: Internal("Failed to create employee: Query Error: error returned from database: duplicate key value violates unique constraint \"employees_user_id_key\" at line 673")
+[2m2026-10-30T22:08:14.683875Z[0m [31mERROR[0m [2mbackend_rust::services::employee_service[0m[2m:[0m Create employee failed: "Query Error: error returned from database: duplicate key value violates unique constraint \"employees_user_id_key\" at line 673"
+[2m2026-10-30T22:08:14.684543Z[0m [31mERROR[0m [2mbackend_rust::handlers::employee_handlers[0m[2m:[0m Create employee failed: Internal("Failed to create employee: Query Error: error returned from database: duplicate key value violates unique constraint \"employees_user_id_key\" at line 673")
+[2m2026-10-30T22:10:31.792279Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T22:10:33.668732Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T22:16:20.690054Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T22:30:43.742438Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T22:32:22.665251Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T22:32:24.794106Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T22:32:35.457176Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T22:32:37.938416Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T22:44:32.634449Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T22:44:36.125698Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T22:44:40.861224Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T22:45:42.766031Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-10-30T22:45:45.361427Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T22:53:27.617249Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-30T22:53:38.682808Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-30T23:45:42.749704Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com

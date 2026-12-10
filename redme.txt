@@ -1,0 +1,99 @@
+echo "# trixora_backend" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/imamwasmawi03/trixora_backend.git
+git push -u origin main
+
+git remote add origin https://github.com/imamwasmawi03/trixora_backend.git
+git branch -M main
+git push -u origin main
+
+-cargo install sea-orm-cli 
+-sea-orm-cli migrate init
+
+# Generate Table
+- sea-orm-cli migrate
+- sea-orm-cli migrate fresh
+- sea-orm-cli migrate generate create_face_embeddings
+
+# Generate entity files of database `bakery` to `entity/src`
+sea-orm-cli generate entity -u postgres://postgres:Qwerty%40%23%2489@localhost:5432/db_presence -o entities/src
+sea-orm-cli generate entity -o entities/src
+
+sea-orm-cli generate entity `
+  -u "postgres://postgres:Qwerty%40%23%2489@localhost:5432/db_presence" `
+  -o entity/src --lib --entity-format compact
+  sea-orm-cli generate entity -o entity/src
+
+sea-orm-cli generate entity -u mysql://root:imam031294@localhost:3306/db_pos_rust -o entity/src
+
+cargo build --release
+cargo test --test test -- --nocapture
+cargo test --test test -- create_pos_api_test --nocapture
+./target/release/pos_api
+cargo run --release
+
+# Lihat logs
+sudo journalctl -u trixora_backend -f
+
+# Restart
+sudo systemctl restart trixora_backend
+
+# Stop
+sudo systemctl stop trixora_backend
+
+sudo systemctl status trixora_backend
+
+sudo systemctl daemon-reload
+sudo systemctl enable trixora_backend
+sudo systemctl start trixora_backend
+
+sudo journalctl -u trixora_backend -n 100 -f
+
+https://chatgpt.com/share/6a03605f-a5cc-83ec-8bfa-8418f39cb2c0
+
+
+root
+PasswordBaruYangKuat123!
+
+
+{
+  "iceServers": [
+    { "urls": "stun:trixora.id:3478" },
+    {
+      "urls": "turn:trixora.id:3478",
+      "username": "guest",
+      "credential": "somepassword"
+    },
+    {
+      "urls": "turns:trixora.id:5349",
+      "username": "guest",
+      "credential": "somepassword"
+    }
+  ]
+}
+
+
+deepseksumopod:sk-zhsftGWueKPzLPjMTRXVqg
+
+
+https://www.youtube.com/watch?v=cJyl9e2oqHY
+
+
+Baca GUIDE_AGENT.md terlebih dahulu.
+
+Saya ingin kamu melakukan analisis terhadap seluruh struktur project ini.
+
+Tugas:
+1. Identifikasi arsitektur project yang sebenarnya.
+2. Pelajari pola DTO, Repository, Service, Handler, Routes, Entity, dan Migration.
+3. Pelajari pola AppState, middleware, authentication, authorization, dan error handling.
+4. Pelajari standar response API dan OpenAPI/Swagger.
+5. Identifikasi coding convention yang digunakan.
+6. Bandingkan implementasi existing dengan standar di AGENTS.md.
+
+Jangan mengubah kode apa pun.
+
+Berikan laporan hasil analisis dan rekomendasi jika ada standar yang perlu disesuaikan dengan implementasi project saat ini.

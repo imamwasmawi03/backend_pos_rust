@@ -1,0 +1,46 @@
+[2m2026-12-04T03:25:06.698235Z[0m [33m WARN[0m [2msqlx::pool::acquire[0m[2m:[0m acquired connection, but time to acquire exceeded slow threshold [3macquired_after_secs[0m[2m=[0m2.200527 [3mslow_acquire_threshold_secs[0m[2m=[0m2.0
+[2m2026-12-04T03:25:06.858641Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-04T03:25:20.113189Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-04T03:25:21.844019Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-04T03:26:01.116201Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-04T03:38:15.831092Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-04T03:38:18.495009Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-04T03:38:30.941311Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-04T03:52:53.827942Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-04T03:58:11.490669Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-04T03:58:36.350250Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-04T03:58:52.640901Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: ResponseError: unknown command 'PING', with args beginning with: 
+[2m2026-12-04T04:01:32.380243Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-04T04:01:51.594636Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-04T04:08:26.101090Z[0m [32m INFO[0m [2mbackend_pos_rust::services::database_backup_service[0m[2m:[0m Database backup created [3mactor_id[0m[2m=[0m17 [3mactor_email[0m[2m=[0mguest040310@gmail.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261204_040824_f3f88b0e.dump [3msize_bytes[0m[2m=[0m203740
+[2m2026-12-04T04:08:40.001799Z[0m [32m INFO[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup downloaded [3mactor_id[0m[2m=[0m17 [3mactor_email[0m[2m=[0mguest040310@gmail.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261204_040824_f3f88b0e.dump
+[2m2026-12-04T04:08:41.435133Z[0m [32m INFO[0m [2mbackend_pos_rust::services::database_backup_service[0m[2m:[0m Database backup deleted [3mactor_id[0m[2m=[0m17 [3mactor_email[0m[2m=[0mguest040310@gmail.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261204_040824_f3f88b0e.dump
+[2m2026-12-04T04:09:56.443461Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-04T04:10:00.009301Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-04T04:10:06.584410Z[0m [32m INFO[0m [2mbackend_pos_rust::services::database_backup_service[0m[2m:[0m Database backup created [3mactor_id[0m[2m=[0m17 [3mactor_email[0m[2m=[0mguest040310@gmail.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261204_041005_fc0387fe.dump [3msize_bytes[0m[2m=[0m203740
+[2m2026-12-04T04:10:13.058826Z[0m [32m INFO[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup downloaded [3mactor_id[0m[2m=[0m17 [3mactor_email[0m[2m=[0mguest040310@gmail.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261204_041005_fc0387fe.dump
+[2m2026-12-04T04:13:54.971081Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-04T04:16:06.493070Z[0m [32m INFO[0m [2mbackend_pos_rust::services::database_backup_service[0m[2m:[0m Database backup created [3mactor_id[0m[2m=[0m17 [3mactor_email[0m[2m=[0mguest040310@gmail.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261204_041605_86f037c5.dump [3msize_bytes[0m[2m=[0m203740
+[2m2026-12-04T04:16:11.568690Z[0m [32m INFO[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup downloaded [3mactor_id[0m[2m=[0m17 [3mactor_email[0m[2m=[0mguest040310@gmail.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261204_041605_86f037c5.dump
+[2m2026-12-04T04:16:20.155788Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-04T04:16:39.781943Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-04T04:16:55.191707Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-04T04:22:31.071365Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: broken pipe
+[2m2026-12-04T04:22:33.531704Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: broken pipe
+[2m2026-12-04T04:23:25.982876Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: broken pipe
+[2m2026-12-04T04:23:29.268469Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: broken pipe
+[2m2026-12-04T04:30:07.942726Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: broken pipe
+[2m2026-12-04T04:35:34.285471Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-04T04:35:45.074487Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: GET /api/web/public/plans
+[2m2026-12-04T04:40:40.928305Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: guest040310@gmail.com
+[2m2026-12-04T04:41:04.367283Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: guest040310@gmail.com
+[2m2026-12-04T04:41:11.278385Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-04T04:45:17.331424Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-04T04:56:10.729876Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-04T05:11:11.761468Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-04T05:26:13.577139Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: guest040310@gmail.com
+[2m2026-12-04T06:50:51.152199Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-04T06:52:04.158739Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-04T06:52:26.565123Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: officialimam03@gmail.com
+[2m2026-12-04T06:57:42.149284Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-04T06:57:43.792306Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com

@@ -1,0 +1,13 @@
+[2m2026-10-25T00:57:16.035212Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-25T00:58:52.368699Z[0m [31mERROR[0m [2mbackend_rust::handlers::auth_handlers[0m[2m:[0m 🔥 Auth internal error: Password verification failed: Invalid hash: the hash format is malformed; expected 60 ASCII bytes
+[2m2026-10-25T01:03:23.360820Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-25T01:04:06.818225Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: owner@tokosejahtera.com
+[2m2026-10-25T01:06:49.634070Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-25T01:32:41.381365Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-25T01:38:12.122195Z[0m [31mERROR[0m [2mbackend_rust::handlers::auth_handlers[0m[2m:[0m 🔥 Auth internal error: Password verification failed: salt too short (minimum 8 bytes)
+[2m2026-10-25T01:38:55.609161Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: owner@tokosejahtera.com
+[2m2026-10-25T01:39:26.164996Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: owner@tokosejahtera.com
+[2m2026-10-25T01:43:08.806762Z[0m [31mERROR[0m [2mbackend_rust::handlers::cart_handlers[0m[2m:[0m Get cart by ID failed: NotFound("Cart not found")
+[2m2026-10-25T01:54:20.880809Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-25T01:54:53.786287Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: owner@tokosejahtera.com
+[2m2026-10-25T09:03:25.743608Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful

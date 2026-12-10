@@ -1,0 +1,447 @@
+[2m2026-11-29T02:22:55.452469Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T02:23:23.992415Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T02:39:17.423451Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T03:11:09.287582Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T03:11:16.832717Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T03:20:32.935666Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:28:47.727751Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T03:31:27.602967Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ⚠️ Logout with invalid or expired access token
+[2m2026-11-29T03:31:31.576872Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:31:52.976849Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T03:31:56.119293Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:32:07.003397Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T03:37:22.587827Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:45:51.092797Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T03:46:08.521840Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T03:46:26.871631Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T03:46:56.631679Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T03:50:03.040495Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T03:50:06.440350Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:50:10.869866Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:51:33.426727Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:51:51.504685Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T03:51:54.383531Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:52:42.221473Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T03:55:23.885417Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T03:55:26.934525Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:56:08.407275Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: POST /api/web/auth/login
+[2m2026-11-29T03:56:55.237872Z[0m [32m INFO[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] DATA DITEMUKAN key=16d3****9e3f id=1 ip_address=129.226.148.92 status_active=Y
+[2m2026-11-29T03:56:55.804327Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-11-29T03:57:09.308346Z[0m [32m INFO[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] DATA DITEMUKAN key=16d3****9e3f id=1 ip_address=129.226.148.92 status_active=Y
+[2m2026-11-29T03:57:09.869589Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:57:20.850384Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:57:34.346679Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T03:57:47.662511Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T03:59:31.467805Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T04:00:08.089762Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T04:00:28.992634Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T04:01:10.677778Z[0m [32m INFO[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] DATA DITEMUKAN key=16d3****9e3f id=1 ip_address=129.226.148.92 status_active=Y
+[2m2026-11-29T04:01:11.195700Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T04:01:19.240345Z[0m [32m INFO[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] DATA DITEMUKAN key=16d3****9e3f id=1 ip_address=129.226.148.92 status_active=Y
+[2m2026-11-29T04:01:19.774493Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T04:01:26.705176Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T04:02:05.012179Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T04:04:23.531963Z[0m [32m INFO[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] DATA DITEMUKAN key=16d3****9e3f id=1 ip_address=129.226.148.92 status_active=Y
+[2m2026-11-29T04:04:24.155736Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T04:14:11.878520Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T04:14:14.949613Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T04:15:24.116934Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T04:17:30.712458Z[0m [33m WARN[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Gagal menyimpan ke Redis: timed out
+[2m2026-11-29T04:17:36.596809Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T04:20:42.208390Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T04:21:17.187980Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T04:23:12.711234Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T05:07:38.104419Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T05:08:02.874974Z[0m [33m WARN[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Gagal menyimpan ke Redis: broken pipe
+[2m2026-11-29T05:09:48.791114Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T05:09:50.916857Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T05:10:51.167989Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T05:10:51.294289Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:10:51.294391Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:10:51.294451Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:10:57.622052Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:10:57.622153Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:10:57.622210Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:10:58.424386Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:10:58.424517Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:10:58.424555Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:11:10.121183Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:11:10.121256Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:11:10.121300Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:11:11.548769Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:11:11.548856Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:11:11.548887Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:12:18.318884Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T05:12:28.553634Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: qanita@gmail.com
+[2m2026-11-29T05:12:29.700855Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:12:29.701086Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:12:29.701168Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:12:53.376621Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:12:53.376728Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:12:53.376777Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:12:56.428086Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:12:56.428173Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:12:56.428206Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:13:13.299665Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:16.998853Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:19.924785Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:21.363434Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_handlers[0m[2m:[0m Get Stocks failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:21.391727Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:21.393918Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_handlers[0m[2m:[0m Get Stock Movements failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:21.394736Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_handlers[0m[2m:[0m Get Stocks failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:21.395108Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_handlers[0m[2m:[0m Get Stocks failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:21.395886Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_handlers[0m[2m:[0m Get Stocks failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:22.616062Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_setting_handlers[0m[2m:[0m Get store setting failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:22.616489Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::order_handlers[0m[2m:[0m Get all orders failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:24.303821Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::order_handlers[0m[2m:[0m Get all orders failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:24.783440Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::order_handlers[0m[2m:[0m Get all orders failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:25.023637Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::order_handlers[0m[2m:[0m Get all orders failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:25.255837Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::order_handlers[0m[2m:[0m Get all orders failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:25.458337Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::order_handlers[0m[2m:[0m Get all orders failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:25.638748Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::order_handlers[0m[2m:[0m Get all orders failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:25.811549Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::order_handlers[0m[2m:[0m Get all orders failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:26.021451Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::order_handlers[0m[2m:[0m Get all orders failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:26.156801Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::order_handlers[0m[2m:[0m Get all orders failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T05:13:47.868637Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:13:47.868757Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:13:47.868797Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:13:59.121606Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: qanita@gmail.com
+[2m2026-11-29T05:14:01.885856Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T05:14:02.997513Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:14:02.997642Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:14:02.997683Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:14:06.731365Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:14:06.731479Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:14:06.731540Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:14:07.360478Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:14:07.360597Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:14:07.360654Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:14:07.623443Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:14:07.623545Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:14:07.623601Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:14:07.846918Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:14:07.847020Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:14:07.847079Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:14:08.019025Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:14:08.019166Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:14:08.019224Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:14:08.202894Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:14:08.202989Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:14:08.203048Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:14:08.375336Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:14:08.375425Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:14:08.375458Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:14:08.564343Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:14:08.564454Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:14:08.564514Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:14:10.047308Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T05:14:10.180535Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:14:10.180791Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:14:10.180991Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:14:58.839638Z[0m [32m INFO[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] DATA DITEMUKAN key=16d3****9e3f id=1 ip_address=129.226.148.92 status_active=Y
+[2m2026-11-29T05:14:59.440777Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T05:15:53.092470Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:15:53.092588Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:15:53.092657Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:19.175978Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:19.176084Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:19.176130Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:21.307775Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:21.307867Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:21.307927Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:21.721814Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:21.721917Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:21.721962Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:21.935500Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:21.935633Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:21.935700Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:22.111504Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:22.111589Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:22.111644Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:22.289910Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:22.289984Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:22.290027Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:22.469701Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:22.469772Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:22.469798Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:22.629615Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:22.629729Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:22.629770Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:22.820804Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:22.820924Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:22.820995Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:22.976517Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:22.976598Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:22.976646Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:23.165074Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:23.165172Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:23.165211Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:23.346087Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:23.346206Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:23.346284Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:23.701495Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:23.701611Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:23.701650Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:24.016638Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:16:24.016754Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:16:24.016810Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:16:32.093883Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T05:17:42.477495Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T05:17:44.567570Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:17:44.567665Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:17:44.567699Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:18:23.958756Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:18:23.958859Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:18:23.958911Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:18:26.088693Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:18:26.088802Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:18:26.088858Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:19:38.217418Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:19:38.217540Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:19:38.217588Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:19:41.017906Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:19:41.018009Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:19:41.018058Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:20:44.306711Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T05:20:57.149723Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: qanita@gmail.com
+[2m2026-11-29T05:21:24.282189Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:21:24.282307Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:21:24.282345Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:23:18.326206Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:23:18.326391Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:23:18.326441Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:23:19.920185Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:23:19.920282Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:23:19.920327Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:23:21.150899Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:23:21.151000Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:23:21.151042Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:23:21.407014Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:23:21.407201Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:23:21.407271Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:23:21.609025Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:23:21.609165Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:23:21.609219Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:23:21.791071Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:23:21.791176Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:23:21.791217Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:23:21.963964Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:23:21.964076Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:23:21.964124Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:23:22.167510Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:23:22.167619Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:23:22.167664Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:23:22.473218Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:23:22.473308Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:23:22.473369Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:26:16.086084Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T05:26:20.526914Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T05:26:24.805870Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:26:24.806000Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:26:24.806072Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:26:30.159137Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T05:26:39.136998Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: qanita@gmail.com
+[2m2026-11-29T05:26:47.382297Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: qanita@gmail.com
+[2m2026-11-29T05:27:07.007965Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:27:07.008051Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:27:07.008099Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:27:08.611016Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:27:08.611127Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:27:08.611198Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:27:43.326324Z[0m [31mERROR[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Get all users failed: Query Error: error occurred while decoding column 0: mismatched types; Rust type `core::option::Option<i64>` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-11-29T05:27:43.326401Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Get User failed: Internal("Failed to get users")
+[2m2026-11-29T05:27:43.326431Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get users
+[2m2026-11-29T05:29:12.186329Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: qanita@gmail.com
+[2m2026-11-29T05:29:22.364942Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: salim@gmail.com
+[2m2026-11-29T05:30:27.361175Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: salim@gmail.com
+[2m2026-11-29T05:30:52.056248Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: salim@gmail.com
+[2m2026-11-29T05:31:58.464482Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T05:32:26.769332Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: rahmaindriani288@gmail.com
+[2m2026-11-29T05:32:56.689330Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: rahmaindriani288@gmail.com
+[2m2026-11-29T05:33:01.392883Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T05:34:38.793850Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T05:37:30.551581Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T05:38:25.410837Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: samsul@gmail.com
+[2m2026-11-29T05:39:06.615692Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: samsul@gmail.com
+[2m2026-11-29T05:39:16.274291Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T05:40:14.958342Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T05:40:21.741256Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: salim@gmail.com
+[2m2026-11-29T05:40:36.122287Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: salim@gmail.com
+[2m2026-11-29T05:40:38.905457Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T05:40:53.243494Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T05:40:59.533682Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: samsul@gmail.com
+[2m2026-11-29T05:42:59.687665Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: samsul@gmail.com
+[2m2026-11-29T05:43:03.708781Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T05:47:32.320882Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T05:54:05.924306Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T06:03:16.517074Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T06:04:37.208032Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:05:53.029964Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T06:05:59.069712Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: samsul@gmail.com
+[2m2026-11-29T06:06:44.142409Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: samsul@gmail.com
+[2m2026-11-29T06:06:48.357003Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:07:55.236088Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T06:08:03.038584Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: samsul@gmail.com
+[2m2026-11-29T06:08:18.679312Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: samsul@gmail.com
+[2m2026-11-29T06:08:23.370460Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:11:00.016487Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T06:11:35.099666Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T06:11:41.109815Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: salim@gmail.com
+[2m2026-11-29T06:13:11.012304Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: salim@gmail.com
+[2m2026-11-29T06:13:13.313005Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:20:32.758910Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T06:20:39.812758Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:21:21.188095Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T06:21:27.052942Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: salim@gmail.com
+[2m2026-11-29T06:21:39.136390Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: salim@gmail.com
+[2m2026-11-29T06:22:30.468911Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: salim@gmail.com
+[2m2026-11-29T06:22:52.839830Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: rahmaindriani288@gmail.com
+[2m2026-11-29T06:25:50.487874Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: rahmaindriani288@gmail.com
+[2m2026-11-29T06:26:04.703915Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: rahmaindriani288@gmail.com
+[2m2026-11-29T06:26:08.027719Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:28:42.400859Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T06:29:59.852854Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:32:28.237579Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T06:34:07.439796Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:34:14.943524Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T06:34:18.823166Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:39:21.939894Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T06:43:33.751393Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T06:44:04.051648Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: rahmaindriani288@gmail.com
+[2m2026-11-29T06:44:49.508577Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: rahmaindriani288@gmail.com
+[2m2026-11-29T06:44:55.568592Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: rahmaindriani288@gmail.com
+[2m2026-11-29T06:44:58.425588Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: rahmaindriani288@gmail.com
+[2m2026-11-29T06:49:55.195934Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T06:50:03.858862Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:50:04.929498Z[0m [31mERROR[0m [2mbackend_pos_rust::services::payment_method_service[0m[2m:[0m Get payment methods failed: "Query Error: error returned from database: relation \"public.store_payment_methods\" does not exist at line 1480"
+[2m2026-11-29T06:50:04.929498Z[0m [31mERROR[0m [2mbackend_pos_rust::services::store_setting_service[0m[2m:[0m Get store setting failed: "Query Error: error returned from database: column store_settings.low_stock_alert does not exist at line 3859"
+[2m2026-11-29T06:50:04.929630Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::payment_method_handlers[0m[2m:[0m Get payment methods failed: Internal("Failed to get payment methods")
+[2m2026-11-29T06:50:04.929647Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_setting_handlers[0m[2m:[0m Get store setting failed: Internal("Failed to get store setting")
+[2m2026-11-29T06:50:04.929687Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get payment methods
+[2m2026-11-29T06:50:04.929694Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get store setting
+[2m2026-11-29T06:50:20.163902Z[0m [31mERROR[0m [2mbackend_pos_rust::services::store_setting_service[0m[2m:[0m Get store setting failed: "Query Error: error returned from database: column store_settings.low_stock_alert does not exist at line 3859"
+[2m2026-11-29T06:50:20.164049Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_setting_handlers[0m[2m:[0m Get store setting failed: Internal("Failed to get store setting")
+[2m2026-11-29T06:50:20.164116Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get store setting
+[2m2026-11-29T06:50:23.871600Z[0m [31mERROR[0m [2mbackend_pos_rust::services::store_setting_service[0m[2m:[0m Get store setting failed: "Query Error: error returned from database: column store_settings.low_stock_alert does not exist at line 3859"
+[2m2026-11-29T06:50:23.871704Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_setting_handlers[0m[2m:[0m Get store setting failed: Internal("Failed to get store setting")
+[2m2026-11-29T06:50:23.871733Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get store setting
+[2m2026-11-29T06:50:26.567852Z[0m [31mERROR[0m [2mbackend_pos_rust::services::store_setting_service[0m[2m:[0m Get store setting failed: "Query Error: error returned from database: column store_settings.low_stock_alert does not exist at line 3859"
+[2m2026-11-29T06:50:26.567939Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_setting_handlers[0m[2m:[0m Get store setting failed: Internal("Failed to get store setting")
+[2m2026-11-29T06:50:26.567971Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get store setting
+[2m2026-11-29T06:50:48.057236Z[0m [31mERROR[0m [2mbackend_pos_rust::services::store_setting_service[0m[2m:[0m Get store setting failed: "Query Error: error returned from database: column store_settings.low_stock_alert does not exist at line 3859"
+[2m2026-11-29T06:50:48.057374Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_setting_handlers[0m[2m:[0m Get store setting failed: Internal("Failed to get store setting")
+[2m2026-11-29T06:50:48.057433Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get store setting
+[2m2026-11-29T06:50:54.800777Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T06:50:54.937936Z[0m [31mERROR[0m [2mbackend_pos_rust::services::store_setting_service[0m[2m:[0m Get store setting failed: "Query Error: error returned from database: column store_settings.low_stock_alert does not exist at line 3859"
+[2m2026-11-29T06:50:54.938042Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_setting_handlers[0m[2m:[0m Get store setting failed: Internal("Failed to get store setting")
+[2m2026-11-29T06:50:54.938360Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get store setting
+[2m2026-11-29T06:50:54.938438Z[0m [31mERROR[0m [2mbackend_pos_rust::services::payment_method_service[0m[2m:[0m Get payment methods failed: "Query Error: error returned from database: relation \"public.store_payment_methods\" does not exist at line 1480"
+[2m2026-11-29T06:50:54.938490Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::payment_method_handlers[0m[2m:[0m Get payment methods failed: Internal("Failed to get payment methods")
+[2m2026-11-29T06:50:54.938524Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get payment methods
+[2m2026-11-29T06:52:37.219757Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T06:52:44.049903Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T06:53:10.212124Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T06:53:20.902354Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: rahmaindriani288@gmail.com
+[2m2026-11-29T06:53:31.277293Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: rahmaindriani288@gmail.com
+[2m2026-11-29T06:54:45.067210Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: rahmaindriani288@gmail.com
+[2m2026-11-29T06:54:47.274677Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:55:38.654557Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T06:55:43.708364Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: samsul@gmail.com
+[2m2026-11-29T06:55:59.862618Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: samsul@gmail.com
+[2m2026-11-29T06:56:02.741852Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T06:56:14.502876Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T06:56:19.604952Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: salim@gmail.com
+[2m2026-11-29T07:02:08.019230Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: salim@gmail.com
+[2m2026-11-29T07:02:11.085451Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T07:03:15.750018Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:03:44.040843Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:04:18.258610Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:04:24.883879Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:05:51.243971Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:06:39.624412Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:10:06.028583Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T07:10:15.784556Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:10:39.633038Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:19:41.828729Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:19:48.736156Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:20:24.244263Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:21:05.701123Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:21:58.750043Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:22:56.360194Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:24:41.518084Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:25:59.093548Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:27:43.325660Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T07:28:13.134663Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T07:32:21.102222Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:33:58.686318Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:35:46.984623Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:37:28.143664Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:38:51.299608Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:39:01.023123Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:39:47.130085Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:41:13.223693Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:41:38.007102Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:41:45.099541Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:42:43.427768Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:43:02.265431Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:43:04.481617Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:43:23.332153Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:43:39.694454Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:45:44.318807Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:53:12.351765Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:53:16.151088Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T07:56:48.069677Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T08:03:29.584827Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T08:27:29.175359Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T08:30:59.806736Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T08:47:05.198290Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T08:49:02.463948Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T08:51:03.987294Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Create Stock Transfer failed: Validation("Source and destination store must be different")
+[2m2026-11-29T08:51:04.905580Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Create Stock Transfer failed: Validation("Validation failed: invalid payload")
+[2m2026-11-29T08:51:04.914779Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Create Stock Transfer failed: Validation("Validation failed: items: Transfer must have at least one product")
+[2m2026-11-29T08:51:04.926772Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Create Stock Transfer failed: Validation("Product 3 does not belong to the source store")
+[2m2026-11-29T08:51:04.939345Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Create Stock Transfer failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T08:51:04.956594Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Receive Stock Transfer failed: Conflict("Stock transfer is not in a state that allows this action")
+[2m2026-11-29T08:51:04.979760Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Cancel Stock Transfer failed: Conflict("Stock transfer is not in a state that allows this action")
+[2m2026-11-29T08:51:04.994200Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Get Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-11-29T08:51:44.321390Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Send Stock Transfer failed: Conflict("Insufficient stock for product 10 (available 38, requested 999)")
+[2m2026-11-29T08:51:45.500198Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Send Stock Transfer failed: Conflict("Stock transfer is not in a state that allows this action")
+[2m2026-11-29T08:54:40.426427Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Get Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-11-29T08:54:40.620353Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Receive Stock Transfer failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T08:54:40.679464Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Create Stock Transfer failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-11-29T08:55:39.254151Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T09:02:17.121542Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T09:03:35.500377Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T09:04:08.300105Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T09:04:13.997042Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T09:04:23.127658Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T09:13:08.648681Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T09:14:01.750189Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T09:14:03.482626Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T09:14:07.946343Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T09:25:51.933200Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T09:32:47.008037Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T09:33:02.204547Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T09:33:05.312154Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T09:33:08.158177Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T09:34:49.448701Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T09:40:42.496421Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T10:05:10.864107Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T10:30:47.972569Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T10:36:43.961785Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T10:47:38.032189Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T11:52:44.371249Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T11:52:49.735197Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T11:53:04.584100Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: GET /api/web/auth/refresh-token
+[2m2026-11-29T11:53:15.740807Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T11:54:17.808999Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-11-29T11:54:26.500631Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: salim@gmail.com
+[2m2026-11-29T11:57:08.134242Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: salim@gmail.com
+[2m2026-11-29T12:01:47.228814Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: POST /api/web/auth/refresh-token
+[2m2026-11-29T12:04:12.140382Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-29T12:19:25.292972Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T12:30:54.817585Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-29T12:31:02.708784Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: POST /api/web/auth/refresh-token
+[2m2026-11-29T12:31:24.550734Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T13:25:53.318767Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-11-29T13:27:46.689572Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com

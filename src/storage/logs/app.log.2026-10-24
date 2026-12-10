@@ -1,0 +1,31 @@
+[2m2026-10-24T00:12:27.387367Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-24T00:13:42.464282Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-24T00:58:47.761643Z[0m [31mERROR[0m [2mbackend_rust::services::store_service[0m[2m:[0m Create store failed: "Query Error: error returned from database: duplicate key value violates unique constraint \"store_pkey\" at line 673"
+[2m2026-10-24T00:58:47.761874Z[0m [31mERROR[0m [2mbackend_rust::handlers::store_handlers[0m[2m:[0m Create Store failed: Internal("Failed to create store: Query Error: error returned from database: duplicate key value violates unique constraint \"store_pkey\" at line 673")
+[2m2026-10-24T01:00:53.156592Z[0m [31mERROR[0m [2mbackend_rust::services::store_service[0m[2m:[0m Create store failed: "Query Error: error returned from database: duplicate key value violates unique constraint \"store_pkey\" at line 673"
+[2m2026-10-24T01:00:53.156668Z[0m [31mERROR[0m [2mbackend_rust::handlers::store_handlers[0m[2m:[0m Create Store failed: Internal("Failed to create store: Query Error: error returned from database: duplicate key value violates unique constraint \"store_pkey\" at line 673")
+[2m2026-10-24T01:01:23.634554Z[0m [31mERROR[0m [2mbackend_rust::handlers::store_handlers[0m[2m:[0m Delete Store failed: NotFound("No store found to delete")
+[2m2026-10-24T19:49:56.928451Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-24T20:38:05.866727Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-24T21:15:34.449089Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-24T21:16:31.911256Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-24T21:18:42.438945Z[0m [31mERROR[0m [2mbackend_rust::services::product_service[0m[2m:[0m Create product failed: "Type Error: Missing value for column 'id'"
+[2m2026-10-24T21:18:42.439088Z[0m [31mERROR[0m [2mbackend_rust::handlers::product_handlers[0m[2m:[0m Create product failed: Internal("Failed to create product: Type Error: Missing value for column 'id'")
+[2m2026-10-24T21:26:37.083734Z[0m [31mERROR[0m [2mbackend_rust::services::product_service[0m[2m:[0m Create product failed: "Type Error: Missing value for column 'id'"
+[2m2026-10-24T21:26:37.083859Z[0m [31mERROR[0m [2mbackend_rust::handlers::product_handlers[0m[2m:[0m Create product failed: Internal("Failed to create product: Type Error: Missing value for column 'id'")
+[2m2026-10-24T22:31:19.583260Z[0m [32m INFO[0m [2mbackend_rust[0m[2m:[0m Database connection successful
+[2m2026-10-24T22:35:45.699569Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-24T22:58:03.688275Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-24T23:13:18.619723Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-24T23:14:37.911007Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-24T23:15:36.794392Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-10-24T23:17:05.425819Z[0m [31mERROR[0m [2mbackend_rust::services::employee_service[0m[2m:[0m Create employee failed: "Query Error: error returned from database: duplicate key value violates unique constraint \"employees_pkey\" at line 673"
+[2m2026-10-24T23:17:05.425959Z[0m [31mERROR[0m [2mbackend_rust::handlers::employee_handlers[0m[2m:[0m Create employee failed: Internal("Failed to create employee: Query Error: error returned from database: duplicate key value violates unique constraint \"employees_pkey\" at line 673")
+[2m2026-10-24T23:17:32.958052Z[0m [31mERROR[0m [2mbackend_rust::services::employee_service[0m[2m:[0m Create employee failed: "Query Error: error returned from database: duplicate key value violates unique constraint \"employees_pkey\" at line 673"
+[2m2026-10-24T23:17:32.958226Z[0m [31mERROR[0m [2mbackend_rust::handlers::employee_handlers[0m[2m:[0m Create employee failed: Internal("Failed to create employee: Query Error: error returned from database: duplicate key value violates unique constraint \"employees_pkey\" at line 673")
+[2m2026-10-24T23:29:50.810308Z[0m [31mERROR[0m [2mbackend_rust::services::employee_service[0m[2m:[0m Create employee failed: "Query Error: error returned from database: duplicate key value violates unique constraint \"employees_pkey\" at line 673"
+[2m2026-10-24T23:29:50.810411Z[0m [31mERROR[0m [2mbackend_rust::handlers::employee_handlers[0m[2m:[0m Create employee failed: Internal("Failed to create employee: Query Error: error returned from database: duplicate key value violates unique constraint \"employees_pkey\" at line 673")
+[2m2026-10-24T23:32:36.583141Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-24T23:43:27.760374Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-24T23:45:39.454566Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-24T23:46:29.791876Z[0m [31mERROR[0m [2mbackend_rust::handlers::register_handlers[0m[2m:[0m Password hashing failed: "Password hashing helper is not configured"

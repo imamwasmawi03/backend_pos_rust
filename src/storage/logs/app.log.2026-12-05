@@ -1,0 +1,352 @@
+[2m2026-12-05T02:58:04.022665Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-05T02:58:57.292800Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: user not found for email: 0fficialimam03@gmail.com
+[2m2026-12-05T02:59:09.905055Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-05T03:00:02.275353Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-05T03:00:44.664599Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: officialimam03@gmail.com
+[2m2026-12-05T03:04:12.849852Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T03:12:43.999403Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T03:14:46.528576Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T03:20:58.987386Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T03:22:36.222438Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T03:25:21.811016Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-05T03:25:25.288162Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-05T03:25:39.244551Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: officialimam03@gmail.com
+[2m2026-12-05T03:26:58.102067Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T03:30:57.963397Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T03:36:01.130585Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-05T03:36:06.078789Z[0m [31mERROR[0m [2mbackend_pos_rust::services::stock_service[0m[2m:[0m Get all stocks failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:06.078932Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_handlers[0m[2m:[0m Get Stocks failed: Internal("Failed to get stocks")
+[2m2026-12-05T03:36:06.079000Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get stocks
+[2m2026-12-05T03:36:08.770857Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T03:36:09.040206Z[0m [31mERROR[0m [2mbackend_pos_rust::services::stock_service[0m[2m:[0m Get all stocks failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:09.040533Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_handlers[0m[2m:[0m Get Stocks failed: Internal("Failed to get stocks")
+[2m2026-12-05T03:36:09.040853Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get stocks
+[2m2026-12-05T03:36:12.373126Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T03:36:12.688129Z[0m [31mERROR[0m [2mbackend_pos_rust::services::stock_service[0m[2m:[0m Get all stocks failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:12.688242Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_handlers[0m[2m:[0m Get Stocks failed: Internal("Failed to get stocks")
+[2m2026-12-05T03:36:12.688289Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get stocks
+[2m2026-12-05T03:36:16.352647Z[0m [31mERROR[0m [2mbackend_pos_rust::services::stock_service[0m[2m:[0m Get all stocks failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:16.352773Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_handlers[0m[2m:[0m Get Stocks failed: Internal("Failed to get stocks")
+[2m2026-12-05T03:36:16.352843Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get stocks
+[2m2026-12-05T03:36:21.505285Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:21.505442Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:21.505504Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:24.624271Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-05T03:36:33.229104Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-05T03:36:46.060933Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: officialimam03@gmail.com
+[2m2026-12-05T03:36:46.196101Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:46.196207Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:46.196367Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:50.017994Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:50.018087Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:50.018149Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:50.682813Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:50.682937Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:50.683015Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:51.138251Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:51.138352Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:51.138418Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:51.451172Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:51.451297Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:51.451350Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:51.731905Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:51.732033Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:51.732096Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:51.972273Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:51.972397Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:51.972447Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:52.187779Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:52.187917Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:52.188095Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:52.362097Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:52.362198Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:52.362231Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:52.577819Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:52.577926Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:52.577995Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:52.777472Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:52.777560Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:52.777596Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:36:53.018106Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:36:53.018205Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:36:53.018244Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:37:04.519302Z[0m [31mERROR[0m [2mbackend_pos_rust::services::product_service[0m[2m:[0m Get all products failed: "Query Error: error returned from database: column products.image_url does not exist at line 3859"
+[2m2026-12-05T03:37:04.519432Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get products failed: Internal("Failed to get products")
+[2m2026-12-05T03:37:04.519480Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Failed to get products
+[2m2026-12-05T03:39:49.735534Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-05T03:40:00.580638Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T03:40:19.494495Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m312456 [3mcompressed_size[0m[2m=[0m1238051
+[2m2026-12-05T03:40:19.495475Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T03:41:48.876586Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m312456 [3mcompressed_size[0m[2m=[0m1238051
+[2m2026-12-05T03:41:48.877512Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T03:55:29.737590Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T03:55:50.460652Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T04:04:46.601613Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m70 [3mcompressed_size[0m[2m=[0m73
+[2m2026-12-05T04:04:46.603029Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T04:04:46.624746Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m70 [3mcompressed_size[0m[2m=[0m73
+[2m2026-12-05T04:04:46.626443Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T04:04:46.680971Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Create product failed: Validation("Only JPG, JPEG, and PNG images are allowed")
+[2m2026-12-05T04:04:47.451114Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: user not found for email: tidak-ada.17964434874216@example.com
+[2m2026-12-05T04:04:47.461459Z[0m [33m WARN[0m [2mbackend_pos_rust::handlers::auth_handlers[0m[2m:[0m ⚠️ Validation failed for email: bukan-email. Errors: ValidationErrors({"password": Field([ValidationError { code: "length", message: Some("Password minimal 3 karakter"), params: {"value": String("x"), "min": Number(3)} }]), "email": Field([ValidationError { code: "email", message: Some("Email tidak valid"), params: {"value": String("bukan-email")} }])})
+[2m2026-12-05T04:04:47.499411Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Delete User failed: NotFound("No user found to delete")
+[2m2026-12-05T04:04:47.558120Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❗ Refresh token validation failed: 401 Unauthorized
+[2m2026-12-05T04:04:47.565785Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ⚠️ Logout without Authorization header
+[2m2026-12-05T04:04:47.566088Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-12-05T04:04:47.602771Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Delete attendance failed: NotFound("Attendance not found")
+[2m2026-12-05T04:04:47.779488Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::daily_task_handlers[0m[2m:[0m Delete daily task failed: NotFound("Task not found")
+[2m2026-12-05T04:04:47.865736Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_handlers[0m[2m:[0m Delete Store failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-05T04:04:47.955063Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Get store expense failed: NotFound("Expense not found")
+[2m2026-12-05T04:04:47.974614Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Delete store expense failed: NotFound("Expense not found")
+[2m2026-12-05T04:04:47.992843Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::category_handlers[0m[2m:[0m Get category failed: NotFound("Category not found")
+[2m2026-12-05T04:04:48.002480Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::category_handlers[0m[2m:[0m Delete category failed: NotFound("Category not found")
+[2m2026-12-05T04:04:48.016863Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: GET /api/web/public/plans
+[2m2026-12-05T04:04:48.081067Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::discount_handlers[0m[2m:[0m Get discount failed: NotFound("Discount not found")
+[2m2026-12-05T04:04:48.095575Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::discount_handlers[0m[2m:[0m Delete discount failed: NotFound("Discount not found")
+[2m2026-12-05T04:04:48.125525Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Get membership tier failed: NotFound("Membership tier not found")
+[2m2026-12-05T04:04:48.138945Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Delete membership tier failed: NotFound("Membership tier not found")
+[2m2026-12-05T04:04:48.171044Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get product by ID failed: NotFound("Product not found")
+[2m2026-12-05T04:04:48.184226Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Delete product failed: NotFound("Product not found")
+[2m2026-12-05T04:04:48.213982Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Get customer failed: NotFound("Customer not found")
+[2m2026-12-05T04:04:48.229333Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Delete customer failed: NotFound("Customer not found")
+[2m2026-12-05T04:04:48.315417Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::employee_handlers[0m[2m:[0m Get employee by ID failed: NotFound("Employee not found")
+[2m2026-12-05T04:04:48.338485Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::employee_handlers[0m[2m:[0m Delete employee failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-05T04:04:48.462509Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Get cash session failed: NotFound("Cash session not found")
+[2m2026-12-05T04:04:48.478360Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Get cash session report failed: NotFound("Cash session not found")
+[2m2026-12-05T04:04:48.575614Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Lookup invoice for return failed: NotFound("Invoice not found")
+[2m2026-12-05T04:04:48.593735Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Get return failed: NotFound("Return not found")
+[2m2026-12-05T04:04:48.606703Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Approve return failed: NotFound("Return not found")
+[2m2026-12-05T04:04:48.722241Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Get supplier by ID failed: NotFound("Supplier not found")
+[2m2026-12-05T04:04:48.730955Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Update supplier failed: NotFound("Supplier not found")
+[2m2026-12-05T04:04:48.737753Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Delete supplier failed: NotFound("Supplier not found")
+[2m2026-12-05T04:04:49.013796Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Get Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:04:49.020368Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Send Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:04:49.048403Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Cancel Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:04:49.084116Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Update store product failed: NotFound("Store product not found")
+[2m2026-12-05T04:04:49.098197Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Unassign store product failed: NotFound("Store product not found")
+[2m2026-12-05T04:04:49.286155Z[0m [31mERROR[0m [2mbackend_pos_rust::services::subscription_service[0m[2m:[0m Subscribe failed: "Query Error: error returned from database: duplicate key value violates unique constraint \"subscriptions_invoice_number_key\" at line 673"
+[2m2026-12-05T04:04:49.286725Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::subscription_handlers[0m[2m:[0m Subscribe failed: Internal("Query Error: error returned from database: duplicate key value violates unique constraint \"subscriptions_invoice_number_key\" at line 673")
+[2m2026-12-05T04:09:41.176246Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-05T04:10:55.715523Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T04:11:31.091408Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-05T04:12:17.711481Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::change_password_handlers[0m[2m:[0m Change password failed for user_id=19: InvalidCurrentPassword
+[2m2026-12-05T04:12:20.159950Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m70 [3mcompressed_size[0m[2m=[0m73
+[2m2026-12-05T04:12:20.161569Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T04:12:20.359401Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m70 [3mcompressed_size[0m[2m=[0m73
+[2m2026-12-05T04:12:20.360053Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T04:12:20.515632Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Create product failed: Validation("Only JPG, JPEG, and PNG images are allowed")
+[2m2026-12-05T04:12:20.568202Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Check in failed: Forbidden("Akun ini tidak terhubung ke data karyawan")
+[2m2026-12-05T04:12:20.722930Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Check out failed: Forbidden("Akun ini tidak terhubung ke data karyawan")
+[2m2026-12-05T04:12:23.222662Z[0m [33m WARN[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Gagal menyimpan ke Redis: ResponseError: unknown command 'SET', with args beginning with: 'userList' '[{"id":4,"name":"Rahma Indriani, S.E","email":"rahmaindriani288@gmail.com","role":"OWNER"},{"id":2,"name":"Imam Wasma' 
+[2m2026-12-05T04:12:23.308285Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Delete User failed: NotFound("No user found to delete")
+[2m2026-12-05T04:12:23.354406Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: user not found for email: tidak-ada.17964439433456@example.com
+[2m2026-12-05T04:12:23.368938Z[0m [33m WARN[0m [2mbackend_pos_rust::handlers::auth_handlers[0m[2m:[0m ⚠️ Validation failed for email: bukan-email. Errors: ValidationErrors({"password": Field([ValidationError { code: "length", message: Some("Password minimal 3 karakter"), params: {"min": Number(3), "value": String("x")} }]), "email": Field([ValidationError { code: "email", message: Some("Email tidak valid"), params: {"value": String("bukan-email")} }])})
+[2m2026-12-05T04:12:23.415682Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Delete attendance failed: NotFound("Attendance not found")
+[2m2026-12-05T04:12:23.432338Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❗ Refresh token validation failed: 401 Unauthorized
+[2m2026-12-05T04:12:25.073403Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ⚠️ Logout without Authorization header
+[2m2026-12-05T04:12:25.073485Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-12-05T04:12:25.144837Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::daily_task_handlers[0m[2m:[0m Delete daily task failed: NotFound("Task not found")
+[2m2026-12-05T04:12:25.252509Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: GET /api/web/public/plans
+[2m2026-12-05T04:12:25.496797Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_handlers[0m[2m:[0m Delete Store failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-05T04:12:25.823082Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Get store expense failed: NotFound("Expense not found")
+[2m2026-12-05T04:12:25.884048Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Delete store expense failed: NotFound("Expense not found")
+[2m2026-12-05T04:12:25.997665Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::category_handlers[0m[2m:[0m Get category failed: NotFound("Category not found")
+[2m2026-12-05T04:12:26.083697Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::category_handlers[0m[2m:[0m Delete category failed: NotFound("Category not found")
+[2m2026-12-05T04:12:26.305341Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::discount_handlers[0m[2m:[0m Get discount failed: NotFound("Discount not found")
+[2m2026-12-05T04:12:26.333853Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: ResponseError: unknown command 'PING', with args beginning with: 
+[2m2026-12-05T04:12:26.403076Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::discount_handlers[0m[2m:[0m Delete discount failed: NotFound("Discount not found")
+[2m2026-12-05T04:12:26.485865Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup request failed: NotFound("Berkas backup tidak ditemukan")
+[2m2026-12-05T04:12:26.503305Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Get membership tier failed: NotFound("Membership tier not found")
+[2m2026-12-05T04:12:26.506855Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup request failed: NotFound("Berkas backup tidak ditemukan")
+[2m2026-12-05T04:12:26.553892Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Delete membership tier failed: NotFound("Membership tier not found")
+[2m2026-12-05T04:12:26.598538Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::subscription_handlers[0m[2m:[0m Deactivate subscription plan failed: NotFound("Paket dengan id 999999 tidak ditemukan")
+[2m2026-12-05T04:12:27.924794Z[0m [32m INFO[0m [2mbackend_pos_rust::services::database_backup_service[0m[2m:[0m Database backup created [3mactor_id[0m[2m=[0m19 [3mactor_email[0m[2m=[0mtest.owner.17964439342380@example.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261205_041226_e9c199f1.dump [3msize_bytes[0m[2m=[0m210522
+[2m2026-12-05T04:12:27.939857Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get product by ID failed: NotFound("Product not found")
+[2m2026-12-05T04:12:27.975628Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Delete product failed: NotFound("Product not found")
+[2m2026-12-05T04:12:27.980148Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::subscription_handlers[0m[2m:[0m Subscribe failed: Validation("Validasi gagal: langganan hanya tersedia untuk akun owner")
+[2m2026-12-05T04:12:28.016966Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Get customer failed: NotFound("Customer not found")
+[2m2026-12-05T04:12:28.029479Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Delete customer failed: NotFound("Customer not found")
+[2m2026-12-05T04:12:28.085253Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::employee_handlers[0m[2m:[0m Get employee by ID failed: NotFound("Employee not found")
+[2m2026-12-05T04:12:28.104539Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::employee_handlers[0m[2m:[0m Delete employee failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-05T04:12:28.220355Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Get cash session failed: NotFound("Cash session not found")
+[2m2026-12-05T04:12:28.236285Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Get cash session report failed: NotFound("Cash session not found")
+[2m2026-12-05T04:12:28.299231Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Lookup invoice for return failed: NotFound("Invoice not found")
+[2m2026-12-05T04:12:28.304504Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Get return failed: NotFound("Return not found")
+[2m2026-12-05T04:12:28.315407Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Approve return failed: NotFound("Return not found")
+[2m2026-12-05T04:12:28.362953Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Get supplier by ID failed: NotFound("Supplier not found")
+[2m2026-12-05T04:12:28.372713Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Update supplier failed: NotFound("Supplier not found")
+[2m2026-12-05T04:12:28.384596Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Delete supplier failed: NotFound("Supplier not found")
+[2m2026-12-05T04:12:28.636446Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Get Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:12:28.653465Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Send Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:12:28.665672Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Cancel Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:12:28.705762Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Update store product failed: NotFound("Store product not found")
+[2m2026-12-05T04:12:28.718629Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Unassign store product failed: NotFound("Store product not found")
+[2m2026-12-05T04:14:42.345897Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::change_password_handlers[0m[2m:[0m Change password failed for user_id=23: InvalidCurrentPassword
+[2m2026-12-05T04:14:42.958563Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m70 [3mcompressed_size[0m[2m=[0m73
+[2m2026-12-05T04:14:42.959597Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T04:14:43.024739Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m70 [3mcompressed_size[0m[2m=[0m73
+[2m2026-12-05T04:14:43.025428Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T04:14:43.095426Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Create product failed: Validation("Only JPG, JPEG, and PNG images are allowed")
+[2m2026-12-05T04:14:43.110202Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Check in failed: Forbidden("Akun ini tidak terhubung ke data karyawan")
+[2m2026-12-05T04:14:43.137209Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Check out failed: Forbidden("Akun ini tidak terhubung ke data karyawan")
+[2m2026-12-05T04:14:44.825919Z[0m [33m WARN[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Gagal menyimpan ke Redis: timed out
+[2m2026-12-05T04:14:45.997239Z[0m [33m WARN[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Gagal menyimpan ke Redis: timed out
+[2m2026-12-05T04:14:46.031429Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Delete User failed: NotFound("No user found to delete")
+[2m2026-12-05T04:14:46.113498Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Delete User failed: NotFound("No user found to delete")
+[2m2026-12-05T04:14:46.143292Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Delete attendance failed: NotFound("Attendance not found")
+[2m2026-12-05T04:14:46.211792Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: user not found for email: tidak-ada.17964440861956@example.com
+[2m2026-12-05T04:14:47.630266Z[0m [33m WARN[0m [2mbackend_pos_rust::handlers::auth_handlers[0m[2m:[0m ⚠️ Validation failed for email: bukan-email. Errors: ValidationErrors({"password": Field([ValidationError { code: "length", message: Some("Password minimal 3 karakter"), params: {"value": String("x"), "min": Number(3)} }]), "email": Field([ValidationError { code: "email", message: Some("Email tidak valid"), params: {"value": String("bukan-email")} }])})
+[2m2026-12-05T04:14:47.654346Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::daily_task_handlers[0m[2m:[0m Delete daily task failed: NotFound("Task not found")
+[2m2026-12-05T04:14:47.713255Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❗ Refresh token validation failed: 401 Unauthorized
+[2m2026-12-05T04:14:47.730687Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ⚠️ Logout without Authorization header
+[2m2026-12-05T04:14:47.730857Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-12-05T04:14:47.837027Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_handlers[0m[2m:[0m Delete Store failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-05T04:14:47.878524Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: GET /api/web/public/plans
+[2m2026-12-05T04:14:47.978661Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Get store expense failed: NotFound("Expense not found")
+[2m2026-12-05T04:14:48.040081Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Delete store expense failed: NotFound("Expense not found")
+[2m2026-12-05T04:14:48.134810Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::category_handlers[0m[2m:[0m Get category failed: NotFound("Category not found")
+[2m2026-12-05T04:14:48.193771Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::category_handlers[0m[2m:[0m Delete category failed: NotFound("Category not found")
+[2m2026-12-05T04:14:48.317200Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::discount_handlers[0m[2m:[0m Get discount failed: NotFound("Discount not found")
+[2m2026-12-05T04:14:48.356527Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::discount_handlers[0m[2m:[0m Delete discount failed: NotFound("Discount not found")
+[2m2026-12-05T04:14:48.931638Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-05T04:14:49.014870Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Get membership tier failed: NotFound("Membership tier not found")
+[2m2026-12-05T04:14:49.049006Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Delete membership tier failed: NotFound("Membership tier not found")
+[2m2026-12-05T04:14:49.074695Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup request failed: NotFound("Berkas backup tidak ditemukan")
+[2m2026-12-05T04:14:49.097676Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup request failed: NotFound("Berkas backup tidak ditemukan")
+[2m2026-12-05T04:14:49.123245Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get product by ID failed: NotFound("Product not found")
+[2m2026-12-05T04:14:49.155279Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Delete product failed: NotFound("Product not found")
+[2m2026-12-05T04:14:49.160676Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::subscription_handlers[0m[2m:[0m Deactivate subscription plan failed: NotFound("Paket dengan id 999999 tidak ditemukan")
+[2m2026-12-05T04:14:49.870553Z[0m [32m INFO[0m [2mbackend_pos_rust::services::database_backup_service[0m[2m:[0m Database backup created [3mactor_id[0m[2m=[0m23 [3mactor_email[0m[2m=[0mtest.owner.17964440800890@example.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261205_041449_f2e6915a.dump [3msize_bytes[0m[2m=[0m212149
+[2m2026-12-05T04:14:49.888353Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Get customer failed: NotFound("Customer not found")
+[2m2026-12-05T04:14:49.907901Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::subscription_handlers[0m[2m:[0m Subscribe failed: Validation("Validasi gagal: langganan hanya tersedia untuk akun owner")
+[2m2026-12-05T04:14:49.916038Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Delete customer failed: NotFound("Customer not found")
+[2m2026-12-05T04:14:49.971928Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::employee_handlers[0m[2m:[0m Get employee by ID failed: NotFound("Employee not found")
+[2m2026-12-05T04:14:49.987372Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::employee_handlers[0m[2m:[0m Delete employee failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-05T04:14:50.116098Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Get cash session failed: NotFound("Cash session not found")
+[2m2026-12-05T04:14:50.131979Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Get cash session report failed: NotFound("Cash session not found")
+[2m2026-12-05T04:14:50.199626Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Lookup invoice for return failed: NotFound("Invoice not found")
+[2m2026-12-05T04:14:50.209198Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Get return failed: NotFound("Return not found")
+[2m2026-12-05T04:14:50.219641Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Approve return failed: NotFound("Return not found")
+[2m2026-12-05T04:14:50.280846Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Get supplier by ID failed: NotFound("Supplier not found")
+[2m2026-12-05T04:14:50.288507Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Update supplier failed: NotFound("Supplier not found")
+[2m2026-12-05T04:14:50.298369Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Delete supplier failed: NotFound("Supplier not found")
+[2m2026-12-05T04:14:50.502385Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Get Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:14:50.517916Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Send Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:14:50.534543Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Cancel Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:14:50.560851Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Update store product failed: NotFound("Store product not found")
+[2m2026-12-05T04:14:50.569023Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Unassign store product failed: NotFound("Store product not found")
+[2m2026-12-05T04:15:35.164165Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::change_password_handlers[0m[2m:[0m Change password failed for user_id=27: InvalidCurrentPassword
+[2m2026-12-05T04:15:35.791947Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m70 [3mcompressed_size[0m[2m=[0m73
+[2m2026-12-05T04:15:35.792633Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T04:15:35.863632Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m70 [3mcompressed_size[0m[2m=[0m73
+[2m2026-12-05T04:15:35.864345Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T04:15:35.927950Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Create product failed: Validation("Only JPG, JPEG, and PNG images are allowed")
+[2m2026-12-05T04:15:35.933969Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Check in failed: Forbidden("Akun ini tidak terhubung ke data karyawan")
+[2m2026-12-05T04:15:35.961834Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Check out failed: Forbidden("Akun ini tidak terhubung ke data karyawan")
+[2m2026-12-05T04:15:37.212169Z[0m [33m WARN[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Gagal menyimpan ke Redis: broken pipe
+[2m2026-12-05T04:15:37.788303Z[0m [33m WARN[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Gagal menyimpan ke Redis: broken pipe
+[2m2026-12-05T04:15:37.794974Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Delete User failed: NotFound("No user found to delete")
+[2m2026-12-05T04:15:37.879427Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Delete User failed: NotFound("No user found to delete")
+[2m2026-12-05T04:15:37.906614Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Delete attendance failed: NotFound("Attendance not found")
+[2m2026-12-05T04:15:37.954028Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: user not found for email: tidak-ada.17964441379406@example.com
+[2m2026-12-05T04:15:37.971148Z[0m [33m WARN[0m [2mbackend_pos_rust::handlers::auth_handlers[0m[2m:[0m ⚠️ Validation failed for email: bukan-email. Errors: ValidationErrors({"email": Field([ValidationError { code: "email", message: Some("Email tidak valid"), params: {"value": String("bukan-email")} }]), "password": Field([ValidationError { code: "length", message: Some("Password minimal 3 karakter"), params: {"value": String("x"), "min": Number(3)} }])})
+[2m2026-12-05T04:15:39.314666Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::daily_task_handlers[0m[2m:[0m Delete daily task failed: NotFound("Task not found")
+[2m2026-12-05T04:15:39.365809Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❗ Refresh token validation failed: 401 Unauthorized
+[2m2026-12-05T04:15:39.386107Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ⚠️ Logout without Authorization header
+[2m2026-12-05T04:15:39.386150Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-12-05T04:15:39.488170Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_handlers[0m[2m:[0m Delete Store failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-05T04:15:39.519853Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: GET /api/web/public/plans
+[2m2026-12-05T04:15:39.635606Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Get store expense failed: NotFound("Expense not found")
+[2m2026-12-05T04:15:39.783777Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Delete store expense failed: NotFound("Expense not found")
+[2m2026-12-05T04:15:39.873279Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::category_handlers[0m[2m:[0m Get category failed: NotFound("Category not found")
+[2m2026-12-05T04:15:39.937715Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::category_handlers[0m[2m:[0m Delete category failed: NotFound("Category not found")
+[2m2026-12-05T04:15:40.054898Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::discount_handlers[0m[2m:[0m Get discount failed: NotFound("Discount not found")
+[2m2026-12-05T04:15:40.103692Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::discount_handlers[0m[2m:[0m Delete discount failed: NotFound("Discount not found")
+[2m2026-12-05T04:15:40.151029Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: broken pipe
+[2m2026-12-05T04:15:40.209546Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Get membership tier failed: NotFound("Membership tier not found")
+[2m2026-12-05T04:15:40.237305Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Delete membership tier failed: NotFound("Membership tier not found")
+[2m2026-12-05T04:15:40.252375Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup request failed: NotFound("Berkas backup tidak ditemukan")
+[2m2026-12-05T04:15:40.270683Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup request failed: NotFound("Berkas backup tidak ditemukan")
+[2m2026-12-05T04:15:40.310440Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get product by ID failed: NotFound("Product not found")
+[2m2026-12-05T04:15:40.340831Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::subscription_handlers[0m[2m:[0m Deactivate subscription plan failed: NotFound("Paket dengan id 999999 tidak ditemukan")
+[2m2026-12-05T04:15:40.344727Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Delete product failed: NotFound("Product not found")
+[2m2026-12-05T04:15:40.831240Z[0m [32m INFO[0m [2mbackend_pos_rust::services::database_backup_service[0m[2m:[0m Database backup created [3mactor_id[0m[2m=[0m27 [3mactor_email[0m[2m=[0mtest.owner.17964441328630@example.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261205_041540_bbdad704.dump [3msize_bytes[0m[2m=[0m213704
+[2m2026-12-05T04:15:40.869672Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Get customer failed: NotFound("Customer not found")
+[2m2026-12-05T04:15:40.875210Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::subscription_handlers[0m[2m:[0m Subscribe failed: Validation("Validasi gagal: langganan hanya tersedia untuk akun owner")
+[2m2026-12-05T04:15:40.885914Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Delete customer failed: NotFound("Customer not found")
+[2m2026-12-05T04:15:40.915936Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::employee_handlers[0m[2m:[0m Get employee by ID failed: NotFound("Employee not found")
+[2m2026-12-05T04:15:40.928551Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::employee_handlers[0m[2m:[0m Delete employee failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-05T04:15:41.010418Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Get cash session failed: NotFound("Cash session not found")
+[2m2026-12-05T04:15:41.020986Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Get cash session report failed: NotFound("Cash session not found")
+[2m2026-12-05T04:15:41.066043Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Lookup invoice for return failed: NotFound("Invoice not found")
+[2m2026-12-05T04:15:41.071089Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Get return failed: NotFound("Return not found")
+[2m2026-12-05T04:15:41.076062Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Approve return failed: NotFound("Return not found")
+[2m2026-12-05T04:15:41.117211Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Get supplier by ID failed: NotFound("Supplier not found")
+[2m2026-12-05T04:15:41.125285Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Update supplier failed: NotFound("Supplier not found")
+[2m2026-12-05T04:15:41.130398Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Delete supplier failed: NotFound("Supplier not found")
+[2m2026-12-05T04:15:41.273536Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Get Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:15:41.283263Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Send Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:15:41.296123Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Cancel Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:15:41.319446Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Update store product failed: NotFound("Store product not found")
+[2m2026-12-05T04:15:41.326554Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Unassign store product failed: NotFound("Store product not found")
+[2m2026-12-05T04:16:35.374274Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-05T04:20:13.289064Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T04:24:20.967177Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::change_password_handlers[0m[2m:[0m Change password failed for user_id=31: InvalidCurrentPassword
+[2m2026-12-05T04:24:22.291535Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m70 [3mcompressed_size[0m[2m=[0m73
+[2m2026-12-05T04:24:22.292704Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T04:24:22.522090Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image compressed [3moriginal_size[0m[2m=[0m70 [3mcompressed_size[0m[2m=[0m73
+[2m2026-12-05T04:24:22.522991Z[0m [33m WARN[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m exiftool not installed - skipping metadata processing
+[2m2026-12-05T04:24:22.618383Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Create product failed: Validation("Only JPG, JPEG, and PNG images are allowed")
+[2m2026-12-05T04:24:22.624032Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Check in failed: Forbidden("Akun ini tidak terhubung ke data karyawan")
+[2m2026-12-05T04:24:22.664130Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Check out failed: Forbidden("Akun ini tidak terhubung ke data karyawan")
+[2m2026-12-05T04:24:25.349609Z[0m [33m WARN[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Gagal menyimpan ke Redis: timed out
+[2m2026-12-05T04:24:26.431456Z[0m [33m WARN[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Gagal menyimpan ke Redis: timed out
+[2m2026-12-05T04:24:26.444785Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Delete User failed: NotFound("No user found to delete")
+[2m2026-12-05T04:24:26.539811Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::user_handlers[0m[2m:[0m Delete User failed: NotFound("No user found to delete")
+[2m2026-12-05T04:24:26.571230Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::attendance_handlers[0m[2m:[0m Delete attendance failed: NotFound("Attendance not found")
+[2m2026-12-05T04:24:26.619651Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: user not found for email: tidak-ada.17964446666046@example.com
+[2m2026-12-05T04:24:26.635410Z[0m [33m WARN[0m [2mbackend_pos_rust::handlers::auth_handlers[0m[2m:[0m ⚠️ Validation failed for email: bukan-email. Errors: ValidationErrors({"password": Field([ValidationError { code: "length", message: Some("Password minimal 3 karakter"), params: {"min": Number(3), "value": String("x")} }]), "email": Field([ValidationError { code: "email", message: Some("Email tidak valid"), params: {"value": String("bukan-email")} }])})
+[2m2026-12-05T04:24:27.973798Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::daily_task_handlers[0m[2m:[0m Delete daily task failed: NotFound("Task not found")
+[2m2026-12-05T04:24:28.028732Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❗ Refresh token validation failed: 401 Unauthorized
+[2m2026-12-05T04:24:28.054546Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ⚠️ Logout without Authorization header
+[2m2026-12-05T04:24:28.054595Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-12-05T04:24:28.184593Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_handlers[0m[2m:[0m Delete Store failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-05T04:24:28.219626Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: GET /api/web/public/plans
+[2m2026-12-05T04:24:28.364985Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Get store expense failed: NotFound("Expense not found")
+[2m2026-12-05T04:24:28.415940Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Delete store expense failed: NotFound("Expense not found")
+[2m2026-12-05T04:24:28.578961Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::category_handlers[0m[2m:[0m Get category failed: NotFound("Category not found")
+[2m2026-12-05T04:24:28.667284Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::category_handlers[0m[2m:[0m Delete category failed: NotFound("Category not found")
+[2m2026-12-05T04:24:28.793913Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::discount_handlers[0m[2m:[0m Get discount failed: NotFound("Discount not found")
+[2m2026-12-05T04:24:28.864917Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::discount_handlers[0m[2m:[0m Delete discount failed: NotFound("Discount not found")
+[2m2026-12-05T04:24:29.428980Z[0m [31mERROR[0m [2mbackend_pos_rust::services::super_admin_service[0m[2m:[0m System monitoring: redis check failed: timed out
+[2m2026-12-05T04:24:29.522285Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Get membership tier failed: NotFound("Membership tier not found")
+[2m2026-12-05T04:24:29.558976Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Delete membership tier failed: NotFound("Membership tier not found")
+[2m2026-12-05T04:24:29.571651Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup request failed: NotFound("Berkas backup tidak ditemukan")
+[2m2026-12-05T04:24:29.589788Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::database_backup_handlers[0m[2m:[0m Database backup request failed: NotFound("Berkas backup tidak ditemukan")
+[2m2026-12-05T04:24:29.631074Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get product by ID failed: NotFound("Product not found")
+[2m2026-12-05T04:24:29.661146Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::subscription_handlers[0m[2m:[0m Deactivate subscription plan failed: NotFound("Paket dengan id 999999 tidak ditemukan")
+[2m2026-12-05T04:24:29.666573Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Delete product failed: NotFound("Product not found")
+[2m2026-12-05T04:24:30.190788Z[0m [32m INFO[0m [2mbackend_pos_rust::services::database_backup_service[0m[2m:[0m Database backup created [3mactor_id[0m[2m=[0m31 [3mactor_email[0m[2m=[0mtest.owner.17964446586950@example.com [3mfile_name[0m[2m=[0mdb_pos_trixora_20261205_042429_ab10e831.dump [3msize_bytes[0m[2m=[0m215316
+[2m2026-12-05T04:24:30.226530Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Get customer failed: NotFound("Customer not found")
+[2m2026-12-05T04:24:30.231197Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::subscription_handlers[0m[2m:[0m Subscribe failed: Validation("Validasi gagal: langganan hanya tersedia untuk akun owner")
+[2m2026-12-05T04:24:30.241284Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Delete customer failed: NotFound("Customer not found")
+[2m2026-12-05T04:24:30.276784Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::employee_handlers[0m[2m:[0m Get employee by ID failed: NotFound("Employee not found")
+[2m2026-12-05T04:24:30.288410Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::employee_handlers[0m[2m:[0m Delete employee failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-05T04:24:30.383815Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Get cash session failed: NotFound("Cash session not found")
+[2m2026-12-05T04:24:30.393664Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Get cash session report failed: NotFound("Cash session not found")
+[2m2026-12-05T04:24:30.452571Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Lookup invoice for return failed: NotFound("Invoice not found")
+[2m2026-12-05T04:24:30.460710Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Get return failed: NotFound("Return not found")
+[2m2026-12-05T04:24:30.470854Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Approve return failed: NotFound("Return not found")
+[2m2026-12-05T04:24:30.589368Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Get supplier by ID failed: NotFound("Supplier not found")
+[2m2026-12-05T04:24:30.600048Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Update supplier failed: NotFound("Supplier not found")
+[2m2026-12-05T04:24:30.611524Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Delete supplier failed: NotFound("Supplier not found")
+[2m2026-12-05T04:24:31.213614Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Get Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:24:31.230002Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Send Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:24:31.255267Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::stock_transfer_handlers[0m[2m:[0m Cancel Stock Transfer failed: NotFound("Stock transfer not found")
+[2m2026-12-05T04:24:31.284375Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Update store product failed: NotFound("Store product not found")
+[2m2026-12-05T04:24:31.289890Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Unassign store product failed: NotFound("Store product not found")
+[2m2026-12-05T04:35:43.739602Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T05:59:36.157942Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-05T06:42:04.830833Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: officialimam03@gmail.com
+[2m2026-12-05T06:42:22.729237Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: officialimam03@gmail.com
+[2m2026-12-05T06:57:23.505347Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-05T07:08:54.698248Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com

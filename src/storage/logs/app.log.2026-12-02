@@ -1,0 +1,341 @@
+[2m2026-12-02T04:25:55.683724Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T04:34:05.652542Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T04:34:08.503537Z[0m [33m WARN[0m [2msqlx::pool::acquire[0m[2m:[0m acquired connection, but time to acquire exceeded slow threshold [3macquired_after_secs[0m[2m=[0m2.4159889 [3mslow_acquire_threshold_secs[0m[2m=[0m2.0
+[2m2026-12-02T05:10:01.632702Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T05:20:24.733588Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T05:21:01.968813Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T05:21:05.270040Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T05:21:08.469207Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T05:21:17.740841Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T05:23:22.226545Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T05:26:40.467686Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T05:26:45.593657Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: salim@gmail.com
+[2m2026-12-02T05:29:29.126777Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: salim@gmail.com
+[2m2026-12-02T05:29:31.618627Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T05:30:07.424778Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T05:30:12.504044Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T05:33:08.637239Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T05:33:19.995816Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T05:36:56.504144Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T05:37:50.817367Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T05:38:01.431624Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: salim@gmail.com
+[2m2026-12-02T05:40:20.429633Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: salim@gmail.com
+[2m2026-12-02T05:40:29.648483Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: salim@gmail.com
+[2m2026-12-02T05:41:22.486329Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: salim@gmail.com
+[2m2026-12-02T05:41:23.790995Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: salim@gmail.com
+[2m2026-12-02T05:41:27.826011Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: salim@gmail.com
+[2m2026-12-02T05:41:37.490677Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: salim@gmail.com
+[2m2026-12-02T05:41:39.745104Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T05:41:51.614942Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T05:41:56.708560Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: qanita@gmail.com
+[2m2026-12-02T05:42:31.512120Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: qanita@gmail.com
+[2m2026-12-02T05:42:33.669034Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T05:43:36.159457Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T05:43:39.010513Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T05:53:13.504936Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T05:55:44.908349Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T05:57:36.910207Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Create cash transaction failed: Conflict("Cash session is closed; no new transaction can be recorded")
+[2m2026-12-02T05:57:54.264925Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Get cash session failed: Forbidden("Forbidden: cashier can only access their own cash session")
+[2m2026-12-02T05:57:54.335124Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Open cash session failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-02T05:59:32.006268Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T05:59:52.428915Z[0m [31mERROR[0m [2mbackend_pos_rust::services::checkout_service[0m[2m:[0m Checkout failed: "Open cash session required before processing a cash payment"
+[2m2026-12-02T05:59:52.429419Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Conflict("Open cash session required before processing a cash payment")
+[2m2026-12-02T06:02:28.764597Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T06:03:18.558922Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Open cash session failed: Conflict("This cashier already has an open cash session for this store")
+[2m2026-12-02T06:03:18.577043Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Create cash transaction failed: Validation("Transaction type must be one of: CASH_IN, CASH_OUT, EXPENSE, REFUND")
+[2m2026-12-02T06:03:18.582890Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Create cash transaction failed: Validation("Transaction amount must be greater than 0")
+[2m2026-12-02T06:04:22.574310Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T06:12:08.861023Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T06:14:23.898675Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T06:14:36.033878Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T06:30:01.737944Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T06:33:14.626384Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T06:37:07.377955Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T06:37:45.211935Z[0m [31mERROR[0m [2mbackend_pos_rust::services::return_service[0m[2m:[0m Reload return failed: Query Error: error occurred while decoding column 1: mismatched types; Rust type `core::option::Option<i32>` (as SQL type `INT4`) is not compatible with SQL type `INT8`
+[2m2026-12-02T06:37:45.212132Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Create return failed: Internal("Reload return failed")
+[2m2026-12-02T06:37:45.212209Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Reload return failed
+[2m2026-12-02T06:39:21.707318Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T06:39:41.714705Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Create return failed: Validation("Return quantity for Susu exceeds the returnable quantity (0 available)")
+[2m2026-12-02T06:39:41.739864Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Create return failed: Forbidden("Forbidden: cashier can only return their own transactions")
+[2m2026-12-02T06:39:46.791479Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Approve return failed: Conflict("Return is not in a status that allows this action")
+[2m2026-12-02T06:39:51.058600Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Approve return failed: Conflict("Return is not in a status that allows this action")
+[2m2026-12-02T06:39:51.088624Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Approve return failed: Conflict("Return is not in a status that allows this action")
+[2m2026-12-02T06:41:09.941037Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T06:41:27.372935Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T06:41:58.414780Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T06:43:00.589905Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T06:44:36.932922Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T06:45:23.044477Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T06:55:26.987636Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T06:55:36.330733Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: salim@gmail.com
+[2m2026-12-02T06:59:00.798744Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T06:59:30.726770Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Create supplier failed: Conflict("Supplier code \"SUP-SMOKE-01\" is already used")
+[2m2026-12-02T06:59:30.758019Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Create supplier failed: Validation("Validasi gagal: ValidationErrors({\"name\": Field([ValidationError { code: \"length\", message: Some(\"Supplier name must be between 2 and 150 characters\"), params: {\"max\": Number(150), \"value\": String(\"A\"), \"min\": Number(2)} }])})")
+[2m2026-12-02T06:59:30.764525Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Create supplier failed: Validation("Validasi gagal: ValidationErrors({\"email\": Field([ValidationError { code: \"email\", message: Some(\"Invalid email format\"), params: {\"value\": String(\"not-an-email\")} }])})")
+[2m2026-12-02T06:59:30.772482Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Create supplier failed: Validation("payment_term_days must be between 0 and 365")
+[2m2026-12-02T06:59:31.326458Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Create supplier failed: Validation("store_id is required: supplier is registered for the store you manage")
+[2m2026-12-02T06:59:31.384458Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Create supplier failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-02T06:59:31.418627Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Get supplier by ID failed: Forbidden("Forbidden: supplier is outside your access scope")
+[2m2026-12-02T06:59:31.425555Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Update supplier failed: Forbidden("Forbidden: supplier belongs to another owner")
+[2m2026-12-02T06:59:31.430992Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Delete supplier failed: Forbidden("Forbidden: supplier belongs to another owner")
+[2m2026-12-02T06:59:31.480454Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Get supplier by ID failed: NotFound("Supplier not found")
+[2m2026-12-02T06:59:31.486096Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Delete supplier failed: NotFound("Supplier not found")
+[2m2026-12-02T06:59:31.522841Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Delete supplier failed: NotFound("Supplier not found")
+[2m2026-12-02T06:59:48.086769Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:00:05.137135Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::supplier_handlers[0m[2m:[0m Update supplier failed: Conflict("Supplier code \"SUP-U2\" is already used")
+[2m2026-12-02T07:01:04.755900Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: salim@gmail.com
+[2m2026-12-02T07:01:59.103649Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: salim@gmail.com
+[2m2026-12-02T07:02:03.423806Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T07:03:07.735642Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:04:45.768982Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T07:05:09.473722Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:05:17.359177Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T07:27:40.364413Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:28:29.473628Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:29:13.113384Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T07:29:16.537126Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T07:29:19.390797Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T07:29:23.254691Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Validation("Validasi gagal: ValidationErrors({\"user_id\": Field([ValidationError { code: \"range\", message: Some(\"user_id must be greater than 0\"), params: {\"min\": Number(1), \"value\": Number(0)} }])})")
+[2m2026-12-02T07:29:23.290766Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Validation("Validasi gagal: ValidationErrors({\"user_id\": Field([ValidationError { code: \"range\", message: Some(\"user_id must be greater than 0\"), params: {\"min\": Number(1), \"value\": Number(0)} }])})")
+[2m2026-12-02T07:29:23.307462Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Validation("Validasi gagal: ValidationErrors({\"user_id\": Field([ValidationError { code: \"range\", message: Some(\"user_id must be greater than 0\"), params: {\"value\": Number(0), \"min\": Number(1)} }])})")
+[2m2026-12-02T07:29:23.324714Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Validation("Validasi gagal: ValidationErrors({\"user_id\": Field([ValidationError { code: \"range\", message: Some(\"user_id must be greater than 0\"), params: {\"value\": Number(0), \"min\": Number(1)} }])})")
+[2m2026-12-02T07:29:23.368591Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Validation("Validasi gagal: ValidationErrors({\"user_id\": Field([ValidationError { code: \"range\", message: Some(\"user_id must be greater than 0\"), params: {\"value\": Number(0), \"min\": Number(1)} }])})")
+[2m2026-12-02T07:29:23.384031Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Validation("Validasi gagal: ValidationErrors({\"user_id\": Field([ValidationError { code: \"range\", message: Some(\"user_id must be greater than 0\"), params: {\"value\": Number(0), \"min\": Number(1)} }])})")
+[2m2026-12-02T07:29:55.146931Z[0m [31mERROR[0m [2mbackend_pos_rust::services::checkout_service[0m[2m:[0m Checkout failed: "Open cash session required before processing a cash payment"
+[2m2026-12-02T07:29:55.147018Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Conflict("Open cash session required before processing a cash payment")
+[2m2026-12-02T07:30:09.825121Z[0m [31mERROR[0m [2mbackend_pos_rust::services::checkout_service[0m[2m:[0m Checkout failed: "Minimum redeem is 10 points"
+[2m2026-12-02T07:30:09.825201Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Internal("Checkout failed")
+[2m2026-12-02T07:30:09.825306Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Checkout failed
+[2m2026-12-02T07:30:09.958836Z[0m [31mERROR[0m [2mbackend_pos_rust::services::checkout_service[0m[2m:[0m Checkout failed: "Not enough points: balance is 108, requested 99999"
+[2m2026-12-02T07:30:09.958947Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Internal("Checkout failed")
+[2m2026-12-02T07:30:09.959005Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Checkout failed
+[2m2026-12-02T07:30:10.085599Z[0m [31mERROR[0m [2mbackend_pos_rust::services::checkout_service[0m[2m:[0m Checkout failed: "Points can only be used by an active member of an active loyalty program"
+[2m2026-12-02T07:30:10.085725Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Internal("Checkout failed")
+[2m2026-12-02T07:30:10.085764Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::api_error[0m[2m:[0m [api-error] 500: Checkout failed
+[2m2026-12-02T07:31:58.517470Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:32:36.991784Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:32:47.611388Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Create return failed: Validation("Item condition must be one of: RESTOCK, QUARANTINE, DAMAGED")
+[2m2026-12-02T07:32:47.766170Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Create return failed: Validation("Item condition must be one of: RESTOCK, QUARANTINE, DAMAGED")
+[2m2026-12-02T07:32:53.777878Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Create return failed: Validation("Item condition must be one of: RESTOCK, QUARANTINE, DAMAGED")
+[2m2026-12-02T07:34:52.817451Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:37:39.669486Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:37:50.283152Z[0m [31mERROR[0m [2mbackend_pos_rust::services::checkout_service[0m[2m:[0m Checkout failed: "Not enough points: balance is 0, requested 40"
+[2m2026-12-02T07:37:50.283282Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Conflict("Not enough points: balance is 0, requested 40")
+[2m2026-12-02T07:39:04.167401Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:39:17.517878Z[0m [31mERROR[0m [2mbackend_pos_rust::services::checkout_service[0m[2m:[0m Checkout failed: "Not enough points: balance is 0, requested 40"
+[2m2026-12-02T07:39:17.518032Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Conflict("Not enough points: balance is 0, requested 40")
+[2m2026-12-02T07:39:41.307573Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:39:57.799953Z[0m [31mERROR[0m [2mbackend_pos_rust::services::checkout_service[0m[2m:[0m Checkout failed: "Not enough points: balance is 0, requested 40"
+[2m2026-12-02T07:39:57.800127Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Conflict("Not enough points: balance is 0, requested 40")
+[2m2026-12-02T07:40:06.624175Z[0m [31mERROR[0m [2mbackend_pos_rust::services::checkout_service[0m[2m:[0m Checkout failed: "Not enough points: balance is 0, requested 40"
+[2m2026-12-02T07:40:06.624258Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::checkout_handlers[0m[2m:[0m Checkout failed: Conflict("Not enough points: balance is 0, requested 40")
+[2m2026-12-02T07:40:20.441275Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::return_handlers[0m[2m:[0m Approve return failed: Conflict("Return is not in a status that allows this action")
+[2m2026-12-02T07:41:54.884520Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T07:45:04.536919Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T07:52:30.649575Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T08:00:51.213138Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T08:01:34.433237Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T08:02:01.856460Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: POST /api/web/auth/login
+[2m2026-12-02T08:02:25.115311Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-02T08:02:43.097804Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-02T08:02:43.768645Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-02T08:02:44.656289Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-02T08:02:45.243876Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-02T08:02:46.125979Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-02T08:03:25.234517Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T08:03:57.373990Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❗ Refresh token validation failed: 401 Unauthorized
+[2m2026-12-02T08:04:47.128105Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-02T08:04:47.669582Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-02T08:04:48.158670Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-02T08:04:48.886308Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: officialimam03@gmail.com
+[2m2026-12-02T08:04:49.409206Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T08:04:55.700428Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T08:04:56.425037Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: rahmaindriani288@gmail.com
+[2m2026-12-02T08:04:57.162029Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: salim@gmail.com
+[2m2026-12-02T08:04:57.943502Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: qanita@gmail.com
+[2m2026-12-02T08:05:04.279220Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: rahmaindriani288@gmail.com
+[2m2026-12-02T08:05:05.200566Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: rahmaindriani288@gmail.com
+[2m2026-12-02T08:05:06.085264Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: rahmaindriani288@gmail.com
+[2m2026-12-02T08:05:06.734530Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: salim@gmail.com
+[2m2026-12-02T08:05:07.424608Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: salim@gmail.com
+[2m2026-12-02T08:05:07.977040Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: salim@gmail.com
+[2m2026-12-02T08:05:08.553041Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: qanita@gmail.com
+[2m2026-12-02T08:05:09.109628Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: qanita@gmail.com
+[2m2026-12-02T08:05:09.695976Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: qanita@gmail.com
+[2m2026-12-02T08:05:22.812433Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T08:05:36.296817Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Create customer failed: Validation("Validasi gagal: ValidationErrors({\"email\": Field([ValidationError { code: \"email\", message: Some(\"Invalid email format\"), params: {\"value\": String(\"\")} }])})")
+[2m2026-12-02T08:05:44.510500Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::customer_handlers[0m[2m:[0m Create customer failed: Validation("Validasi gagal: ValidationErrors({\"email\": Field([ValidationError { code: \"email\", message: Some(\"Invalid email format\"), params: {\"value\": String(\"\")} }])})")
+[2m2026-12-02T08:07:44.748485Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T08:09:37.824002Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T08:09:42.065508Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T08:17:46.804902Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T08:17:57.314464Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T08:18:03.924850Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: salim@gmail.com
+[2m2026-12-02T08:18:15.872452Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: salim@gmail.com
+[2m2026-12-02T08:18:18.478477Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T13:09:21.375807Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:09:33.778630Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:21:30.133623Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:25:37.873841Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:27:55.470331Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T13:28:20.521853Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T13:28:39.727050Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::owner_report_handlers[0m[2m:[0m Owner report request failed: Validation("Validasi gagal: toko #999 tidak ditemukan atau bukan milik Anda")
+[2m2026-12-02T13:28:39.762107Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::owner_report_handlers[0m[2m:[0m Owner report request failed: Validation("Validasi gagal: start_date dan end_date harus dikirim bersamaan")
+[2m2026-12-02T13:31:28.800384Z[0m [33m WARN[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Gagal menyimpan ke Redis: timed out
+[2m2026-12-02T13:31:54.964043Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tk-manager-65398@example.com
+[2m2026-12-02T13:32:52.873044Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:35:54.601256Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T13:36:09.603702Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T13:36:14.017206Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T13:38:30.339812Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:43:40.936652Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T13:43:46.944582Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: qanita@gmail.com
+[2m2026-12-02T13:45:51.690411Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T13:45:57.733269Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T13:46:09.167679Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T13:46:44.629615Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::discount_handlers[0m[2m:[0m Update discount status failed: Validation("Discount has expired and cannot be activated again")
+[2m2026-12-02T13:47:07.341986Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:47:10.280553Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:47:12.150439Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T13:47:14.789557Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T13:47:45.546635Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:48:17.110916Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T13:48:34.594128Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T13:49:31.908780Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:50:26.854643Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:50:49.531278Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T13:51:09.968250Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T14:12:06.717056Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T14:13:04.063898Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T14:15:22.998875Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T14:15:29.611171Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: qanita@gmail.com
+[2m2026-12-02T14:20:31.489782Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: qanita@gmail.com
+[2m2026-12-02T14:20:51.818828Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: rahmaindriani288@gmail.com
+[2m2026-12-02T14:25:23.476825Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: rahmaindriani288@gmail.com
+[2m2026-12-02T14:25:35.360392Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:36:23.537943Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T14:36:51.427444Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:36:56.551758Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:37:17.444471Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:37:36.569277Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:37:38.298294Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::cash_handlers[0m[2m:[0m Create cash transaction failed: Validation("Transaction type must be one of: CASH_IN, CASH_OUT, REFUND")
+[2m2026-12-02T14:37:39.421902Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Create store expense failed: Validation("Sesi kas sudah ditutup; pengeluaran tidak bisa diubah atau dihapus")
+[2m2026-12-02T14:37:55.961554Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:37:56.897774Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Create store expense failed: Validation("Sesi kas yang dipilih bukan milik toko pengeluaran ini")
+[2m2026-12-02T14:37:57.506287Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Update store expense failed: Validation("Sesi kas sudah ditutup; pengeluaran tidak bisa diubah atau dihapus")
+[2m2026-12-02T14:37:57.813390Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_expense_handlers[0m[2m:[0m Delete store expense failed: Validation("Sesi kas sudah ditutup; pengeluaran tidak bisa diubah atau dihapus")
+[2m2026-12-02T14:39:20.173787Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:39:25.956541Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:39:35.770341Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:40:13.728973Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T14:41:14.848543Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T14:41:24.897079Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:41:42.576949Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:53:04.051060Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T14:53:20.900642Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:53:22.040383Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Get membership tiers failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-02T14:53:22.672311Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::membership_tier_handlers[0m[2m:[0m Create membership tier failed: Conflict("Tier name \"TEST Tier Owner\" is already used by this owner")
+[2m2026-12-02T14:54:04.611179Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T14:55:29.762135Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T14:55:41.117416Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:03:28.924447Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:04:06.267740Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T15:04:10.257284Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:04:14.297980Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T15:04:17.457754Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:05:53.121492Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:06:25.717022Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: POST /api/web/auth/login
+[2m2026-12-02T15:06:30.440716Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: POST /api/web/auth/login
+[2m2026-12-02T15:06:31.448708Z[0m [33m WARN[0m [2mbackend_pos_rust::config::api_key[0m[2m:[0m [api_key] header x-api-key/Authorization kosong: POST /api/web/auth/login
+[2m2026-12-02T15:14:30.260606Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:17:14.756639Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:19:38.581565Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:19:43.908123Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:20:18.643832Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:20:31.512348Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:20:32.967723Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:21:26.775821Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:21:36.295317Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:22:50.939595Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:22:51.404518Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:26:56.533466Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:27:02.033699Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:32:05.078982Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:32:08.501024Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:32:10.406478Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:34:49.310118Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:34:58.437722Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:35:04.524029Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:35:55.612895Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:36:21.044452Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:36:29.738435Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:38:25.320837Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:39:43.750108Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:41:14.044818Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:41:19.145508Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:41:28.363503Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:41:34.738200Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:42:02.311874Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:42:11.497516Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:42:24.204808Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:53:39.493954Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T15:57:42.814131Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:57:54.362661Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:58:21.612526Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:58:21.704658Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get product by ID failed: Forbidden("Forbidden: product is outside your access scope")
+[2m2026-12-02T15:58:21.733603Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Update product failed: Forbidden("Forbidden: product belongs to another owner")
+[2m2026-12-02T15:58:21.739672Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Delete product failed: Forbidden("Forbidden: product belongs to another owner")
+[2m2026-12-02T15:58:34.833111Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T15:58:34.907461Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Assign store product failed: Validation("Product does not belong to the store owner")
+[2m2026-12-02T15:58:34.932712Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Assign store product failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-02T15:58:34.941293Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Bulk assign store products failed: Validation("All products must belong to the store owner")
+[2m2026-12-02T15:59:57.924689Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T16:00:14.992729Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T16:00:15.272262Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::product_handlers[0m[2m:[0m Get product by ID failed: NotFound("Product not found")
+[2m2026-12-02T16:01:50.707643Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T16:03:12.001603Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T16:04:33.429027Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T16:05:12.394083Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T16:06:37.229549Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T16:14:37.590870Z[0m [33m WARN[0m [2mbackend_pos_rust::services::user_service[0m[2m:[0m Gagal menyimpan ke Redis: timed out
+[2m2026-12-02T16:14:47.221427Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: officialimam03@gmail.com
+[2m2026-12-02T16:17:00.908197Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T16:17:22.132839Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T16:20:57.031360Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T16:21:02.360493Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: lulu2@example.com
+[2m2026-12-02T16:22:52.786586Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Get store products failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-02T16:23:19.016755Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: lulu2@example.com
+[2m2026-12-02T16:24:14.381420Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: lulu2@example.com
+[2m2026-12-02T16:29:26.917022Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: lulu2@example.com
+[2m2026-12-02T16:29:31.100110Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: lulu2@example.com
+[2m2026-12-02T16:32:26.699431Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T16:33:03.840249Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T16:33:10.178865Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: lulu2@example.com
+[2m2026-12-02T16:33:17.520288Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T16:33:38.728250Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T16:34:00.015716Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T16:34:00.398096Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::store_product_handlers[0m[2m:[0m Assign store product failed: Forbidden("Forbidden: store is not within your access scope")
+[2m2026-12-02T16:39:21.592783Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: lulu2@example.com
+[2m2026-12-02T16:39:43.135589Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: lulu2@example.com
+[2m2026-12-02T16:39:45.710742Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T16:39:59.294082Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T16:40:04.519374Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: qanita@gmail.com
+[2m2026-12-02T16:41:29.006419Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: qanita@gmail.com
+[2m2026-12-02T16:53:57.112923Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T16:55:28.515722Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🚫 Login denied: email not verified for email: verify_test_1796230522@example.com
+[2m2026-12-02T16:55:29.086708Z[0m [32m INFO[0m [2mbackend_pos_rust::services::email_verification_service[0m[2m:[0m Email verified for user_id=13
+[2m2026-12-02T16:55:30.426421Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: verify_test_1796230522@example.com
+[2m2026-12-02T16:55:30.434833Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::email_verification_handlers[0m[2m:[0m Email verification failed: InvalidToken
+[2m2026-12-02T16:56:40.306855Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::email_verification_handlers[0m[2m:[0m Email verification failed: InvalidToken
+[2m2026-12-02T17:00:46.994370Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T17:01:09.760579Z[0m [33m WARN[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🚫 Login denied: email not verified for email: verify_test_1796230862@example.com
+[2m2026-12-02T17:01:10.279572Z[0m [32m INFO[0m [2mbackend_pos_rust::services::email_verification_service[0m[2m:[0m Email verified for user_id=15
+[2m2026-12-02T17:01:11.401134Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: verify_test_1796230862@example.com
+[2m2026-12-02T17:01:11.475430Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::email_verification_handlers[0m[2m:[0m Email verification failed: InvalidToken
+[2m2026-12-02T17:07:28.473327Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-02T17:10:22.006138Z[0m [32m INFO[0m [2mbackend_pos_rust::services::email_verification_service[0m[2m:[0m Email verified for user_id=16
+[2m2026-12-02T17:10:32.499371Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: auxcine6@gmail.com
+[2m2026-12-02T17:11:58.112736Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: auxcine6@gmail.com
+[2m2026-12-02T17:12:03.397677Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-12-02T17:12:16.527001Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: officialimam03@gmail.com
+[2m2026-12-02T17:12:41.882709Z[0m [31mERROR[0m [2mbackend_pos_rust::handlers::email_verification_handlers[0m[2m:[0m Email verification failed: InvalidToken

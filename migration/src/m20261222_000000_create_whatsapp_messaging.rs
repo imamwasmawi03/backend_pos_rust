@@ -1,0 +1,920 @@
+use sea_orm_migration::prelude::*;
+
+#[derive(DeriveMigrationName)]
+pub struct Migration;
+
+/// Fitur messaging WhatsApp per toko:
+/// - `whatsapp_templates`: template pesan yang dapat dipakai ulang.
+/// - `whatsapp_broadcasts` + `whatsapp_broadcast_recipients`: siaran satu kali
+///   ke audiens pelanggan; penerima dicatat agar idempoten & bisa dilacak.
+/// - `whatsapp_campaigns` + `whatsapp_campaign_recipients`: kampanye
+///   terjadwal/bertahap dengan throttle per menit.
+/// - `whatsapp_reminders`: pengingat per pelanggan (sekali atau berulang).
+///
+/// Semua tabel hanya menyimpan metadata aplikasi. Kredensial WhatsApp tetap
+/// berada di SQLite milik `whatsapp-rust`.
+#[async_trait::async_trait]
+impl MigrationTrait for Migration {
+    async fn up(&self, manager: &SchemaManager) -> Result<(), DbErr> {
+        // ==================== TEMPLATES ====================
+        manager
+            .create_table(
+                Table::create()
+                    .table(WhatsappTemplates::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(WhatsappTemplates::Id)
+                            .integer()
+                            .not_null()
+                            .auto_increment()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappTemplates::StoreId)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappTemplates::Name)
+                            .string_len(100)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappTemplates::Category)
+                            .string_len(24)
+                            .not_null()
+                            .default("CUSTOM"),
+                    )
+                    .col(ColumnDef::new(WhatsappTemplates::Body).text().not_null())
+                    .col(
+                        ColumnDef::new(WhatsappTemplates::IsActive)
+                            .boolean()
+                            .not_null()
+                            .default(true),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappTemplates::CreatedBy)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappTemplates::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappTemplates::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_templates_store")
+                            .from(WhatsappTemplates::Table, WhatsappTemplates::StoreId)
+                            .to(Stores::Table, Stores::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_index(
+                Index::create()
+                    .if_not_exists()
+                    .name("uq_whatsapp_templates_store_name")
+                    .table(WhatsappTemplates::Table)
+                    .col(WhatsappTemplates::StoreId)
+                    .col(WhatsappTemplates::Name)
+                    .unique()
+                    .to_owned(),
+            )
+            .await?;
+
+        // ==================== BROADCASTS ====================
+        manager
+            .create_table(
+                Table::create()
+                    .table(WhatsappBroadcasts::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::Id)
+                            .integer()
+                            .not_null()
+                            .auto_increment()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::StoreId)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::Name)
+                            .string_len(100)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::TemplateId)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::MessageBody)
+                            .text()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::Audience)
+                            .string_len(24)
+                            .not_null()
+                            .default("ALL"),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::Status)
+                            .string_len(16)
+                            .not_null()
+                            .default("DRAFT"),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::SessionId)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::ScheduledAt)
+                            .timestamp_with_time_zone()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::TotalRecipients)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::SentCount)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::FailedCount)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::CreatedBy)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcasts::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_broadcasts_store")
+                            .from(WhatsappBroadcasts::Table, WhatsappBroadcasts::StoreId)
+                            .to(Stores::Table, Stores::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_broadcasts_template")
+                            .from(WhatsappBroadcasts::Table, WhatsappBroadcasts::TemplateId)
+                            .to(WhatsappTemplates::Table, WhatsappTemplates::Id)
+                            .on_delete(ForeignKeyAction::SetNull),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_broadcasts_session")
+                            .from(WhatsappBroadcasts::Table, WhatsappBroadcasts::SessionId)
+                            .to(WhatsappSessions::Table, WhatsappSessions::Id)
+                            .on_delete(ForeignKeyAction::SetNull),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_index(
+                Index::create()
+                    .if_not_exists()
+                    .name("idx_whatsapp_broadcasts_store_status")
+                    .table(WhatsappBroadcasts::Table)
+                    .col(WhatsappBroadcasts::StoreId)
+                    .col(WhatsappBroadcasts::Status)
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(WhatsappBroadcastRecipients::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::Id)
+                            .integer()
+                            .not_null()
+                            .auto_increment()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::BroadcastId)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::StoreId)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::CustomerId)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::PhoneNumber)
+                            .string_len(32)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::Status)
+                            .string_len(16)
+                            .not_null()
+                            .default("PENDING"),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::Attempts)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::ErrorMessage)
+                            .string_len(255)
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::MessageLogId)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::SentAt)
+                            .timestamp_with_time_zone()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappBroadcastRecipients::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_broadcast_recipients_broadcast")
+                            .from(
+                                WhatsappBroadcastRecipients::Table,
+                                WhatsappBroadcastRecipients::BroadcastId,
+                            )
+                            .to(WhatsappBroadcasts::Table, WhatsappBroadcasts::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_broadcast_recipients_store")
+                            .from(
+                                WhatsappBroadcastRecipients::Table,
+                                WhatsappBroadcastRecipients::StoreId,
+                            )
+                            .to(Stores::Table, Stores::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_broadcast_recipients_customer")
+                            .from(
+                                WhatsappBroadcastRecipients::Table,
+                                WhatsappBroadcastRecipients::CustomerId,
+                            )
+                            .to(Customers::Table, Customers::Id)
+                            .on_delete(ForeignKeyAction::SetNull),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_index(
+                Index::create()
+                    .if_not_exists()
+                    .name("idx_whatsapp_broadcast_recipients_status")
+                    .table(WhatsappBroadcastRecipients::Table)
+                    .col(WhatsappBroadcastRecipients::BroadcastId)
+                    .col(WhatsappBroadcastRecipients::Status)
+                    .to_owned(),
+            )
+            .await?;
+
+        // ==================== CAMPAIGNS ====================
+        manager
+            .create_table(
+                Table::create()
+                    .table(WhatsappCampaigns::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::Id)
+                            .integer()
+                            .not_null()
+                            .auto_increment()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::StoreId)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::Name)
+                            .string_len(100)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::TemplateId)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::MessageBody)
+                            .text()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::Audience)
+                            .string_len(24)
+                            .not_null()
+                            .default("ALL"),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::Status)
+                            .string_len(16)
+                            .not_null()
+                            .default("DRAFT"),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::SessionId)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::ScheduledAt)
+                            .timestamp_with_time_zone()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::ThrottlePerMinute)
+                            .integer()
+                            .not_null()
+                            .default(30),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::TotalRecipients)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::SentCount)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::FailedCount)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::LastRunAt)
+                            .timestamp_with_time_zone()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::CreatedBy)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaigns::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_campaigns_store")
+                            .from(WhatsappCampaigns::Table, WhatsappCampaigns::StoreId)
+                            .to(Stores::Table, Stores::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_campaigns_template")
+                            .from(WhatsappCampaigns::Table, WhatsappCampaigns::TemplateId)
+                            .to(WhatsappTemplates::Table, WhatsappTemplates::Id)
+                            .on_delete(ForeignKeyAction::SetNull),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_campaigns_session")
+                            .from(WhatsappCampaigns::Table, WhatsappCampaigns::SessionId)
+                            .to(WhatsappSessions::Table, WhatsappSessions::Id)
+                            .on_delete(ForeignKeyAction::SetNull),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_index(
+                Index::create()
+                    .if_not_exists()
+                    .name("idx_whatsapp_campaigns_store_status")
+                    .table(WhatsappCampaigns::Table)
+                    .col(WhatsappCampaigns::StoreId)
+                    .col(WhatsappCampaigns::Status)
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(WhatsappCampaignRecipients::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::Id)
+                            .integer()
+                            .not_null()
+                            .auto_increment()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::CampaignId)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::StoreId)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::CustomerId)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::PhoneNumber)
+                            .string_len(32)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::Status)
+                            .string_len(16)
+                            .not_null()
+                            .default("PENDING"),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::Attempts)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::ErrorMessage)
+                            .string_len(255)
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::MessageLogId)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::SentAt)
+                            .timestamp_with_time_zone()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappCampaignRecipients::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_campaign_recipients_campaign")
+                            .from(
+                                WhatsappCampaignRecipients::Table,
+                                WhatsappCampaignRecipients::CampaignId,
+                            )
+                            .to(WhatsappCampaigns::Table, WhatsappCampaigns::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_campaign_recipients_store")
+                            .from(
+                                WhatsappCampaignRecipients::Table,
+                                WhatsappCampaignRecipients::StoreId,
+                            )
+                            .to(Stores::Table, Stores::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_campaign_recipients_customer")
+                            .from(
+                                WhatsappCampaignRecipients::Table,
+                                WhatsappCampaignRecipients::CustomerId,
+                            )
+                            .to(Customers::Table, Customers::Id)
+                            .on_delete(ForeignKeyAction::SetNull),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_index(
+                Index::create()
+                    .if_not_exists()
+                    .name("idx_whatsapp_campaign_recipients_status")
+                    .table(WhatsappCampaignRecipients::Table)
+                    .col(WhatsappCampaignRecipients::CampaignId)
+                    .col(WhatsappCampaignRecipients::Status)
+                    .to_owned(),
+            )
+            .await?;
+
+        // ==================== REMINDERS ====================
+        manager
+            .create_table(
+                Table::create()
+                    .table(WhatsappReminders::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(WhatsappReminders::Id)
+                            .integer()
+                            .not_null()
+                            .auto_increment()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::StoreId)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::CustomerId)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::PhoneNumber)
+                            .string_len(32)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::TemplateId)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::MessageBody)
+                            .text()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::RemindAt)
+                            .timestamp_with_time_zone()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::Status)
+                            .string_len(16)
+                            .not_null()
+                            .default("SCHEDULED"),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::Recurrence)
+                            .string_len(16)
+                            .not_null()
+                            .default("NONE"),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::Attempts)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::ErrorMessage)
+                            .string_len(255)
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::MessageLogId)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::SentAt)
+                            .timestamp_with_time_zone()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::CreatedBy)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(WhatsappReminders::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_reminders_store")
+                            .from(WhatsappReminders::Table, WhatsappReminders::StoreId)
+                            .to(Stores::Table, Stores::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_reminders_template")
+                            .from(WhatsappReminders::Table, WhatsappReminders::TemplateId)
+                            .to(WhatsappTemplates::Table, WhatsappTemplates::Id)
+                            .on_delete(ForeignKeyAction::SetNull),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_wa_reminders_customer")
+                            .from(WhatsappReminders::Table, WhatsappReminders::CustomerId)
+                            .to(Customers::Table, Customers::Id)
+                            .on_delete(ForeignKeyAction::SetNull),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_index(
+                Index::create()
+                    .if_not_exists()
+                    .name("idx_whatsapp_reminders_due")
+                    .table(WhatsappReminders::Table)
+                    .col(WhatsappReminders::Status)
+                    .col(WhatsappReminders::RemindAt)
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_index(
+                Index::create()
+                    .if_not_exists()
+                    .name("idx_whatsapp_reminders_store")
+                    .table(WhatsappReminders::Table)
+                    .col(WhatsappReminders::StoreId)
+                    .col(WhatsappReminders::RemindAt)
+                    .to_owned(),
+            )
+            .await?;
+
+        Ok(())
+    }
+
+    async fn down(&self, manager: &SchemaManager) -> Result<(), DbErr> {
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(WhatsappReminders::Table)
+                    .if_exists()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(WhatsappCampaignRecipients::Table)
+                    .if_exists()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(WhatsappCampaigns::Table)
+                    .if_exists()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(WhatsappBroadcastRecipients::Table)
+                    .if_exists()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(WhatsappBroadcasts::Table)
+                    .if_exists()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(WhatsappTemplates::Table)
+                    .if_exists()
+                    .to_owned(),
+            )
+            .await?;
+        Ok(())
+    }
+}
+
+#[derive(DeriveIden)]
+enum WhatsappTemplates {
+    Table,
+    Id,
+    StoreId,
+    Name,
+    Category,
+    Body,
+    IsActive,
+    CreatedBy,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum WhatsappBroadcasts {
+    Table,
+    Id,
+    StoreId,
+    Name,
+    TemplateId,
+    MessageBody,
+    Audience,
+    Status,
+    SessionId,
+    ScheduledAt,
+    TotalRecipients,
+    SentCount,
+    FailedCount,
+    CreatedBy,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum WhatsappBroadcastRecipients {
+    Table,
+    Id,
+    BroadcastId,
+    StoreId,
+    CustomerId,
+    PhoneNumber,
+    Status,
+    Attempts,
+    ErrorMessage,
+    MessageLogId,
+    SentAt,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum WhatsappCampaigns {
+    Table,
+    Id,
+    StoreId,
+    Name,
+    TemplateId,
+    MessageBody,
+    Audience,
+    Status,
+    SessionId,
+    ScheduledAt,
+    ThrottlePerMinute,
+    TotalRecipients,
+    SentCount,
+    FailedCount,
+    LastRunAt,
+    CreatedBy,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum WhatsappCampaignRecipients {
+    Table,
+    Id,
+    CampaignId,
+    StoreId,
+    CustomerId,
+    PhoneNumber,
+    Status,
+    Attempts,
+    ErrorMessage,
+    MessageLogId,
+    SentAt,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum WhatsappReminders {
+    Table,
+    Id,
+    StoreId,
+    CustomerId,
+    PhoneNumber,
+    TemplateId,
+    MessageBody,
+    RemindAt,
+    Status,
+    Recurrence,
+    Attempts,
+    ErrorMessage,
+    MessageLogId,
+    SentAt,
+    CreatedBy,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum Stores {
+    Table,
+    Id,
+}
+
+#[derive(DeriveIden)]
+enum Customers {
+    Table,
+    Id,
+}
+
+#[derive(DeriveIden)]
+enum WhatsappSessions {
+    Table,
+    Id,
+}

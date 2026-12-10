@@ -1,0 +1,10 @@
+[2m2026-11-13T02:41:59.802583Z[0m [33m WARN[0m [2msqlx::pool::acquire[0m[2m:[0m acquired connection, but time to acquire exceeded slow threshold [3macquired_after_secs[0m[2m=[0m3.0527155 [3mslow_acquire_threshold_secs[0m[2m=[0m2.0
+[2m2026-11-13T02:41:59.868335Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-11-13T02:54:24.101170Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-13T02:54:34.969141Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-13T02:55:48.859158Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-13T02:56:15.761777Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-13T02:57:48.844018Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-13T03:05:48.118753Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com
+[2m2026-11-13T03:38:32.259810Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ Logout without Authorization header
+[2m2026-11-13T03:38:36.917799Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: officialimam03@gmail.com

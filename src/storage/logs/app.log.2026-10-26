@@ -1,0 +1,63 @@
+[2m2026-10-26T18:41:19.240236Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-26T20:31:21.866181Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-26T21:07:10.804263Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: owner@tokosejahtera.com
+[2m2026-10-26T21:08:24.902624Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T21:34:23.904412Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-26T21:37:03.883303Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-26T21:37:19.955914Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T21:37:46.388945Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T21:42:55.886145Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: tokomaju@example.com
+[2m2026-10-26T21:42:55.886231Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T21:43:53.852710Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-26T21:46:27.807131Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T21:47:21.475491Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: tokomaju@example.com
+[2m2026-10-26T21:47:21.475573Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T21:47:46.406176Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T21:47:50.429250Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: tokomaju@example.com
+[2m2026-10-26T21:47:50.429317Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T21:47:52.778350Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T21:47:56.333757Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: tokomaju@example.com
+[2m2026-10-26T21:47:56.333836Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T21:49:15.477024Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T21:49:22.229293Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: tokomaju@example.com
+[2m2026-10-26T21:49:22.229358Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T22:23:07.604109Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T22:23:29.038911Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: tokomaju@example.com
+[2m2026-10-26T22:23:29.038981Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T22:50:42.075418Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T22:50:58.399952Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: tokomaju@example.com
+[2m2026-10-26T22:50:58.400025Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T22:51:07.931194Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T23:08:11.288029Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: tokomaju@example.com
+[2m2026-10-26T23:08:11.288137Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T23:08:23.841610Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T23:08:29.994573Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T23:08:32.763121Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: tokomaju@example.com
+[2m2026-10-26T23:08:32.763190Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T23:18:22.881974Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T23:18:27.243719Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: tokomaju@example.com
+[2m2026-10-26T23:18:27.243780Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T23:18:32.320070Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ❌ Login failed: user not found for email: tokomaju@example.comw
+[2m2026-10-26T23:37:31.841342Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-26T23:39:02.635751Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: jenda@example.com
+[2m2026-10-26T23:39:07.997050Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: jenda@example.com
+[2m2026-10-26T23:39:07.997132Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T23:44:31.144696Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-26T23:45:57.972216Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: tokomaju@example.com
+[2m2026-10-26T23:45:57.972287Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T23:46:41.671290Z[0m [31mERROR[0m [2mbackend_rust::handlers::register_handlers[0m[2m:[0m Registration failed: Conflict("Email is already registered")
+[2m2026-10-26T23:46:49.729878Z[0m [31mERROR[0m [2mbackend_rust::handlers::register_handlers[0m[2m:[0m Registration failed: Conflict("Email is already registered")
+[2m2026-10-26T23:48:35.337445Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: cahaya@example.com
+[2m2026-10-26T23:48:44.876485Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: cahaya@example.com
+[2m2026-10-26T23:48:44.876551Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T23:55:34.858168Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-26T23:55:59.424832Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: jenda@example.com
+[2m2026-10-26T23:56:10.597542Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: jenda@example.com
+[2m2026-10-26T23:56:10.597622Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T23:56:20.840593Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ❌ Login failed: user not found for email: jenda@example.coma
+[2m2026-10-26T23:56:27.464924Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ❌ Login failed: invalid password for user: jenda@example.com
+[2m2026-10-26T23:56:31.588119Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: jenda@example.com
+[2m2026-10-26T23:57:26.746890Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: jenda@example.com
+[2m2026-10-26T23:57:26.746960Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-26T23:58:06.294764Z[0m [31mERROR[0m [2mbackend_rust::handlers::register_handlers[0m[2m:[0m Registration failed: Conflict("Email is already registered")
+[2m2026-10-26T23:58:56.107063Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: imam@uma.ac.id

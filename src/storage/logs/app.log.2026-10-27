@@ -1,0 +1,23 @@
+[2m2026-10-27T00:13:37.033405Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-27T00:13:51.227988Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: imam@uma.ac.id
+[2m2026-10-27T00:13:51.228047Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-27T00:13:52.921111Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: jenda@example.com
+[2m2026-10-27T00:18:52.170181Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ❗ Refresh token validation failed: 401 Unauthorized
+[2m2026-10-27T00:20:16.366888Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔄 Refreshed token for user: jenda@example.com
+[2m2026-10-27T00:26:24.978988Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: jenda@example.com
+[2m2026-10-27T00:26:24.979064Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-27T00:26:31.289613Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: jenda@example.com
+[2m2026-10-27T00:33:59.944766Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: jenda@example.com
+[2m2026-10-27T00:33:59.944830Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-27T00:34:09.480673Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: jenda@example.com
+[2m2026-10-27T00:45:10.733574Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-27T00:45:14.170697Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m 🚨 Refresh token reuse detected for user: jenda@example.com
+[2m2026-10-27T00:45:55.439834Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-27T00:49:34.588508Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-27T00:49:40.823381Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: tokomaju@example.com
+[2m2026-10-27T01:03:09.770660Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-10-27T01:03:16.124665Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ Logout with invalid or expired access token
+[2m2026-10-27T01:03:16.124731Z[0m [33m WARN[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ⚠️ No refresh_token cookie found during logout
+[2m2026-10-27T01:09:01.924812Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: jenda@example.com
+[2m2026-10-27T01:09:20.737893Z[0m [32m INFO[0m [2mbackend_rust::services::auth_service[0m[2m:[0m ✅ Login successful for user: jenda@example.com
+[2m2026-10-27T01:27:04.986019Z[0m [32m INFO[0m [2mbackend_rust::config::database[0m[2m:[0m Database connection successful
