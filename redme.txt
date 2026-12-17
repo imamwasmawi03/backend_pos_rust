@@ -97,3 +97,42 @@ Tugas:
 Jangan mengubah kode apa pun.
 
 Berikan laporan hasil analisis dan rekomendasi jika ada standar yang perlu disesuaikan dengan implementasi project saat ini.
+
+
+
+
+
+
+sudo bash -c '
+set -e
+
+echo "===== 1. CLEAN APT ====="
+apt-get clean
+apt-get autoclean
+apt-get autoremove -y
+
+echo "===== 2. CLEAN JOURNAL ====="
+journalctl --vacuum-time=7d
+
+echo "===== 3. CLEAN TEMP FILES ====="
+find /tmp -mindepth 1 -mtime +2 -delete
+
+echo "===== 4. CLEAN USER CACHE ====="
+sudo -u ubuntu python3 -m pip cache purge || true
+sudo -u ubuntu npm cache clean --force || true
+
+echo "===== 5. CLEAN OLD RUST DEBUG BUILD ====="
+if ! pgrep -af "/var/www/api-app.trixora.id/trixora_backend/target/debug" >/dev/null; then
+    rm -rf /var/www/api-app.trixora.id/trixora_backend/target/debug
+else
+    echo "Debug process detected. Skipping target/debug cleanup."
+fi
+
+echo "===== 6. DISK STATUS ====="
+df -h
+
+echo "===== CLEANUP COMPLETED ====="
+'
+
+
+sudo bash /usr/local/bin/clean-server

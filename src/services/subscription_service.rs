@@ -1,12 +1,19 @@
+use base64::Engine as _;
+use chrono::Utc;
+use rust_decimal::Decimal;
 use sea_orm::DatabaseConnection;
 use validator::Validate;
 
+use crate::dtos::dto_platform_qris as qris_dto;
 use crate::dtos::dto_subscription as dto;
 use crate::repositories::subscription_repository::SubscriptionRepository;
 use crate::services::notification_service::NotificationService;
+use crate::services::platform_qris_service::PlatformQrisService;
 
 const CYCLE_MONTHLY: &str = "bulanan";
 const CYCLE_YEARLY: &str = "tahunan";
+/// Satu-satunya metode pembayaran langganan: QRIS dinamis platform.
+const PAYMENT_METHOD_QRIS: &str = "QRIS";
 
 #[derive(Debug)]
 pub enum SubscriptionError {
@@ -89,6 +96,16 @@ fn normalize_cycle(raw: &str) -> Option<&'static str> {
     }
 }
 
+/// Normalisasi metode pembayaran. Pembayaran langganan hanya lewat QRIS
+/// dinamis platform, jadi metode lain ditolak agar modal pembayaran konsisten.
+fn normalize_payment_method(raw: &str) -> Option<&'static str> {
+    if raw.trim().eq_ignore_ascii_case(PAYMENT_METHOD_QRIS) {
+        Some(PAYMENT_METHOD_QRIS)
+    } else {
+        None
+    }
+}
+
 pub struct SubscriptionService;
 
 impl SubscriptionService {
@@ -146,12 +163,12 @@ impl SubscriptionService {
             )
         })?;
 
-        let payment_method = payload.payment_method.trim();
-        if payment_method.is_empty() {
-            return Err(SubscriptionError::Validation(
-                "Validasi gagal: metode pembayaran wajib diisi".to_string(),
-            ));
-        }
+        let payment_method =
+            normalize_payment_method(&payload.payment_method).ok_or_else(|| {
+                SubscriptionError::Validation(
+                    "Validasi gagal: pembayaran langganan hanya mendukung QRIS dinamis".to_string(),
+                )
+            })?;
 
         let code = payload.plan_id.trim().to_ascii_lowercase();
         let plan = SubscriptionRepository::find_plan_by_code(db, &code)
@@ -171,17 +188,16 @@ impl SubscriptionService {
                 SubscriptionError::Internal(e)
             })?;
 
-        // Ambil ulang ringkasan agar konsisten dengan data tersimpan.
+        // Ambil ulang ringkasan agar konsisten dengan data tersimpan. Tagihan
+        // baru masih PENDING, jadi `current` boleh None (belum berlangganan).
         let overview = SubscriptionRepository::get_overview(db, owner_id)
             .await
             .map_err(SubscriptionError::Internal)?;
 
-        let current = overview
-            .current
-            .clone()
-            .ok_or_else(|| SubscriptionError::Internal("Langganan gagal diaktifkan".to_string()))?;
+        let current = overview.current.clone();
 
         let invoice_item = dto::InvoiceItem {
+            id: invoice.id,
             invoice_number: invoice.invoice_number.clone(),
             date: invoice.created_at.date_naive().to_string(),
             plan_name: plan.name.clone(),
@@ -196,21 +212,21 @@ impl SubscriptionService {
         NotificationService::notify_super_admins(
             db,
             "SUBSCRIPTION",
-            "Langganan baru",
+            "Pembayaran langganan menunggu konfirmasi",
             format!(
-                "Owner #{} berlangganan paket {} ({}).",
-                owner_id, plan.name, cycle
+                "Owner #{} memilih paket {} ({}). Invoice {} menunggu pembayaran QRIS.",
+                owner_id, plan.name, cycle, invoice.invoice_number
             ),
             Some("/subscribers"),
         )
         .await;
 
-        // Notifikasi konfirmasi untuk owner yang berlangganan (best-effort).
+        // Notifikasi tagihan untuk owner (best-effort).
         NotificationService::notify_user(
             db,
             owner_id,
             "SUBSCRIPTION",
-            "Langganan dibuat",
+            "Tagihan langganan dibuat",
             format!(
                 "Invoice {} untuk paket {} ({}). Status pembayaran: {}.",
                 invoice.invoice_number, plan.name, cycle, invoice.payment_status
@@ -224,6 +240,138 @@ impl SubscriptionService {
             invoice: invoice_item,
             overview,
         })
+    }
+
+    /// Konfirmasi pembayaran tagihan langganan (SUPER_ADMIN).
+    ///
+    /// Setelah dikonfirmasi, paket aktif dan masa aktif dihitung ulang dari
+    /// waktu konfirmasi.
+    pub async fn confirm(
+        db: &DatabaseConnection,
+        subscription_id: i32,
+    ) -> Result<dto::ActiveSubscription, SubscriptionError> {
+        let invoice = SubscriptionRepository::confirm(db, subscription_id)
+            .await
+            .map_err(|e| {
+                let message = e.to_string();
+                if message.contains("tidak ditemukan") {
+                    SubscriptionError::NotFound(message)
+                } else {
+                    tracing::error!("Confirm subscription failed: {message}");
+                    SubscriptionError::Internal(message)
+                }
+            })?;
+
+        let plan = SubscriptionRepository::find_plan_by_id(db, invoice.plan_id)
+            .await
+            .map_err(|e| {
+                tracing::error!("Find subscription plan failed: {:?}", e);
+                SubscriptionError::Internal(e)
+            })?
+            .ok_or_else(|| {
+                SubscriptionError::NotFound(format!(
+                    "Paket dengan id {} tidak ditemukan",
+                    invoice.plan_id
+                ))
+            })?;
+
+        let period_days = if invoice.billing_cycle == CYCLE_YEARLY {
+            365
+        } else {
+            30
+        };
+        let period_end = invoice.period_end.unwrap_or(invoice.created_at);
+        let days_left = (period_end.date_naive() - Utc::now().date_naive())
+            .num_days()
+            .max(0);
+
+        // Notifikasi hasil konfirmasi untuk owner (best-effort).
+        NotificationService::notify_user(
+            db,
+            invoice.owner_id,
+            "SUBSCRIPTION",
+            "Pembayaran langganan dikonfirmasi",
+            format!(
+                "Invoice {} lunas. Paket {} ({}) aktif sampai {}.",
+                invoice.invoice_number,
+                plan.name,
+                invoice.billing_cycle,
+                period_end.format("%Y-%m-%d")
+            ),
+            Some("/subscribe"),
+        )
+        .await;
+
+        Ok(dto::ActiveSubscription {
+            plan_id: plan.code,
+            plan_name: plan.name,
+            billing_cycle: invoice.billing_cycle,
+            period_end: period_end.to_rfc3339(),
+            days_left,
+            period_days,
+        })
+    }
+
+    // ==================== QRIS PEMBAYARAN ====================
+
+    /// QR dinamis untuk modal pembayaran di halaman `/subscribe`.
+    ///
+    /// Nominal QR = total tagihan (harga paket sesuai siklus + PPN), sama
+    /// persis dengan nilai yang disimpan saat `subscribe` dipanggil.
+    /// `Ok(None)` bila SUPER_ADMIN belum mengunggah/mengaktifkan QRIS.
+    pub async fn qris_preview(
+        db: &DatabaseConnection,
+        plan_code: &str,
+        billing_cycle: &str,
+    ) -> Result<Option<qris_dto::SubscribeQris>, SubscriptionError> {
+        let cycle = normalize_cycle(billing_cycle).ok_or_else(|| {
+            SubscriptionError::Validation(
+                "Validasi gagal: periode harus 'bulanan' atau 'tahunan'".to_string(),
+            )
+        })?;
+
+        let code = plan_code.trim().to_ascii_lowercase();
+        if code.is_empty() {
+            return Err(SubscriptionError::Validation(
+                "Validasi gagal: paket wajib dipilih".to_string(),
+            ));
+        }
+
+        let plan = SubscriptionRepository::find_plan_by_code(db, &code)
+            .await
+            .map_err(|e| {
+                tracing::error!("Find subscription plan failed: {:?}", e);
+                SubscriptionError::Internal(e)
+            })?
+            .ok_or_else(|| {
+                SubscriptionError::NotFound(format!("Paket '{}' tidak ditemukan", plan_code))
+            })?;
+
+        let quote = crate::repositories::subscription_repository::quote(&plan, cycle);
+
+        let Some(qris) = PlatformQrisService::build_dynamic(db, Decimal::from(quote.total_amount))
+            .await
+            .map_err(|e| {
+                tracing::error!("Build subscription QRIS failed: {e}");
+                SubscriptionError::Internal(e)
+            })?
+        else {
+            return Ok(None);
+        };
+
+        let image_base64 = base64::engine::general_purpose::STANDARD.encode(qris.png);
+
+        Ok(Some(qris_dto::SubscribeQris {
+            plan_id: plan.code,
+            plan_name: plan.name,
+            billing_cycle: cycle.to_string(),
+            base_amount: quote.base_amount,
+            tax_amount: quote.tax_amount,
+            total_amount: quote.total_amount,
+            merchant_name: qris.merchant_name,
+            image_base64,
+            payment_method: PAYMENT_METHOD_QRIS.to_string(),
+        }))
     }
 
     // ==================== ADMIN: PLAN MANAGEMENT ====================

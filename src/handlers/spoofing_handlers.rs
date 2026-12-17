@@ -85,7 +85,7 @@ pub async fn face_anti_spoofing(
                         "error",
                         format!("Gagal membaca file: {e}"),
                         false,
-                    )
+                    );
                 }
             }
         }
@@ -99,7 +99,7 @@ pub async fn face_anti_spoofing(
                 "error",
                 "Field 'file' tidak ditemukan",
                 false,
-            )
+            );
         }
     };
 
@@ -129,7 +129,7 @@ pub async fn face_anti_spoofing(
                 "error",
                 format!("Upload gagal: {e}"),
                 false,
-            )
+            );
         }
     };
 
@@ -295,7 +295,11 @@ pub async fn face_anti_spoofing(
                      aber: {:.2} | bg: {:.1} | sym: {:.2} | noise: {:.2} | \
                      contrast: {:.2} | dark_bg: {:.2} | sky: {:.2} | smooth: {:.2} | \
                      file: {saved_filename})",
-                    if report.is_real { "REAL FACE" } else { "SPOOF DETECTED" },
+                    if report.is_real {
+                        "REAL FACE"
+                    } else {
+                        "SPOOF DETECTED"
+                    },
                     report.final_score,
                     report.model_score,
                     report.texture_var,

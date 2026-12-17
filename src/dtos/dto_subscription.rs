@@ -56,6 +56,8 @@ pub struct ActiveSubscription {
 /// Satu baris riwayat tagihan.
 #[derive(Debug, Serialize, ToSchema)]
 pub struct InvoiceItem {
+    /// ID tagihan langganan (dipakai SUPER_ADMIN untuk konfirmasi pembayaran).
+    pub id: i32,
     pub invoice_number: String,
     /// Tanggal tagihan (YYYY-MM-DD)
     pub date: String,
@@ -64,7 +66,7 @@ pub struct InvoiceItem {
     pub base_amount: i64,
     pub tax_amount: i64,
     pub total_amount: i64,
-    /// `PAID` atau `PENDING`
+    /// `PAID`, `PENDING`, atau `CANCELLED`
     pub payment_status: String,
 }
 
@@ -92,7 +94,8 @@ pub struct ResponseOverview {
 /// Hasil transaksi langganan (paket baru + tagihan yang dibuat).
 #[derive(Debug, Serialize, ToSchema)]
 pub struct SubscribeResult {
-    pub current: ActiveSubscription,
+    /// Paket aktif saat ini; `null` bila tagihan baru belum dibayar/dikonfirmasi.
+    pub current: Option<ActiveSubscription>,
     pub invoice: InvoiceItem,
     /// Ringkasan lengkap setelah transaksi
     pub overview: SubscriptionOverview,
@@ -103,6 +106,15 @@ pub struct ResponseSubscribe {
     pub status: String,
     pub message: String,
     pub data: Option<SubscribeResult>,
+}
+
+/// Hasil konfirmasi pembayaran tagihan langganan oleh SUPER_ADMIN.
+#[derive(Debug, Serialize, ToSchema)]
+pub struct ResponseConfirmSubscription {
+    pub status: String,
+    pub message: String,
+    /// Paket yang aktif setelah pembayaran dikonfirmasi.
+    pub data: Option<ActiveSubscription>,
 }
 
 // ==================== ADMIN (SUPER_ADMIN) ====================

@@ -1200,7 +1200,7 @@ impl WhatsAppMessagingService {
                 None => {
                     return Err(WhatsAppMessagingError::Validation(
                         "phone_number or customer_id is required".into(),
-                    ))
+                    ));
                 }
             },
         };

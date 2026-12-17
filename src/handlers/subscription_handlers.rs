@@ -1,5 +1,5 @@
 use axum::{
-    extract::{Json, Path, State},
+    extract::{Json, Path, Query, State},
     http::StatusCode,
     response::{IntoResponse, Response},
 };
@@ -7,6 +7,7 @@ use axum::{
 use crate::{
     auth::AuthUser,
     dtos::dto_app_state::AppState,
+    dtos::dto_platform_qris as qris_dto,
     dtos::dto_subscription as dto,
     services::subscription_service::{SubscriptionError, SubscriptionService},
 };
@@ -130,22 +131,139 @@ pub async fn subscribe(
     let owner_id = user.owner_scope();
 
     match SubscriptionService::subscribe(&state.db, owner_id, &payload).await {
-        Ok(result) => (
-            StatusCode::CREATED,
-            Json(dto::ResponseSubscribe {
-                status: "success".to_string(),
-                message: format!(
+        Ok(result) => {
+            let message = match &result.current {
+                Some(current) => format!(
                     "Paket {} ({}) berhasil diaktifkan",
-                    result.current.plan_name, result.current.billing_cycle
+                    current.plan_name, current.billing_cycle
                 ),
-                data: Some(result),
-            }),
-        ),
+                None => format!(
+                    "Tagihan {} dibuat. Selesaikan pembayaran QRIS; paket aktif setelah dikonfirmasi admin.",
+                    result.invoice.invoice_number
+                ),
+            };
+            (
+                StatusCode::CREATED,
+                Json(dto::ResponseSubscribe {
+                    status: "success".to_string(),
+                    message,
+                    data: Some(result),
+                }),
+            )
+        }
         Err(e) => {
             tracing::error!("Subscribe failed: {:?}", e);
             (
                 status_from(&e),
                 Json(dto::ResponseSubscribe {
+                    status: "error".to_string(),
+                    message: e.message(),
+                    data: None,
+                }),
+            )
+        }
+    }
+}
+
+// ==================== KONFIRMASI PEMBAYARAN (SUPER_ADMIN) ====================
+
+#[utoipa::path(
+    patch,
+    path = "/api/web/super-admin/subscriptions/{id}/confirm",
+    params(("id" = i32, Path, description = "ID tagihan langganan")),
+    security(("bearer_auth" = [])),
+    responses(
+        (status = 200, description = "Pembayaran dikonfirmasi & paket diaktifkan", body = dto::ResponseConfirmSubscription),
+        (status = 401, description = "Unauthorized"),
+        (status = 403, description = "Hanya SUPER_ADMIN"),
+        (status = 404, description = "Tagihan tidak ditemukan", body = dto::ResponseConfirmSubscription),
+        (status = 500, description = "Internal server error", body = dto::ResponseConfirmSubscription),
+    ),
+    tag = "Super Admin",
+)]
+pub async fn confirm_subscription(
+    user: AuthUser,
+    State(state): State<AppState>,
+    Path(id): Path<i32>,
+) -> Response {
+    if let Err(e) = require_super_admin(&user) {
+        return e.into_response();
+    }
+
+    match SubscriptionService::confirm(&state.db, id).await {
+        Ok(data) => (
+            StatusCode::OK,
+            Json(dto::ResponseConfirmSubscription {
+                status: "success".to_string(),
+                message: format!(
+                    "Pembayaran dikonfirmasi. Paket {} ({}) aktif sampai {}.",
+                    data.plan_name,
+                    data.billing_cycle,
+                    &data.period_end[..10]
+                ),
+                data: Some(data),
+            }),
+        )
+            .into_response(),
+        Err(e) => {
+            tracing::error!("Confirm subscription failed: {:?}", e);
+            (
+                status_from(&e),
+                Json(dto::ResponseConfirmSubscription {
+                    status: "error".to_string(),
+                    message: e.message(),
+                    data: None,
+                }),
+            )
+                .into_response()
+        }
+    }
+}
+
+// ==================== QRIS PEMBAYARAN (/subscribe) ====================
+
+#[utoipa::path(
+    get,
+    path = "/api/web/subscribe/qris",
+    params(qris_dto::SubscribeQrisQuery),
+    security(("bearer_auth" = [])),
+    responses(
+        (status = 200, description = "QRIS dinamis untuk modal pembayaran (data null bila QRIS belum aktif)", body = qris_dto::ResponseSubscribeQris),
+        (status = 400, description = "Periode tidak valid", body = qris_dto::ResponseSubscribeQris),
+        (status = 401, description = "Unauthorized"),
+        (status = 404, description = "Paket tidak ditemukan", body = qris_dto::ResponseSubscribeQris),
+        (status = 500, description = "Internal server error", body = qris_dto::ResponseSubscribeQris),
+    ),
+    tag = "Subscribe",
+)]
+pub async fn get_subscribe_qris(
+    _user: AuthUser,
+    State(state): State<AppState>,
+    Query(params): Query<qris_dto::SubscribeQrisQuery>,
+) -> impl IntoResponse {
+    match SubscriptionService::qris_preview(&state.db, &params.plan_id, &params.billing_cycle).await
+    {
+        Ok(Some(data)) => (
+            StatusCode::OK,
+            Json(qris_dto::ResponseSubscribeQris {
+                status: "success".to_string(),
+                message: "QRIS dinamis pembayaran langganan berhasil dibuat".to_string(),
+                data: Some(data),
+            }),
+        ),
+        Ok(None) => (
+            StatusCode::OK,
+            Json(qris_dto::ResponseSubscribeQris {
+                status: "success".to_string(),
+                message: "QRIS dinamis pembayaran langganan belum tersedia".to_string(),
+                data: None,
+            }),
+        ),
+        Err(e) => {
+            tracing::error!("Get subscription QRIS failed: {:?}", e);
+            (
+                status_from(&e),
+                Json(qris_dto::ResponseSubscribeQris {
                     status: "error".to_string(),
                     message: e.message(),
                     data: None,

@@ -5,13 +5,10 @@ use utoipa::{IntoParams, ToSchema};
 use validator::Validate;
 
 /// Data file gambar QRIS dari request multipart. Tidak diserialisasi; hanya
-/// dipakai internal handler/service.
-#[derive(Debug, Clone)]
-pub struct StoreQrisImageInput {
-    pub bytes: bytes::Bytes,
-    pub filename: String,
-    pub mime: String,
-}
+/// dipakai internal handler/service. Alias dari
+/// [`crate::helpers::upload::UploadFile`] agar bentuk input upload konsisten
+/// dengan fitur lain (produk).
+pub type StoreQrisImageInput = crate::helpers::upload::UploadFile;
 
 #[derive(Debug, Serialize, ToSchema)]
 pub struct StoreQris {

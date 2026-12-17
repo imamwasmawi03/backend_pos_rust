@@ -5,25 +5,27 @@ use utoipa::OpenApi;
 use crate::handlers::{
     api_error, apikey_handlers, attendance_handlers, auth_handlers, cart_handlers, cash_handlers,
     category_handlers, change_password_handlers, checkout_handlers, complaint_handlers,
-    customer_handlers, daily_task_handlers, dashboard_handlers, database_backup_handlers,
-    debt_handlers, discount_handlers, email_handlers, email_verification_handlers,
-    employee_handlers, landing_handlers, loyalty_handlers, membership_tier_handlers,
+    customer_handlers, dashboard_handlers, database_backup_handlers, debt_handlers,
+    discount_handlers, email_handlers, email_verification_handlers, employee_handlers,
+    feature_handlers, landing_handlers, loyalty_handlers, membership_tier_handlers,
     notification_handlers, order_handlers, owner_report_handlers, password_reset_handlers,
-    payment_method_handlers, product_handlers, recognition_handlers, register_handlers,
-    report_handlers, return_handlers, spoofing_handlers, stock_handlers, stock_transfer_handlers,
-    store_expense_handlers, store_handlers, store_product_handlers, store_qris_handlers,
-    store_setting_handlers, subscription_handlers, super_admin_handlers, supplier_handlers,
-    user_handlers, whatsapp_handlers, whatsapp_messaging_handlers, whatsapp_order_handlers,
+    payment_method_handlers, platform_qris_handlers, product_handlers, recognition_handlers,
+    register_handlers, report_handlers, return_handlers, spoofing_handlers, stock_handlers,
+    stock_transfer_handlers, store_expense_handlers, store_handlers, store_product_handlers,
+    store_qris_handlers, store_setting_handlers, subscription_handlers, super_admin_handlers,
+    supplier_handlers, user_handlers, whatsapp_handlers, whatsapp_messaging_handlers,
+    whatsapp_order_handlers,
 };
 
 use crate::dtos::{
     dto_api_key, dto_attendance, dto_auth, dto_cart, dto_cash, dto_category, dto_change_password,
-    dto_checkout, dto_complaint, dto_customer, dto_daily_task, dto_dashboard, dto_database_backup,
-    dto_debt, dto_discount, dto_email, dto_email_verification, dto_employee, dto_forgot_password,
-    dto_landing, dto_loyalty, dto_membership_tier, dto_notification, dto_order, dto_owner_report,
-    dto_payment_method, dto_product, dto_recognition, dto_register, dto_report, dto_return,
-    dto_stock, dto_stock_transfer, dto_store, dto_store_expense, dto_store_product, dto_store_qris,
-    dto_store_setting, dto_subscription, dto_super_admin, dto_supplier, dto_user, dto_whatsapp,
+    dto_checkout, dto_complaint, dto_customer, dto_dashboard, dto_database_backup, dto_debt,
+    dto_discount, dto_email, dto_email_verification, dto_employee, dto_feature,
+    dto_forgot_password, dto_landing, dto_loyalty, dto_membership_tier, dto_notification,
+    dto_order, dto_owner_report, dto_payment_method, dto_platform_qris, dto_product,
+    dto_recognition, dto_register, dto_report, dto_return, dto_stock, dto_stock_transfer,
+    dto_store, dto_store_expense, dto_store_product, dto_store_qris, dto_store_setting,
+    dto_subscription, dto_super_admin, dto_supplier, dto_user, dto_whatsapp,
     dto_whatsapp_messaging, dto_whatsapp_order,
 };
 
@@ -81,13 +83,6 @@ use crate::dtos::{
         attendance_handlers::delete_attendance,
         attendance_handlers::check_in,
         attendance_handlers::check_out,
-
-        // DAILY TASK (TUGAS HARIAN)
-        daily_task_handlers::get_all_daily_tasks,
-        daily_task_handlers::create_daily_task,
-        daily_task_handlers::update_daily_task,
-        daily_task_handlers::update_daily_task_status,
-        daily_task_handlers::delete_daily_task,
 
         // STORE
         store_handlers::create_store,        store_handlers::get_all_stores,
@@ -340,6 +335,23 @@ use crate::dtos::{
         subscription_handlers::create_admin_plan,
         subscription_handlers::update_admin_plan,
         subscription_handlers::delete_admin_plan,
+        subscription_handlers::confirm_subscription,
+
+        // SUBSCRIBE — QRIS DINAMIS (modal pembayaran)
+        subscription_handlers::get_subscribe_qris,
+        platform_qris_handlers::get_platform_qris,
+        platform_qris_handlers::upload_platform_qris,
+        platform_qris_handlers::update_platform_qris,
+        platform_qris_handlers::delete_platform_qris,
+
+        // FEATURE (aktivasi fitur dinamis berbasis langganan)
+        feature_handlers::get_features,
+        feature_handlers::create_feature,
+        feature_handlers::update_feature,
+        feature_handlers::delete_feature,
+        feature_handlers::get_plan_features,
+        feature_handlers::update_plan_features,
+        feature_handlers::get_active_features,
 
         // SUPER ADMIN (data platform)
         super_admin_handlers::get_summary,
@@ -649,16 +661,6 @@ use crate::dtos::{
         dto_attendance::PaginatedOutput,
         dto_attendance::QueryParams,
 
-        // DAILY TASK (TUGAS HARIAN)
-        dto_daily_task::CreateDailyTaskDto,
-        dto_daily_task::UpdateDailyTaskDto,
-        dto_daily_task::UpdateDailyTaskStatusDto,
-        dto_daily_task::DailyTask,
-        dto_daily_task::ResponseOutput,
-        dto_daily_task::ResponseUpdateOutput,
-        dto_daily_task::PaginatedOutput,
-        dto_daily_task::QueryParams,
-
         // EMPLOYEE
         dto_employee::CreateEmployeeDto,        dto_employee::UpdateEmployeeDto,
         dto_employee::UpdateStoreEmployeeDto,
@@ -836,6 +838,7 @@ use crate::dtos::{
         dto_subscription::ResponseOverview,
         dto_subscription::SubscribeResult,
         dto_subscription::ResponseSubscribe,
+        dto_subscription::ResponseConfirmSubscription,
         // SUBSCRIBE — ADMIN (SUPER_ADMIN)
         dto_subscription::AdminPlanItem,
         dto_subscription::CreatePlanDto,
@@ -843,6 +846,30 @@ use crate::dtos::{
         dto_subscription::ResponseAdminPlans,
         dto_subscription::ResponseAdminPlan,
         dto_subscription::ResponsePlanMessage,
+        // SUBSCRIBE — QRIS DINAMIS (modal pembayaran)
+        dto_platform_qris::PlatformQris,
+        dto_platform_qris::UpdatePlatformQrisDto,
+        dto_platform_qris::ResponsePlatformQris,
+        dto_platform_qris::MessageOutput,
+        dto_platform_qris::SubscribeQrisQuery,
+        dto_platform_qris::SubscribeQris,
+        dto_platform_qris::ResponseSubscribeQris,
+        // FEATURE (aktivasi fitur dinamis berbasis langganan)
+        dto_feature::FeatureItem,
+        dto_feature::CreateFeatureDto,
+        dto_feature::UpdateFeatureDto,
+        dto_feature::FeatureQueryParams,
+        dto_feature::PlanFeatureInput,
+        dto_feature::UpdatePlanFeaturesDto,
+        dto_feature::PlanFeatureItem,
+        dto_feature::PlanFeatures,
+        dto_feature::ActiveFeatureItem,
+        dto_feature::ActiveFeatureOverview,
+        dto_feature::ResponseFeatureList,
+        dto_feature::ResponseFeature,
+        dto_feature::ResponsePlanFeatures,
+        dto_feature::ResponseActiveFeatures,
+        dto_feature::ResponseMessage,
         // SUPER ADMIN
         dto_super_admin::RegistrantItem,
         dto_super_admin::RegisteredStoreItem,
@@ -915,6 +942,7 @@ use crate::dtos::{
         (name = "Owner Report", description = "Laporan konsolidasi multi-toko untuk OWNER: penjualan per toko, laba rugi (HPP, laba kotor, laba bersih), metode pembayaran, arus kas, produk terlaris, performa kasir, dan valuasi stok"),
         (name = "Public Landing", description = "Data publik halaman landing: paket langganan aktif dan daftar toko terbaru"),
         (name = "Subscribe", description = "Subscription plans, active plan overview, invoice history, and plan purchase/change"),
+        (name = "Feature", description = "Katalog fitur dinamis dan pemetaan fitur ke paket langganan (aktivasi fitur berbasis langganan)"),
         (name = "Super Admin", description = "Data platform lintas tenant untuk SUPER_ADMIN: ringkasan, pendaftar, dan toko terdaftar"),
         (name = "Database Backup", description = "Backup database PostgreSQL untuk SUPER_ADMIN: buat, daftar, unduh, dan hapus berkas backup"),
         (name = "Complaint", description = "Tiket pengaduan pengguna (OWNER/MANAGER/CASHIER) dan penindaklanjutan oleh SUPER_ADMIN"),
@@ -925,7 +953,6 @@ use crate::dtos::{
         (name = "Cash Management", description = "Store-level cash register, cash session open/close, cash in/out, expense, refund, cash sales, and cash reports"),
         (name = "Return & Refund", description = "Sales return by invoice: partial/full return, manager approval, refund (cash/transfer/other), stock by condition (restock/quarantine/damaged), audit log"),
         (name = "Attendance", description = "Employee attendance endpoints: list, manual entry, self check-in/check-out, and correction"),
-        (name = "Daily Task", description = "Daily task endpoints: list, create/update/delete, and status updates"),
         (name = "Employee",description = "Employee and store employee management endpoints"),
         (name = "Face Recognition", description = "Face Recognition management endpoints"),
         (name = "Face Anti Spoofing", description = "Face Anti Spoofing management endpoints"),

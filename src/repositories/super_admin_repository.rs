@@ -293,6 +293,7 @@ impl SuperAdminRepository {
                 let is_active = sub.payment_status.eq_ignore_ascii_case("PAID") && period_end > now;
 
                 dto::SubscriberItem {
+                    subscription_id: sub.id,
                     owner_id: sub.owner_id,
                     owner_name: owner.map(|o| o.full_name.clone()).unwrap_or_default(),
                     owner_email: owner.map(|o| o.email.clone()).unwrap_or_default(),
@@ -324,7 +325,12 @@ impl SuperAdminRepository {
         if let Some(status) = status_filter {
             match status.as_str() {
                 "ACTIVE" => items.retain(|item| item.is_active),
-                "EXPIRED" => items.retain(|item| !item.is_active),
+                "PENDING" => {
+                    items.retain(|item| item.payment_status.eq_ignore_ascii_case("PENDING"))
+                }
+                "EXPIRED" => items.retain(|item| {
+                    !item.is_active && !item.payment_status.eq_ignore_ascii_case("PENDING")
+                }),
                 _ => {}
             }
         }

@@ -36,6 +36,8 @@ pub struct RegisteredStoreItem {
 /// Satu owner yang pernah/masih berlangganan, berdasarkan tagihan terbarunya.
 #[derive(Debug, Serialize, ToSchema)]
 pub struct SubscriberItem {
+    /// ID tagihan langganan terbaru (dipakai untuk konfirmasi pembayaran).
+    pub subscription_id: i32,
     pub owner_id: i32,
     pub owner_name: String,
     pub owner_email: String,

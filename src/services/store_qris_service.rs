@@ -12,12 +12,11 @@ use validator::Validate;
 use crate::auth::{AuthUser, Role};
 use crate::dtos::dto_store_qris as dto;
 use crate::helpers::qris;
-use crate::helpers::upload::process_image;
+use crate::helpers::upload::{self, UploadError, UploadPolicy};
 use crate::repositories::store_qris_repository::StoreQrisRepository;
 use crate::services::scope::{ensure_store_allowed, ScopeError};
 
 const MAX_QRIS_IMAGE_SIZE: usize = 5 * 1024 * 1024;
-const ALLOWED_IMAGE_EXTENSIONS: [&str; 3] = ["jpg", "jpeg", "png"];
 const UPLOAD_URL_PREFIX: &str = "/uploads/";
 
 crate::feature_error! {
@@ -90,7 +89,12 @@ impl StoreQrisService {
         ensure_store_allowed(db, auth, store_id).await?;
         Self::ensure_store_exists(db, store_id).await?;
 
-        Self::validate_image(&image)?;
+        // Validasi ringan (ukuran/tipe/MIME) dilakukan helper sebelum decode
+        // agar input yang jelas tidak valid tidak memicu pemrosesan gambar.
+        let policy = UploadPolicy::image(MAX_QRIS_IMAGE_SIZE);
+        policy
+            .check(&image.bytes, &image.filename, &image.mime)
+            .map_err(map_upload_error)?;
 
         // Decode gambar QRIS di luar async worker (operasi CPU + image).
         let decode = tokio::task::spawn_blocking({
@@ -103,11 +107,10 @@ impl StoreQrisService {
         let payload = decode.map_err(StoreQrisError::Validation)?;
         qris::validate_static(&payload).map_err(StoreQrisError::Validation)?;
 
-        let filename = process_image(image.bytes, image.filename, image.mime)
-            .await
-            .map_err(|error| {
-                StoreQrisError::Validation(format!("Gagal menyimpan gambar: {error}"))
-            })?;
+        let filename =
+            upload::process_upload_with(image.bytes, image.filename, image.mime, &policy)
+                .await
+                .map_err(map_upload_error)?;
         let image_url = format!("{UPLOAD_URL_PREFIX}{filename}");
         let merchant_name = qris::merchant_name(&payload);
 
@@ -128,7 +131,7 @@ impl StoreQrisService {
         // Gambar lama dihapus setelah pengaturan baru tersimpan.
         if let Some(old_url) = previous.and_then(|row| row.image_url) {
             if old_url != image_url {
-                remove_local_upload_by_url(Some(&old_url)).await;
+                upload::remove_local_upload(Some(&old_url)).await;
             }
         }
 
@@ -194,7 +197,7 @@ impl StoreQrisService {
             .map_err(|error| Self::internal("Gagal menghapus QRIS", error))?
             .ok_or_else(|| StoreQrisError::NotFound("QRIS belum diunggah".to_string()))?;
 
-        remove_local_upload_by_url(removed.image_url.as_deref()).await;
+        upload::remove_local_upload(removed.image_url.as_deref()).await;
 
         Ok(dto::MessageOutput {
             status: "success".to_string(),
@@ -316,33 +319,6 @@ impl StoreQrisService {
             .ok_or_else(|| StoreQrisError::NotFound("Toko tidak ditemukan".to_string()))
     }
 
-    fn validate_image(image: &dto::StoreQrisImageInput) -> Result<(), StoreQrisError> {
-        if image.bytes.is_empty() {
-            return Err(StoreQrisError::Validation(
-                "File gambar QRIS kosong".to_string(),
-            ));
-        }
-        if image.bytes.len() > MAX_QRIS_IMAGE_SIZE {
-            return Err(StoreQrisError::Validation(
-                "Ukuran gambar QRIS maksimal 5 MB".to_string(),
-            ));
-        }
-
-        let extension = std::path::Path::new(&image.filename)
-            .extension()
-            .and_then(|value| value.to_str())
-            .map(|value| value.to_ascii_lowercase())
-            .unwrap_or_default();
-
-        if !ALLOWED_IMAGE_EXTENSIONS.contains(&extension.as_str()) {
-            return Err(StoreQrisError::Validation(
-                "Format gambar QRIS harus JPG atau PNG".to_string(),
-            ));
-        }
-
-        Ok(())
-    }
-
     fn to_dto(store_id: i32, model: Option<entity::store_qris_settings::Model>) -> dto::StoreQris {
         match model {
             Some(model) => dto::StoreQris {
@@ -370,23 +346,16 @@ impl StoreQrisService {
     }
 }
 
-/// Hapus file upload lokal dengan aman (tanpa path traversal).
-async fn remove_local_upload_by_url(image_url: Option<&str>) {
-    let Some(filename) = image_url.and_then(|url| url.strip_prefix(UPLOAD_URL_PREFIX)) else {
-        return;
-    };
-
-    if filename.is_empty()
-        || filename.contains('/')
-        || filename.contains('\\')
-        || filename.contains("..")
-    {
-        tracing::warn!(filename, "Skip removing suspicious QRIS upload path");
-        return;
-    }
-
-    let path = crate::config::paths::upload_dir().join(filename);
-    if let Err(error) = tokio::fs::remove_file(&path).await {
-        tracing::warn!(path = %path.display(), %error, "Gagal menghapus gambar QRIS lama");
+/// Petakan error helper upload ke error fitur QRIS.
+///
+/// Kesalahan internal tidak dibocorkan ke klien; input tidak valid tetap
+/// dipetakan sebagai `Validation` (HTTP 400) seperti kontrak endpoint.
+fn map_upload_error(error: UploadError) -> StoreQrisError {
+    match error {
+        UploadError::Internal(detail) => {
+            tracing::error!("QRIS image upload failed: {detail}");
+            StoreQrisError::Internal("Gagal menyimpan gambar QRIS".to_string())
+        }
+        other => StoreQrisError::Validation(format!("Gambar QRIS tidak valid: {other}")),
     }
 }

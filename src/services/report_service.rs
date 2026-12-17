@@ -69,7 +69,7 @@ fn resolve_window(
         _ => {
             return Err(ReportError::Validation(
                 "Validasi gagal: start_date dan end_date harus dikirim bersamaan".to_string(),
-            ))
+            ));
         }
     };
 

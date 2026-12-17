@@ -39,6 +39,11 @@ pub fn subscription_routes() -> Router<AppState> {
             "/api/web/subscribe",
             get(subscription_handlers::get_overview),
         )
+        // GET /api/web/subscribe/qris — QRIS dinamis modal pembayaran
+        .route(
+            "/api/web/subscribe/qris",
+            get(subscription_handlers::get_subscribe_qris),
+        )
         // POST /api/web/subscribe
         .route("/api/web/subscribe", post(subscription_handlers::subscribe))
         .layer(middleware::from_fn(role_guard(vec!["OWNER", "MANAGER"])))

@@ -14,7 +14,8 @@ use utoipa_axum::router::OpenApiRouter;
 
 use crate::dtos::dto_app_state::AppState;
 use crate::handlers::{
-    complaint_handlers, database_backup_handlers, notification_handlers, super_admin_handlers,
+    complaint_handlers, database_backup_handlers, notification_handlers, subscription_handlers,
+    super_admin_handlers,
 };
 use crate::helpers::security::security_headers;
 use crate::middlewares::role::role_guard;
@@ -51,6 +52,11 @@ pub fn super_admin_routes() -> Router<AppState> {
         .route(
             "/api/web/super-admin/subscribers",
             get(super_admin_handlers::get_subscribers),
+        )
+        // PATCH /api/web/super-admin/subscriptions/{id}/confirm
+        .route(
+            "/api/web/super-admin/subscriptions/{id}/confirm",
+            patch(subscription_handlers::confirm_subscription),
         )
         // GET /api/web/super-admin/transactions
         .route(

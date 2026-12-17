@@ -460,3 +460,14 @@
 [2m2026-12-10T15:38:13.885970Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: rahmaindriani288@gmail.com
 [2m2026-12-10T15:38:36.492434Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: rahmaindriani288@gmail.com
 [2m2026-12-10T15:39:28.362293Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔓 Logout request from user: rahmaindriani288@gmail.com
+[2m2026-12-10T16:32:30.503672Z[0m [32m INFO[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Database connection successful
+[2m2026-12-10T16:32:30.560160Z[0m [33m WARN[0m [2mbackend_pos_rust::config::database[0m[2m:[0m Redis connection failed: ResponseError: unknown command 'PING', with args beginning with: 
+[2m2026-12-10T16:32:32.384019Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m WhatsApp manager siap (db: ./storage/whatsapp/whatsapp.db)
+[2m2026-12-10T16:32:33.275630Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Worker sesi 1 berhenti sendiri: Completed(AutoReconnectDisabled { connection: None, connect_error: None, protocol_error: Some(Conflict(Replaced)) })
+[2m2026-12-10T16:32:33.276047Z[0m [32m INFO[0m [2mbackend_pos_rust::services::whatsapp::manager[0m[2m:[0m Runtime sesi 1 dilepas
+[2m2026-12-10T16:32:34.430047Z[0m [33m WARN[0m [2mbackend_pos_rust::services::queue[0m[2m:[0m RabbitMQ tidak tersedia (rabbitmq connect: IO error: No connection could be made because the target machine actively refused it. (os error 10061)); memakai antrean in-process
+[2m2026-12-10T16:32:34.430124Z[0m [32m INFO[0m [2mbackend_pos_rust::services::queue[0m[2m:[0m Antrean WhatsApp memakai in-process fallback
+[2m2026-12-10T16:48:55.301908Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m 🔐 Login OTP issued for user: rahmaindriani288@gmail.com
+[2m2026-12-10T16:49:21.860003Z[0m [32m INFO[0m [2mbackend_pos_rust::services::auth_service[0m[2m:[0m ✅ Login OTP verified for user: rahmaindriani288@gmail.com
+[2m2026-12-10T16:49:55.047041Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Image re-encoded [3moriginal[0m[2m=[0m92328 [3mcompressed[0m[2m=[0m84424
+[2m2026-12-10T16:49:55.131838Z[0m [32m INFO[0m [2mbackend_pos_rust::helpers::upload[0m[2m:[0m Upload stored [3mstored_as[0m[2m=[0m10780ebd-fd0a-43be-a1c5-81f08c78ac2d.png [3moriginal_size[0m[2m=[0m84424

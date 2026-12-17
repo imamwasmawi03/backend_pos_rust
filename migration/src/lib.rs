@@ -43,6 +43,11 @@ mod m20261223_000000_create_whatsapp_orders;
 mod m20261224_000000_create_store_qris_settings;
 mod m20261225_000000_add_chat_jid_to_whatsapp_orders;
 mod m20261226_000000_create_debts;
+mod m20261227_000000_seed_super_admin;
+mod m20261228_000000_drop_daily_tasks;
+mod m20261229_000000_create_feature_activation;
+mod m20261230_000000_create_platform_qris_settings;
+mod m20261231_000000_seed_payment_methods;
 
 pub struct Migrator;
 
@@ -93,6 +98,11 @@ impl MigratorTrait for Migrator {
             Box::new(m20261224_000000_create_store_qris_settings::Migration),
             Box::new(m20261225_000000_add_chat_jid_to_whatsapp_orders::Migration),
             Box::new(m20261226_000000_create_debts::Migration),
+            Box::new(m20261227_000000_seed_super_admin::Migration),
+            Box::new(m20261228_000000_drop_daily_tasks::Migration),
+            Box::new(m20261229_000000_create_feature_activation::Migration),
+            Box::new(m20261230_000000_create_platform_qris_settings::Migration),
+            Box::new(m20261231_000000_seed_payment_methods::Migration),
         ]
     }
 }

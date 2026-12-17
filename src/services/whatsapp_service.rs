@@ -548,7 +548,7 @@ impl WhatsAppService {
                     "Invalid recipient phone number",
                 )
                 .await
-                .map_err(|e| internal("Update WhatsApp message", e))
+                .map_err(|e| internal("Update WhatsApp message", e));
             }
         };
 

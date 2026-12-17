@@ -3,14 +3,13 @@ use validator::Validate;
 
 use crate::auth::AuthUser;
 use crate::dtos::dto_product;
-use crate::helpers::upload::process_image;
+use crate::helpers::upload::{self, UploadError, UploadPolicy};
 use crate::repositories::category_repository::CategoryRepository;
 use crate::repositories::product_repository::ProductRepository;
 use crate::services::scope::{accessible_owner_ids, ensure_operational_store_allowed, ScopeError};
 
 const NOT_FOUND_MSG: &str = "Product not found";
 const MAX_PRODUCT_IMAGE_SIZE: usize = 5 * 1024 * 1024;
-const ALLOWED_IMAGE_EXTENSIONS: [&str; 3] = ["jpg", "jpeg", "png"];
 const UPLOAD_URL_PREFIX: &str = "/uploads/";
 
 crate::feature_error! {
@@ -359,33 +358,30 @@ async fn resolve_image_for_update(
     }
 }
 
-/// Simpan & kompres gambar produk ke `public/uploads`, lalu kembalikan nama file.
+/// Simpan & kompres gambar produk melalui helper upload bersama.
+///
+/// Seluruh validasi (ukuran, ekstensi, MIME, magic bytes) dan kompresi
+/// dilakukan oleh [`crate::helpers::upload`]; batas khusus produk adalah 5 MB
+/// dan hanya JPG/JPEG/PNG yang diterima.
 async fn save_product_image(image: dto_product::ProductImageInput) -> Result<String, ProductError> {
-    if image.bytes.is_empty() {
-        return Err(ProductError::Validation("Image file is empty".to_string()));
+    upload::process_upload_with(
+        image.bytes,
+        image.filename,
+        image.mime,
+        &UploadPolicy::image(MAX_PRODUCT_IMAGE_SIZE),
+    )
+    .await
+    .map_err(map_upload_error)
+}
+
+fn map_upload_error(error: UploadError) -> ProductError {
+    match error {
+        UploadError::Internal(detail) => {
+            tracing::error!("Product image upload failed: {detail}");
+            ProductError::Internal("Image upload failed".to_string())
+        }
+        other => ProductError::Validation(other.to_string()),
     }
-
-    if image.bytes.len() > MAX_PRODUCT_IMAGE_SIZE {
-        return Err(ProductError::Validation(
-            "Image size exceeds 5 MB".to_string(),
-        ));
-    }
-
-    let extension = std::path::Path::new(&image.filename)
-        .extension()
-        .and_then(|ext| ext.to_str())
-        .map(|ext| ext.to_ascii_lowercase())
-        .ok_or_else(|| ProductError::Validation("Image file has no extension".to_string()))?;
-
-    if !ALLOWED_IMAGE_EXTENSIONS.contains(&extension.as_str()) {
-        return Err(ProductError::Validation(
-            "Only JPG, JPEG, and PNG images are allowed".to_string(),
-        ));
-    }
-
-    process_image(image.bytes, image.filename, image.mime)
-        .await
-        .map_err(|e| ProductError::Validation(format!("Image upload failed: {e}")))
 }
 
 fn normalize_image_url(value: Option<&str>) -> Option<String> {

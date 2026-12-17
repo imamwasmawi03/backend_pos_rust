@@ -120,7 +120,7 @@ pub async fn download_backup(user: AuthUser, Path(file_name): Path<String>) -> R
                 Err(_) => {
                     return error_response(DatabaseBackupError::Internal(
                         "Nama berkas backup tidak dapat dipakai".to_string(),
-                    ))
+                    ));
                 }
             };
 
@@ -129,7 +129,7 @@ pub async fn download_backup(user: AuthUser, Path(file_name): Path<String>) -> R
                 Err(_) => {
                     return error_response(DatabaseBackupError::Internal(
                         "Ukuran berkas backup tidak valid".to_string(),
-                    ))
+                    ));
                 }
             };
 

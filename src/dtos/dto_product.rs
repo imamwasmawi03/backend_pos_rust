@@ -66,13 +66,10 @@ pub struct UpdateProductDto {
 // ==================== UPLOAD IMAGE INPUT ====================
 
 /// Data file gambar dari request multipart. Tidak diserialisasi; hanya
-/// dipakai di internal handler/service.
-#[derive(Debug, Clone)]
-pub struct ProductImageInput {
-    pub bytes: bytes::Bytes,
-    pub filename: String,
-    pub mime: String,
-}
+/// dipakai di internal handler/service. Tipe ini adalah alias dari
+/// [`crate::helpers::upload::UploadFile`] agar seluruh fitur memakai bentuk
+/// input upload yang sama.
+pub type ProductImageInput = crate::helpers::upload::UploadFile;
 
 // ==================== PRODUCT RESPONSE ====================
 

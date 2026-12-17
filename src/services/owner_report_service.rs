@@ -63,7 +63,7 @@ fn resolve_window(
         _ => {
             return Err(OwnerReportError::Validation(
                 "Validasi gagal: start_date dan end_date harus dikirim bersamaan".to_string(),
-            ))
+            ));
         }
     };
 

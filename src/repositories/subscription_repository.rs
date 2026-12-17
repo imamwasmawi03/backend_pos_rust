@@ -1,4 +1,5 @@
 use chrono::Utc;
+use sea_orm::sea_query::Expr;
 use sea_orm::{
     ActiveModelTrait, ActiveValue, ColumnTrait, DatabaseConnection, EntityTrait, PaginatorTrait,
     QueryFilter, QueryOrder, TransactionTrait,
@@ -9,6 +10,10 @@ use entity::{subscription_plans, subscriptions};
 
 // Status pembayaran yang dianggap aktif/lunas.
 const PAYMENT_PAID: &str = "PAID";
+// Tagihan menunggu pembayaran/verifikasi. Langganan baru tidak langsung aktif.
+const PAYMENT_PENDING: &str = "PENDING";
+// Tagihan pending lain yang dibatalkan saat salah satunya dikonfirmasi.
+const PAYMENT_CANCELLED: &str = "CANCELLED";
 // PPN 11%.
 const TAX_RATE: f64 = 0.11;
 // Bulan dalam setahun untuk tagihan tahunan.
@@ -105,6 +110,34 @@ fn cycle_days(billing_cycle: &str) -> i64 {
         365
     } else {
         30
+    }
+}
+
+/// Rincian harga satu siklus: dasar, PPN, dan total.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PriceQuote {
+    pub base_amount: i64,
+    pub tax_amount: i64,
+    pub total_amount: i64,
+}
+
+/// Hitung harga paket untuk siklus yang dipilih.
+///
+/// Dipakai baik saat membuat tagihan (`subscribe`) maupun saat membentuk QRIS
+/// dinamis pada modal pembayaran, sehingga nominal QR selalu sama dengan
+/// tagihan yang tersimpan.
+pub fn quote(plan: &subscription_plans::Model, billing_cycle: &str) -> PriceQuote {
+    let base = base_price(
+        plan.monthly_price,
+        plan.yearly_discount_percent,
+        billing_cycle,
+    );
+    let tax = tax_amount(base);
+
+    PriceQuote {
+        base_amount: base,
+        tax_amount: tax,
+        total_amount: base + tax,
     }
 }
 
@@ -311,6 +344,7 @@ impl SubscriptionRepository {
         let invoice_items = invoices
             .iter()
             .map(|sub| dto::InvoiceItem {
+                id: sub.id,
                 invoice_number: sub.invoice_number.clone(),
                 date: sub.created_at.date_naive().to_string(),
                 plan_name: plan_map
@@ -333,8 +367,12 @@ impl SubscriptionRepository {
 
     // ==================== SUBSCRIBE ====================
 
-    /// Buat tagihan baru (dianggap langsung lunas) & aktifkan paketnya.
-    /// Masa aktif dihitung ulang dari sekarang sesuai siklus yang dipilih.
+    /// Buat tagihan baru berstatus `PENDING` (belum lunas).
+    ///
+    /// Langganan baru aktif setelah SUPER_ADMIN mengonfirmasi pembayaran
+    /// (`confirm`). Bila owner menekan bayar berulang kali untuk paket &
+    /// siklus yang sama, tagihan pending yang masih ada dipakai ulang agar
+    /// tidak menumpuk.
     pub async fn subscribe(
         db: &DatabaseConnection,
         owner_id: i32,
@@ -342,18 +380,37 @@ impl SubscriptionRepository {
         billing_cycle: &str,
         payment_method: &str,
     ) -> Result<subscriptions::Model, String> {
-        let base = base_price(
-            plan.monthly_price,
-            plan.yearly_discount_percent,
-            billing_cycle,
-        );
-        let tax = tax_amount(base);
-        let total = base + tax;
-
+        let quote = quote(plan, billing_cycle);
+        let base = quote.base_amount;
+        let tax = quote.tax_amount;
+        let total = quote.total_amount;
         let txn = db.begin().await.map_err(db_err)?;
 
         let now = Utc::now().fixed_offset();
-        let period_end = now + chrono::Duration::days(cycle_days(billing_cycle));
+
+        // Tagihan pending terbaru untuk paket & siklus yang sama dipakai ulang.
+        // Nominal disesuaikan bila harga paket sempat berubah.
+        let pending = subscriptions::Entity::find()
+            .filter(subscriptions::Column::OwnerId.eq(owner_id))
+            .filter(subscriptions::Column::PlanId.eq(plan.id))
+            .filter(subscriptions::Column::BillingCycle.eq(billing_cycle))
+            .filter(subscriptions::Column::PaymentStatus.eq(PAYMENT_PENDING))
+            .order_by_desc(subscriptions::Column::Id)
+            .one(&txn)
+            .await
+            .map_err(db_err)?;
+
+        if let Some(model) = pending {
+            let mut active: subscriptions::ActiveModel = model.into();
+            active.base_amount = ActiveValue::Set(base);
+            active.tax_amount = ActiveValue::Set(tax);
+            active.total_amount = ActiveValue::Set(total);
+            active.payment_method = ActiveValue::Set(payment_method.to_string());
+            active.updated_at = ActiveValue::Set(Some(now));
+            let model = active.update(&txn).await.map_err(db_err)?;
+            txn.commit().await.map_err(db_err)?;
+            return Ok(model);
+        }
 
         // Nomor invoice harus unik global (unique constraint), bukan per owner.
         // Baris dimasukkan dengan nomor sementara, lalu nomor final diturunkan
@@ -367,9 +424,10 @@ impl SubscriptionRepository {
             tax_amount: ActiveValue::Set(tax),
             total_amount: ActiveValue::Set(total),
             payment_method: ActiveValue::Set(payment_method.to_string()),
-            payment_status: ActiveValue::Set(PAYMENT_PAID.to_string()),
-            period_start: ActiveValue::Set(Some(now)),
-            period_end: ActiveValue::Set(Some(period_end)),
+            payment_status: ActiveValue::Set(PAYMENT_PENDING.to_string()),
+            // Masa aktif baru dihitung saat pembayaran dikonfirmasi.
+            period_start: ActiveValue::Set(None),
+            period_end: ActiveValue::Set(None),
             created_at: ActiveValue::Set(now),
             updated_at: ActiveValue::Set(Some(now)),
             ..Default::default()
@@ -395,6 +453,62 @@ impl SubscriptionRepository {
         let mut active: subscriptions::ActiveModel = model.into();
         active.invoice_number = ActiveValue::Set(invoice_number);
         let model = active.update(&txn).await.map_err(db_err)?;
+
+        txn.commit().await.map_err(db_err)?;
+        Ok(model)
+    }
+
+    /// Konfirmasi pembayaran tagihan langganan (SUPER_ADMIN).
+    ///
+    /// Menandai tagihan `PAID`, menghitung ulang masa aktif dari sekarang
+    /// sesuai siklus, dan membatalkan tagihan pending lain milik owner yang
+    /// sama agar tidak ada tagihan menggantung.
+    pub async fn confirm(
+        db: &DatabaseConnection,
+        subscription_id: i32,
+    ) -> Result<subscriptions::Model, String> {
+        let txn = db.begin().await.map_err(db_err)?;
+
+        let model = subscriptions::Entity::find_by_id(subscription_id)
+            .one(&txn)
+            .await
+            .map_err(db_err)?
+            .ok_or_else(|| {
+                format!(
+                    "Tagihan langganan dengan id {} tidak ditemukan",
+                    subscription_id
+                )
+            })?;
+
+        if model.payment_status == PAYMENT_PAID {
+            txn.commit().await.map_err(db_err)?;
+            return Ok(model);
+        }
+
+        let now = Utc::now().fixed_offset();
+        let period_end = now + chrono::Duration::days(cycle_days(&model.billing_cycle));
+        let owner_id = model.owner_id;
+
+        let mut active: subscriptions::ActiveModel = model.into();
+        active.payment_status = ActiveValue::Set(PAYMENT_PAID.to_string());
+        active.period_start = ActiveValue::Set(Some(now));
+        active.period_end = ActiveValue::Set(Some(period_end));
+        active.updated_at = ActiveValue::Set(Some(now));
+        let model = active.update(&txn).await.map_err(db_err)?;
+
+        // Tagihan pending lain milik owner ini dibatalkan.
+        subscriptions::Entity::update_many()
+            .col_expr(
+                subscriptions::Column::PaymentStatus,
+                Expr::value(PAYMENT_CANCELLED),
+            )
+            .col_expr(subscriptions::Column::UpdatedAt, Expr::value(Some(now)))
+            .filter(subscriptions::Column::OwnerId.eq(owner_id))
+            .filter(subscriptions::Column::PaymentStatus.eq(PAYMENT_PENDING))
+            .filter(subscriptions::Column::Id.ne(model.id))
+            .exec(&txn)
+            .await
+            .map_err(db_err)?;
 
         txn.commit().await.map_err(db_err)?;
         Ok(model)

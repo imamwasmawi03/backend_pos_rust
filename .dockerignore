@@ -21,5 +21,3 @@ public/uploads/
 # Test tidak diperlukan untuk build runtime.
 tests/
 
-# AI Models
-/public/models/*.onnx*

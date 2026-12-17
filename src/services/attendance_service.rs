@@ -48,7 +48,7 @@ fn normalize_status(raw: &str) -> Result<String, AttendanceError> {
             return Err(AttendanceError::Validation(format!(
                 "Validasi gagal: status harus salah satu dari {:?}",
                 dto_attendance::ATTENDANCE_STATUSES
-            )))
+            )));
         }
     };
 

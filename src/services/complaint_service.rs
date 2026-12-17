@@ -50,7 +50,7 @@ fn normalize_status(raw: &str) -> Result<String, ComplaintError> {
             return Err(ComplaintError::Validation(format!(
                 "Validasi gagal: status harus salah satu dari {:?}",
                 dto_complaint::COMPLAINT_STATUSES
-            )))
+            )));
         }
     };
     Ok(canonical.to_string())
@@ -67,7 +67,7 @@ fn normalize_category(raw: &str) -> Result<String, ComplaintError> {
             return Err(ComplaintError::Validation(format!(
                 "Validasi gagal: kategori harus salah satu dari {:?}",
                 dto_complaint::COMPLAINT_CATEGORIES
-            )))
+            )));
         }
     };
     Ok(canonical.to_string())
@@ -83,7 +83,7 @@ fn normalize_priority(raw: &str) -> Result<String, ComplaintError> {
             return Err(ComplaintError::Validation(format!(
                 "Validasi gagal: prioritas harus salah satu dari {:?}",
                 dto_complaint::COMPLAINT_PRIORITIES
-            )))
+            )));
         }
     };
     Ok(canonical.to_string())

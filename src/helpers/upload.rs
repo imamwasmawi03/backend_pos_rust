@@ -286,47 +286,124 @@ impl Kind {
     }
 }
 
+// ── File input / policy ───────────────────────────────────────────────────────
+/// File yang diunggah: isi, nama asli, dan MIME dari klien.
+#[derive(Debug, Clone)]
+pub struct UploadFile {
+    pub bytes: Bytes,
+    pub filename: String,
+    pub mime: String,
+}
+
+/// Batasan upload yang dapat disesuaikan per fitur.
+///
+/// Default mengizinkan semua tipe yang didukung helper dengan batas global.
+/// Gunakan [`UploadPolicy::image`] untuk endpoint yang hanya menerima gambar.
+#[derive(Debug, Clone, Copy)]
+pub struct UploadPolicy {
+    pub max_size: usize,
+    pub allow_jpeg: bool,
+    pub allow_png: bool,
+    pub allow_xlsx: bool,
+}
+
+impl Default for UploadPolicy {
+    fn default() -> Self {
+        Self {
+            max_size: MAX_FILE_SIZE,
+            allow_jpeg: true,
+            allow_png: true,
+            allow_xlsx: true,
+        }
+    }
+}
+
+impl UploadPolicy {
+    /// Hanya JPEG/PNG dengan batas ukuran tertentu (mis. 5 MB untuk produk/QRIS).
+    pub fn image(max_size: usize) -> Self {
+        Self {
+            max_size,
+            allow_jpeg: true,
+            allow_png: true,
+            allow_xlsx: false,
+        }
+    }
+
+    fn allows(&self, kind: Kind) -> bool {
+        match kind {
+            Kind::Jpeg => self.allow_jpeg,
+            Kind::Png => self.allow_png,
+            Kind::Xlsx => self.allow_xlsx,
+        }
+    }
+
+    /// Validasi ringan (ukuran, ekstensi, MIME, magic bytes) tanpa decode.
+    /// Dipakai pemanggil yang perlu memeriksa input sebelum proses mahal.
+    pub fn check(&self, bytes: &[u8], filename: &str, mime: &str) -> Result<(), UploadError> {
+        self.resolve(bytes, filename, mime).map(|_| ())
+    }
+
+    fn resolve(&self, bytes: &[u8], filename: &str, mime: &str) -> Result<Kind, UploadError> {
+        // 1. Size
+        if bytes.is_empty() {
+            return Err(UploadError::Empty);
+        }
+        if bytes.len() > self.max_size {
+            return Err(UploadError::TooLarge(self.max_size));
+        }
+
+        // 2. Extension (only the extension of the client name is ever used)
+        let ext = Path::new(filename)
+            .extension()
+            .and_then(|e| e.to_str())
+            .map(|e| e.to_ascii_lowercase())
+            .ok_or(UploadError::NoExtension)?;
+        let kind = Kind::from_extension(&ext).ok_or(UploadError::UnsupportedType)?;
+        if !self.allows(kind) {
+            return Err(UploadError::UnsupportedType);
+        }
+
+        // 3. MIME: client-supplied and advisory, but if present it must match exactly
+        let mime_norm = mime
+            .split(';')
+            .next()
+            .unwrap_or("")
+            .trim()
+            .to_ascii_lowercase();
+        if !mime_norm.is_empty() && !kind.allowed_mimes().contains(&mime_norm.as_str()) {
+            return Err(UploadError::MimeMismatch);
+        }
+
+        // 4. Magic bytes (cheap pre-check)
+        if !kind.magic_ok(bytes) {
+            return Err(UploadError::InvalidContent);
+        }
+
+        Ok(kind)
+    }
+}
+
 // ── Public API ────────────────────────────────────────────────────────────────
-/// Validates, sanitizes and stores an uploaded JPEG/PNG/XLSX.
-/// Returns the stored (random UUID) file name.
+/// Validates, sanitizes and stores an uploaded JPEG/PNG/XLSX using the default
+/// policy. Returns the stored (random UUID) file name.
 pub async fn process_upload(
     bytes: Bytes,
     filename: String,
     mime: String,
 ) -> Result<String, UploadError> {
-    // 1. Size
-    if bytes.is_empty() {
-        return Err(UploadError::Empty);
-    }
-    if bytes.len() > MAX_FILE_SIZE {
-        return Err(UploadError::TooLarge(MAX_FILE_SIZE));
-    }
+    process_upload_with(bytes, filename, mime, &UploadPolicy::default()).await
+}
 
-    // 2. Extension (only the extension of the client name is ever used)
-    let ext = Path::new(&filename)
-        .extension()
-        .and_then(|e| e.to_str())
-        .map(|e| e.to_ascii_lowercase())
-        .ok_or(UploadError::NoExtension)?;
-    let kind = Kind::from_extension(&ext).ok_or(UploadError::UnsupportedType)?;
+/// Seperti [`process_upload`], tetapi memakai batasan/tipe file dari `policy`.
+pub async fn process_upload_with(
+    bytes: Bytes,
+    filename: String,
+    mime: String,
+    policy: &UploadPolicy,
+) -> Result<String, UploadError> {
+    let kind = policy.resolve(&bytes, &filename, &mime)?;
 
-    // 3. MIME: client-supplied and advisory, but if present it must match exactly
-    let mime_norm = mime
-        .split(';')
-        .next()
-        .unwrap_or("")
-        .trim()
-        .to_ascii_lowercase();
-    if !mime_norm.is_empty() && !kind.allowed_mimes().contains(&mime_norm.as_str()) {
-        return Err(UploadError::MimeMismatch);
-    }
-
-    // 4. Magic bytes (cheap pre-check)
-    if !kind.magic_ok(&bytes) {
-        return Err(UploadError::InvalidContent);
-    }
-
-    // 5. Deep validation / sanitising on a blocking thread
+    // Deep validation / sanitising on a blocking thread
     let (final_bytes, out_ext) = tokio::task::spawn_blocking(move || match kind {
         Kind::Jpeg | Kind::Png => process_raster(&bytes, kind),
         Kind::Xlsx => validate_xlsx(&bytes).map(|_| (bytes.to_vec(), kind.out_extension())),
@@ -358,8 +435,9 @@ pub async fn process_upload(
 
 /// Kompatibilitas: pembungkus `process_upload` dengan error berupa `String`.
 ///
-/// Dipertahankan agar pemanggil lama (produk, QRIS, spoofing) tidak perlu
-/// diubah; validasi dan penyimpanan tetap memakai `process_upload`.
+/// Dipertahankan agar pemanggil lama (mis. spoofing) tidak perlu diubah;
+/// validasi dan penyimpanan tetap memakai `process_upload`. Fitur yang butuh
+/// batas khusus (produk, QRIS) sebaiknya memakai [`process_upload_with`].
 pub async fn process_image(
     image_bytes: Bytes,
     filename: String,
@@ -379,6 +457,32 @@ async fn write_file(path: &Path, data: &[u8]) -> std::io::Result<()> {
     f.write_all(data).await?;
     f.flush().await?;
     f.sync_all().await
+}
+
+/// Hapus file hasil upload berdasarkan URL publik `/uploads/<nama>`.
+///
+/// Nama file divalidasi agar tidak bisa dipakai untuk path traversal. Bila URL
+/// bukan berasal dari helper upload (mis. URL eksternal), file tidak disentuh.
+pub async fn remove_local_upload(image_url: Option<&str>) {
+    const UPLOAD_URL_PREFIX: &str = "/uploads/";
+
+    let Some(filename) = image_url.and_then(|url| url.strip_prefix(UPLOAD_URL_PREFIX)) else {
+        return;
+    };
+
+    if filename.is_empty()
+        || filename.contains('/')
+        || filename.contains('\\')
+        || filename.contains("..")
+    {
+        tracing::warn!(filename, "Skip removing suspicious upload path");
+        return;
+    }
+
+    let path = upload_dir().join(filename);
+    if let Err(error) = tokio::fs::remove_file(&path).await {
+        tracing::warn!(path = %path.display(), %error, "Gagal menghapus file upload lama");
+    }
 }
 
 // ── Images ────────────────────────────────────────────────────────────────────
@@ -492,4 +596,42 @@ fn validate_xlsx(bytes: &[u8]) -> Result<(), UploadError> {
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const PNG_HEADER: &[u8] = &[0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00];
+
+    #[test]
+    fn image_policy_accepts_png() {
+        let policy = UploadPolicy::image(1024);
+        assert!(policy.check(PNG_HEADER, "gambar.png", "image/png").is_ok());
+    }
+
+    #[test]
+    fn image_policy_rejects_spreadsheet() {
+        let policy = UploadPolicy::image(1024);
+        let result = policy.check(
+            b"PK\x03\x04",
+            "data.xlsx",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        );
+        assert!(matches!(result, Err(UploadError::UnsupportedType)));
+    }
+
+    #[test]
+    fn image_policy_uses_custom_size_limit() {
+        let policy = UploadPolicy::image(4);
+        let result = policy.check(PNG_HEADER, "gambar.png", "image/png");
+        assert!(matches!(result, Err(UploadError::TooLarge(4))));
+    }
+
+    #[test]
+    fn image_policy_rejects_mismatched_mime() {
+        let policy = UploadPolicy::image(1024);
+        let result = policy.check(PNG_HEADER, "gambar.png", "image/jpeg");
+        assert!(matches!(result, Err(UploadError::MimeMismatch)));
+    }
 }

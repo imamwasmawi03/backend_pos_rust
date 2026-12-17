@@ -29,7 +29,7 @@ pub fn employee_routes() -> Router<AppState> {
         }));
 
     // Data karyawan dibaca juga oleh CASHIER (mis. memilih karyawan pada
-    // presensi/tugas harian), sedangkan perubahan data tetap OWNER & MANAGER.
+    // presensi), sedangkan perubahan data tetap OWNER & MANAGER.
     let mut router = Router::new()
         // GET /api/web/employee
         .route(

@@ -201,6 +201,10 @@ impl TestContext {
         let owner_token = mint_access_token(&secret, owner_id, &email, "OWNER");
         let super_token = mint_access_token(&secret, owner_id, &email, "SUPER_ADMIN");
 
+        // Akun uji harus berlangganan agar fitur bisnis bisa diuji.
+        // Tagihan dibuat PENDING, lalu dikonfirmasi SUPER_ADMIN.
+        subscribe_first_plan(&client, &base_url, &api_key, &owner_token, &super_token).await;
+
         Self {
             client,
             base_url,
@@ -375,6 +379,98 @@ async fn call_success(
     value
 }
 
+/// Aktifkan langganan pertama untuk token owner uji.
+///
+/// `POST /subscribe` hanya membuat tagihan `PENDING`; SUPER_ADMIN lalu
+/// mengonfirmasi pembayaran agar masa aktif berjalan.
+async fn subscribe_first_plan(
+    client: &Client,
+    base_url: &str,
+    api_key: &str,
+    token: &str,
+    super_token: &str,
+) {
+    let plans_response = client
+        .get(format!("{base_url}/subscribe/plans"))
+        .header("x-api-key", api_key)
+        .header(AUTHORIZATION, format!("Bearer {token}"))
+        .send()
+        .await
+        .expect("gagal mengambil paket langganan uji");
+    let plans = parse_json(&plans_response.text().await.unwrap_or_default());
+    let plan_id = plans["data"]
+        .as_array()
+        .and_then(|items| items.first())
+        .and_then(|item| item["id"].as_str())
+        .expect("paket langganan uji tersedia")
+        .to_string();
+
+    let response = client
+        .post(format!("{base_url}/subscribe"))
+        .header("x-api-key", api_key)
+        .header(AUTHORIZATION, format!("Bearer {token}"))
+        .json(&json!({
+            "plan_id": plan_id,
+            "billing_cycle": "bulanan",
+            "payment_method": "QRIS"
+        }))
+        .send()
+        .await
+        .expect("gagal membuat tagihan langganan uji");
+    let status = response.status();
+    let text = response.text().await.unwrap_or_default();
+    assert!(
+        status.is_success(),
+        "pembuatan tagihan langganan uji gagal ({status}): {text}"
+    );
+
+    let created = parse_json(&text);
+    assert_eq!(
+        created["data"]["invoice"]["payment_status"],
+        json!("PENDING"),
+        "tagihan langganan baru harus PENDING: {created}"
+    );
+
+    let invoice_id = created["data"]["invoice"]["id"]
+        .as_i64()
+        .expect("id tagihan langganan uji");
+
+    let confirm = client
+        .patch(format!(
+            "{base_url}/super-admin/subscriptions/{invoice_id}/confirm"
+        ))
+        .header("x-api-key", api_key)
+        .header(AUTHORIZATION, format!("Bearer {super_token}"))
+        .send()
+        .await
+        .expect("gagal mengonfirmasi langganan uji");
+    let status = confirm.status();
+    let text = confirm.text().await.unwrap_or_default();
+    assert!(
+        status.is_success(),
+        "konfirmasi langganan uji gagal ({status}): {text}"
+    );
+}
+
+/// Konfirmasi tagihan dari respons `POST /subscribe` memakai token SUPER_ADMIN.
+async fn confirm_subscription_payment(
+    ctx: &TestContext,
+    super_token: &str,
+    created: &Value,
+) -> Value {
+    let id = created["data"]["invoice"]["id"]
+        .as_i64()
+        .expect("id tagihan langganan baru");
+    call_success(
+        ctx,
+        Some(super_token),
+        "PATCH",
+        &format!("/super-admin/subscriptions/{id}/confirm"),
+        None,
+    )
+    .await
+}
+
 // ==================== JSON HELPERS ====================
 
 /// Ambil `id` dari beberapa bentuk respons umum:
@@ -451,12 +547,6 @@ fn guarded_endpoints(ctx: &TestContext) -> Vec<(&'static str, String, Option<Val
         ("POST", "/attendance/check-out".into(), empty()),
         ("PUT", "/attendance/999999".into(), empty()),
         ("DELETE", "/attendance/999999".into(), None),
-        // Daily Task
-        ("GET", "/daily-task".into(), None),
-        ("POST", "/daily-task".into(), empty()),
-        ("PATCH", "/daily-task/999999/status".into(), empty()),
-        ("PUT", "/daily-task/999999".into(), empty()),
-        ("DELETE", "/daily-task/999999".into(), None),
         // Complaint
         ("GET", "/complaints".into(), None),
         ("POST", "/complaints".into(), empty()),
@@ -647,6 +737,7 @@ fn guarded_endpoints(ctx: &TestContext) -> Vec<(&'static str, String, Option<Val
         // Subscription
         ("GET", "/subscribe/plans".into(), None),
         ("GET", "/subscribe".into(), None),
+        ("GET", "/subscribe/features".into(), None),
         ("POST", "/subscribe".into(), empty()),
         // WhatsApp
         ("GET", "/whatsapp/sessions".into(), None),
@@ -748,6 +839,21 @@ fn super_admin_endpoints(_ctx: &TestContext) -> Vec<(&'static str, String, Optio
         ("POST", "/admin/subscription-plans".into(), empty()),
         ("PUT", "/admin/subscription-plans/999999".into(), empty()),
         ("DELETE", "/admin/subscription-plans/999999".into(), None),
+        // Feature catalog & plan feature mapping
+        ("GET", "/admin/features".into(), None),
+        ("POST", "/admin/features".into(), empty()),
+        ("PUT", "/admin/features/999999".into(), empty()),
+        ("DELETE", "/admin/features/999999".into(), None),
+        (
+            "GET",
+            "/admin/subscription-plans/999999/features".into(),
+            None,
+        ),
+        (
+            "PUT",
+            "/admin/subscription-plans/999999/features".into(),
+            empty(),
+        ),
     ]
 }
 
@@ -1560,10 +1666,10 @@ async fn supplier_customer_flow() {
     }
 }
 
-// ==================== TEST: EMPLOYEE + ATTENDANCE + DAILY TASK ====================
+// ==================== TEST: EMPLOYEE + ATTENDANCE ====================
 
 #[tokio::test]
-async fn employee_attendance_task_flow() {
+async fn employee_attendance_flow() {
     let ctx = ctx().await;
     let token = ctx.owner_token.as_str();
     let suffix = unique_suffix();
@@ -1698,53 +1804,8 @@ async fn employee_attendance_task_flow() {
         );
     }
 
-    // Daily task.
-    let task = call_success(
-        ctx,
-        Some(token),
-        "POST",
-        "/daily-task",
-        Some(json!({
-            "store_id": ctx.store_id,
-            "employee_id": employee_id,
-            "title": format!("Tugas {suffix}"),
-            "description": "Bersihkan area kasir",
-            "task_date": today(),
-            "status": "PENDING"
-        })),
-    )
-    .await;
-    let task_id = extract_id(&task, "task").expect("task id");
-
-    call_success(ctx, Some(token), "GET", "/daily-task", None).await;
-
-    call_success(
-        ctx,
-        Some(token),
-        "PATCH",
-        &format!("/daily-task/{task_id}/status"),
-        Some(json!({ "status": "DONE" })),
-    )
-    .await;
-
-    call_success(
-        ctx,
-        Some(token),
-        "PUT",
-        &format!("/daily-task/{task_id}"),
-        Some(json!({
-            "employee_id": employee_id,
-            "title": format!("Tugas {suffix} Updated"),
-            "description": "Bersihkan area kasir dan rak",
-            "task_date": today(),
-            "status": "IN_PROGRESS"
-        })),
-    )
-    .await;
-
     // Bersihkan anak-anak employee sebelum employee dihapus.
     for path in [
-        format!("/daily-task/{task_id}"),
         format!("/attendance/{attendance_id}"),
         format!("/employee/{employee_id}"),
     ] {
@@ -2790,6 +2851,336 @@ async fn super_admin_plan_crud_flow() {
     );
 }
 
+// ==================== TEST: AKTIVASI FITUR (LANGGANAN) ====================
+
+#[tokio::test]
+async fn feature_activation_flow() {
+    let ctx = ctx().await;
+    let super_token = ctx.super_token.as_str();
+    let suffix = unique_suffix();
+
+    // Owner khusus agar status langganan test ini tidak terpengaruh test lain.
+    let owner_email = format!("test.feature.{suffix}@example.com");
+    let (status, body) = request_public(
+        ctx,
+        "POST",
+        "/auth/register",
+        Some(json!({
+            "full_name": format!("Feature Owner {suffix}"),
+            "email": owner_email,
+            "password": TEST_PASSWORD,
+            "name_store": format!("Feature Store {suffix}"),
+            "addres_store": "Jl. Fitur No. 1",
+            "number_store": "081234567891",
+            "logo_store": Value::Null,
+        })),
+    )
+    .await;
+    assert_status_in(
+        "POST",
+        "/auth/register",
+        status,
+        &body,
+        &[StatusCode::CREATED],
+    );
+    let owner_id = body["data"]["user"]["id"].as_i64().expect("owner id") as i32;
+    let owner_token = mint_access_token(&jwt_secret(), owner_id, &owner_email, "OWNER");
+    let owner_token = owner_token.as_str();
+
+    // 1. Buat fitur baru.
+    let feature_code = format!("feat_{suffix}");
+    let created = call_success(
+        ctx,
+        Some(super_token),
+        "POST",
+        "/admin/features",
+        Some(json!({
+            "code": feature_code,
+            "name": format!("Fitur {suffix}"),
+            "description": "Fitur pengujian aktivasi",
+            "category": "testing",
+            "icon": "flask",
+            "sort_order": 5,
+            "is_active": true
+        })),
+    )
+    .await;
+    let feature_id = extract_id(&created, "data").expect("feature id");
+
+    // Kode duplikat -> 409.
+    let (status, body) = call(
+        ctx,
+        Some(super_token),
+        "POST",
+        "/admin/features",
+        Some(json!({ "code": feature_code, "name": "Duplikat" })),
+    )
+    .await;
+    assert_status_in(
+        "POST",
+        "/admin/features",
+        status,
+        &body,
+        &[StatusCode::CONFLICT],
+    );
+
+    // Payload tidak valid -> 400.
+    let (status, body) = call(
+        ctx,
+        Some(super_token),
+        "POST",
+        "/admin/features",
+        Some(json!({ "code": "x", "name": "" })),
+    )
+    .await;
+    assert_status_in(
+        "POST",
+        "/admin/features",
+        status,
+        &body,
+        &[StatusCode::BAD_REQUEST],
+    );
+
+    // 2. Buat paket langganan.
+    let plan_code = format!("featplan_{suffix}");
+    let plan = call_success(
+        ctx,
+        Some(super_token),
+        "POST",
+        "/admin/subscription-plans",
+        Some(json!({
+            "code": plan_code,
+            "name": format!("Plan Fitur {suffix}"),
+            "description": "Paket pengujian aktivasi fitur",
+            "monthly": 10_000,
+            "yearly_discount_percent": 0,
+            "features": [],
+            "max_stores": 1,
+            "max_employees": 1,
+            "popular": false,
+            "sort_order": 50,
+            "is_active": true
+        })),
+    )
+    .await;
+    let plan_id = extract_id(&plan, "data").expect("plan id");
+
+    // 3. Pasang fitur ke paket.
+    let assigned = call_success(
+        ctx,
+        Some(super_token),
+        "PUT",
+        &format!("/admin/subscription-plans/{plan_id}/features"),
+        Some(json!({
+            "features": [
+                { "feature_id": feature_id, "is_enabled": true, "limit_value": 3, "sort_order": 0 }
+            ]
+        })),
+    )
+    .await;
+    assert!(
+        assigned["data"]["features"]
+            .as_array()
+            .map(|items| items.iter().any(|f| f["code"] == feature_code))
+            .unwrap_or(false),
+        "fitur tidak terpasang pada paket: {assigned}"
+    );
+
+    // Fitur tidak dikenal -> 404.
+    let (status, body) = call(
+        ctx,
+        Some(super_token),
+        "PUT",
+        &format!("/admin/subscription-plans/{plan_id}/features"),
+        Some(json!({ "features": [{ "feature_id": 999999 }] })),
+    )
+    .await;
+    assert_status_in(
+        "PUT",
+        "/admin/subscription-plans/{id}/features",
+        status,
+        &body,
+        &[StatusCode::NOT_FOUND],
+    );
+
+    // 4. Owner berlangganan paket tersebut (tagihan PENDING), lalu SUPER_ADMIN
+    // mengonfirmasi pembayaran agar paket aktif.
+    let created = call_success(
+        ctx,
+        Some(owner_token),
+        "POST",
+        "/subscribe",
+        Some(json!({
+            "plan_id": plan_code,
+            "billing_cycle": "bulanan",
+            "payment_method": "QRIS"
+        })),
+    )
+    .await;
+    assert_eq!(
+        created["data"]["invoice"]["payment_status"],
+        json!("PENDING")
+    );
+    confirm_subscription_payment(ctx, super_token, &created).await;
+
+    // 5. Fitur aktif mengikuti paket.
+    let active = call_success(ctx, Some(owner_token), "GET", "/subscribe/features", None).await;
+    let features = active["data"]["features"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default();
+    let active_feature = features
+        .iter()
+        .find(|f| f["code"] == feature_code)
+        .unwrap_or_else(|| panic!("fitur tidak aktif setelah berlangganan: {active}"));
+    assert_eq!(active_feature["limit_value"].as_i64(), Some(3));
+
+    // 6. Perbarui fitur.
+    call_success(
+        ctx,
+        Some(super_token),
+        "PUT",
+        &format!("/admin/features/{feature_id}"),
+        Some(json!({
+            "name": format!("Fitur {suffix} Updated"),
+            "description": "Fitur pengujian (updated)",
+            "category": "testing",
+            "icon": "flask",
+            "sort_order": 6,
+            "is_active": true
+        })),
+    )
+    .await;
+
+    // 7. Nonaktifkan fitur -> hilang dari fitur aktif.
+    let (status, body) = call(
+        ctx,
+        Some(super_token),
+        "DELETE",
+        &format!("/admin/features/{feature_id}"),
+        None,
+    )
+    .await;
+    assert_status_in(
+        "DELETE",
+        "/admin/features/{id}",
+        status,
+        &body,
+        &[StatusCode::OK, StatusCode::NO_CONTENT],
+    );
+
+    let active = call_success(ctx, Some(owner_token), "GET", "/subscribe/features", None).await;
+    let still_active = active["data"]["features"]
+        .as_array()
+        .map(|items| items.iter().any(|f| f["code"] == feature_code))
+        .unwrap_or(false);
+    assert!(!still_active, "fitur nonaktif masih muncul: {active}");
+
+    // 8. Bersihkan paket uji.
+    let _ = call(
+        ctx,
+        Some(super_token),
+        "DELETE",
+        &format!("/admin/subscription-plans/{plan_id}"),
+        None,
+    )
+    .await;
+}
+
+// ==================== TEST: OWNER TANPA LANGGANAN DIBLOKIR ====================
+
+#[tokio::test]
+async fn unsubscribed_owner_blocked_flow() {
+    let ctx = ctx().await;
+    let suffix = unique_suffix();
+
+    // Registrasi owner baru tanpa mengaktifkan langganan.
+    let email = format!("test.unsubscribed.{suffix}@example.com");
+    let (status, body) = request_public(
+        ctx,
+        "POST",
+        "/auth/register",
+        Some(json!({
+            "full_name": format!("Unsubscribed Owner {suffix}"),
+            "email": email,
+            "password": TEST_PASSWORD,
+            "name_store": format!("Unsubscribed Store {suffix}"),
+            "addres_store": "Jl. Tanpa Langganan No. 1",
+            "number_store": "081234567892",
+            "logo_store": Value::Null,
+        })),
+    )
+    .await;
+    assert_status_in(
+        "POST",
+        "/auth/register",
+        status,
+        &body,
+        &[StatusCode::CREATED],
+    );
+    let owner_id = body["data"]["user"]["id"].as_i64().expect("owner id") as i32;
+    let token = mint_access_token(&jwt_secret(), owner_id, &email, "OWNER");
+    let token = token.as_str();
+
+    // Mode read-only: owner tanpa langganan tetap bisa melihat data (GET),
+    // tetapi perubahan data tetap diblokir.
+    let (status, body) = call(ctx, Some(token), "GET", "/store", None).await;
+    assert_status_in("GET", "/store", status, &body, &[StatusCode::OK]);
+    assert!(
+        body["data"].is_array(),
+        "owner tanpa langganan tetap bisa melihat daftar toko: {body}"
+    );
+
+    let (status, body) = call(ctx, Some(token), "POST", "/store", Some(json!({}))).await;
+    assert_status_in("POST", "/store", status, &body, &[StatusCode::FORBIDDEN]);
+    assert_eq!(body["status"].as_str(), Some("error"));
+    assert_eq!(
+        body["error_code"].as_i64(),
+        Some(44),
+        "perubahan data harus diblokir dengan kode langganan: {body}"
+    );
+
+    // Endpoint langganan tetap dapat diakses.
+    let plans = call_success(ctx, Some(token), "GET", "/subscribe/plans", None).await;
+    let plan_id = plans["data"]
+        .as_array()
+        .and_then(|items| items.first())
+        .and_then(|item| item["id"].as_str())
+        .expect("paket langganan tersedia")
+        .to_string();
+
+    let features = call_success(ctx, Some(token), "GET", "/subscribe/features", None).await;
+    assert!(
+        features["data"]["features"]
+            .as_array()
+            .map(|items| items.is_empty())
+            .unwrap_or(false),
+        "owner tanpa langganan seharusnya belum punya fitur aktif: {features}"
+    );
+
+    // Setelah tagihan dibuat & pembayaran dikonfirmasi, fitur bisnis aktif.
+    let created = call_success(
+        ctx,
+        Some(token),
+        "POST",
+        "/subscribe",
+        Some(json!({
+            "plan_id": plan_id,
+            "billing_cycle": "bulanan",
+            "payment_method": "QRIS"
+        })),
+    )
+    .await;
+    assert_eq!(
+        created["data"]["invoice"]["payment_status"],
+        json!("PENDING")
+    );
+    confirm_subscription_payment(ctx, ctx.super_token.as_str(), &created).await;
+
+    let stores = call_success(ctx, Some(token), "GET", "/store", None).await;
+    assert!(stores["data"].is_array(), "daftar toko: {stores}");
+}
+
 // ==================== TEST: CHANGE PASSWORD (VALIDASI) ====================
 
 #[tokio::test]
@@ -3121,6 +3512,14 @@ async fn whatsapp_integration_flow() {
     let other = parse_json(&text);
     let other_owner_id = other["data"]["user"]["id"].as_i64().expect("owner id") as i32;
     let other_token = mint_access_token(&jwt_secret(), other_owner_id, &other_email, "OWNER");
+    subscribe_first_plan(
+        &ctx.client,
+        &ctx.base_url,
+        &ctx.api_key,
+        &other_token,
+        &ctx.super_token,
+    )
+    .await;
 
     let other_list = call_success(ctx, Some(&other_token), "GET", "/whatsapp/sessions", None).await;
     let other_ids: Vec<i64> = other_list["data"]
@@ -3546,6 +3945,14 @@ async fn whatsapp_messaging_flow() {
     let other = parse_json(&text);
     let other_owner_id = other["data"]["user"]["id"].as_i64().expect("owner id") as i32;
     let other_token = mint_access_token(&jwt_secret(), other_owner_id, &other_email, "OWNER");
+    subscribe_first_plan(
+        &ctx.client,
+        &ctx.base_url,
+        &ctx.api_key,
+        &other_token,
+        &ctx.super_token,
+    )
+    .await;
 
     let (status, body) = call(
         ctx,
@@ -4508,4 +4915,225 @@ async fn debt_checkout_flow() {
         Some(15_000.0),
         "DP kasbon harus tercatat sebagai penjualan tunai: {active_session}"
     );
+}
+
+// ==================== SUBSCRIPTION QRIS (MODAL PEMBAYARAN) ====================
+
+/// SUPER_ADMIN mengunggah QRIS statis platform, lalu owner melihat QR dinamis
+/// dengan nominal sesuai paket + siklus pada modal pembayaran `/subscribe`.
+#[tokio::test]
+async fn subscription_qris_flow() {
+    let ctx = ctx().await;
+    let admin = ctx.super_token.as_str();
+    let owner = ctx.owner_token.as_str();
+
+    // Paket aktif pertama dipakai sebagai acuan nominal.
+    let plans = call_success(ctx, Some(admin), "GET", "/subscribe/plans", None).await;
+    let plan = plans["data"]
+        .as_array()
+        .and_then(|items| items.first())
+        .cloned()
+        .expect("paket langganan uji tersedia");
+    let plan_id = plan["id"].as_str().expect("plan id").to_string();
+    let monthly = plan["monthly"].as_i64().expect("harga bulanan");
+    let discount = plan["yearly_discount_percent"].as_i64().unwrap_or(0);
+
+    // Owner tidak boleh mengelola QRIS platform.
+    let (status, body) = call(ctx, Some(owner), "GET", "/admin/subscription-qris", None).await;
+    assert_eq!(
+        status,
+        StatusCode::FORBIDDEN,
+        "Owner tidak boleh mengelola QRIS langganan: {}",
+        preview(&body.to_string(), 1_200)
+    );
+
+    // SUPER_ADMIN mengunggah gambar QRIS statis platform.
+    let form = multipart::Form::new().part(
+        "image",
+        multipart::Part::bytes(static_qris_png())
+            .file_name("qris-platform.png")
+            .mime_str("image/png")
+            .expect("mime"),
+    );
+    let (status, uploaded) =
+        call_multipart(ctx, admin, "POST", "/admin/subscription-qris", form).await;
+    assert_eq!(
+        status,
+        StatusCode::OK,
+        "Unggah QRIS langganan gagal: {}",
+        preview(&uploaded.to_string(), 2_000)
+    );
+    let image_url = uploaded["data"]["image_url"]
+        .as_str()
+        .expect("image_url QRIS platform harus terisi");
+    assert!(
+        image_url.starts_with("/uploads/"),
+        "image_url QRIS platform harus path publik: {uploaded}"
+    );
+    assert_eq!(uploaded["data"]["merchant_name"], json!("Toko Uji QRIS"));
+    assert_eq!(uploaded["data"]["is_active"], json!(true));
+
+    // Owner melihat QR dinamis bulanan dengan nominal = harga + PPN 11%.
+    let monthly_path = format!("/subscribe/qris?plan_id={plan_id}&billing_cycle=bulanan");
+    let monthly_qris = call_success(ctx, Some(owner), "GET", &monthly_path, None).await;
+    let expected_monthly = monthly + ((monthly as f64) * 0.11).round() as i64;
+    assert_eq!(
+        monthly_qris["data"]["total_amount"],
+        json!(expected_monthly),
+        "Nominal QRIS bulanan harus sesuai tagihan: {monthly_qris}"
+    );
+    assert_eq!(monthly_qris["data"]["billing_cycle"], json!("bulanan"));
+    assert_eq!(monthly_qris["data"]["payment_method"], json!("QRIS"));
+    assert_eq!(
+        monthly_qris["data"]["merchant_name"],
+        json!("Toko Uji QRIS")
+    );
+    assert!(
+        monthly_qris["data"]["image_base64"]
+            .as_str()
+            .is_some_and(|value| !value.is_empty()),
+        "QRIS dinamis harus berisi gambar base64: {monthly_qris}"
+    );
+
+    // Nominal tahunan mengikuti diskon paket.
+    let yearly_path = format!("/subscribe/qris?plan_id={plan_id}&billing_cycle=tahunan");
+    let yearly_qris = call_success(ctx, Some(owner), "GET", &yearly_path, None).await;
+    let yearly_base = ((monthly * 12) as f64 * (1.0 - discount as f64 / 100.0)).round() as i64;
+    let expected_yearly = yearly_base + (yearly_base as f64 * 0.11).round() as i64;
+    assert_eq!(
+        yearly_qris["data"]["total_amount"],
+        json!(expected_yearly),
+        "Nominal QRIS tahunan harus sesuai tagihan: {yearly_qris}"
+    );
+
+    // Tagihan baru tetap PENDING (belum lunas) sampai admin mengonfirmasi.
+    let (status, created) = call(
+        ctx,
+        Some(owner),
+        "POST",
+        "/subscribe",
+        Some(json!({
+            "plan_id": plan_id,
+            "billing_cycle": "bulanan",
+            "payment_method": "QRIS"
+        })),
+    )
+    .await;
+    assert_eq!(
+        status,
+        StatusCode::CREATED,
+        "Pembuatan tagihan langganan gagal: {}",
+        preview(&created.to_string(), 1_500)
+    );
+    assert_eq!(
+        created["data"]["invoice"]["payment_status"],
+        json!("PENDING")
+    );
+    assert_eq!(
+        created["data"]["invoice"]["total_amount"],
+        json!(expected_monthly),
+        "Nominal tagihan harus sama dengan nominal QR: {created}"
+    );
+
+    // Klik bayar berulang memakai tagihan pending yang sama (tidak menumpuk).
+    let (_, created_again) = call(
+        ctx,
+        Some(owner),
+        "POST",
+        "/subscribe",
+        Some(json!({
+            "plan_id": plan_id,
+            "billing_cycle": "bulanan",
+            "payment_method": "QRIS"
+        })),
+    )
+    .await;
+    assert_eq!(
+        created_again["data"]["invoice"]["id"], created["data"]["invoice"]["id"],
+        "Tagihan pending yang sama harus dipakai ulang: {created_again}"
+    );
+
+    // SUPER_ADMIN mengonfirmasi pembayaran -> tagihan lunas & paket aktif.
+    let confirmed = confirm_subscription_payment(ctx, admin, &created).await;
+    assert_eq!(confirmed["data"]["plan_id"], json!(plan_id));
+
+    let overview = call_success(ctx, Some(owner), "GET", "/subscribe", None).await;
+    let invoice_id = created["data"]["invoice"]["id"]
+        .as_i64()
+        .expect("invoice id");
+    assert!(
+        overview["data"]["invoices"]
+            .as_array()
+            .is_some_and(|items| items.iter().any(|invoice| {
+                invoice["id"].as_i64() == Some(invoice_id)
+                    && invoice["payment_status"] == json!("PAID")
+            })),
+        "Tagihan harus lunas setelah konfirmasi: {overview}"
+    );
+
+    // Pembayaran selain QRIS ditolak.
+    let (status, body) = call(
+        ctx,
+        Some(owner),
+        "POST",
+        "/subscribe",
+        Some(json!({
+            "plan_id": plan_id,
+            "billing_cycle": "bulanan",
+            "payment_method": "Transfer Bank"
+        })),
+    )
+    .await;
+    assert_eq!(
+        status,
+        StatusCode::BAD_REQUEST,
+        "Metode selain QRIS harus ditolak: {}",
+        preview(&body.to_string(), 1_200)
+    );
+
+    // Bersihkan QRIS platform agar state test tetap bersih.
+    let (status, body) = call(ctx, Some(admin), "DELETE", "/admin/subscription-qris", None).await;
+    assert_eq!(
+        status,
+        StatusCode::OK,
+        "Hapus QRIS langganan gagal: {}",
+        preview(&body.to_string(), 1_200)
+    );
+}
+
+// ==================== TEST: SEED METODE PEMBAYARAN ====================
+
+#[tokio::test]
+async fn payment_method_seed_flow() {
+    let ctx = ctx().await;
+    let path = format!(
+        "/payment-method?store_id={}&page_size=100&only_active=true",
+        ctx.store_id
+    );
+    let body = call_success(ctx, Some(ctx.owner_token.as_str()), "GET", &path, None).await;
+    let methods = body["data"]
+        .as_array()
+        .unwrap_or_else(|| panic!("data metode pembayaran bukan array: {body}"));
+
+    // Metode bawaan harus tersedia dan aktif untuk toko uji.
+    for code in [
+        "CASH",
+        "QRIS",
+        "BANK_TRANSFER",
+        "DEBIT",
+        "GOPAY",
+        "OVO",
+        "DANA",
+        "SHOPEEPAY",
+    ] {
+        let method = methods
+            .iter()
+            .find(|m| m["code"] == code)
+            .unwrap_or_else(|| panic!("metode {code} tidak ditemukan: {body}"));
+        assert_eq!(
+            method["is_active"],
+            json!("Y"),
+            "metode {code} seharusnya aktif"
+        );
+    }
 }
