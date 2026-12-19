@@ -11,7 +11,7 @@ name: Deploy Production
 #   PRODUCTION_PATH     - folder project di server (default: /opt/backend_pos_rust)
 #   PRODUCTION_URL      - URL publik aplikasi (default: https://api-casier.trixora.id)
 #   PRODUCTION_SSH_PORT - port SSH server (default: 22)
-#   APP_PORT            - port host aplikasi yang di-expose compose (default: 3030)
+#   APP_PORT            - port host aplikasi yang di-expose compose (default: 3031)
 #
 # Repository Secrets (Settings > Secrets):
 #   PRODUCTION_HOST, PRODUCTION_USER, PRODUCTION_SSH_KEY
@@ -121,7 +121,7 @@ jobs:
       - name: Run migrations (CI database)
         run: cargo run -p migration --locked -- up
 
-      # tests/test.rs butuh server hidup di :3030 + model ONNX, jadi hanya di-compile.
+      # tests/test.rs butuh server hidup di :3031 + model ONNX, jadi hanya di-compile.
       - name: Compile all test targets
         run: cargo test --workspace --locked --no-run
 
@@ -243,7 +243,7 @@ jobs:
             set -a
             . ./.env.production
             set +a
-            APP_PORT="${APP_PORT:-3030}"
+            APP_PORT="${APP_PORT:-3031}"
 
             # Default kredensial DB untuk compose (dipakai migrate saat run --rm).
             export POSTGRES_USER="${POSTGRES_USER:-trixora}"
