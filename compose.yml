@@ -5,6 +5,8 @@ services:
     image: postgres:19-alpine
     container_name: trixora_db
     restart: unless-stopped
+    env_file:
+      - .env.production
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-trixora}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trixora_pass}
@@ -32,12 +34,11 @@ services:
       retries: 12
 
   migrate:
-    build: .
-    env_file:
-      - .env.production
     image: trixora-pos-api:latest
     container_name: trixora_migrate
     restart: "no"
+    env_file:
+      - .env.production
     depends_on:
       db:
         condition: service_healthy
@@ -47,21 +48,18 @@ services:
     command: ["./migration", "up"]
 
   app:
-    build: .
     image: trixora-pos-api:latest
     container_name: trixora_app
     restart: unless-stopped
+    env_file:
+      - .env.production
     depends_on:
       db:
         condition: service_healthy
       redis:
         condition: service_healthy
-      migrate:
-        condition: service_completed_successfully
-    env_file:
-      - .env.production
     ports:
-      - "3030:3030"
+      - "${APP_PORT:-3030}:3030"
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-trixora}:${POSTGRES_PASSWORD:-trixora_pass}@db:5432/${POSTGRES_DB:-db_pos_trixora}
       DATABASE_SCHEMA: ${DATABASE_SCHEMA:-public}
