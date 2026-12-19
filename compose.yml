@@ -1,5 +1,5 @@
 name: trixora-pos
-
+ 
 services:
   db:
     image: postgres:19-alpine
