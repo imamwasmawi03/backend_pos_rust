@@ -149,7 +149,7 @@ pub fn send_verification_email(data: &VerificationEmail) -> Result<(), String> {
         .filter(|v| !v.is_empty())
         .unwrap_or_else(|| "noreply@sumopod.com".to_string());
     let frontend_url =
-        std::env::var("FRONTEND_URL").unwrap_or_else(|_| "http://localhost:5173".to_string());
+        std::env::var("FRONTEND_URL").unwrap_or_else(|_| "https://casier.trixora.id".to_string());
     let verify_link = format!(
         "{}/verify-email?token={}",
         frontend_url.trim_end_matches('/'),
