@@ -48,7 +48,7 @@ env:
   DEPLOY_PATH: ${{ vars.PRODUCTION_PATH || '/opt/backend_pos_rust' }}
   # Domain publik produksi (dipakai untuk tampilan environment & health check).
   PRODUCTION_URL: ${{ vars.PRODUCTION_URL || 'https://api-casier.trixora.id' }}
-  APP_PORT: ${{ vars.APP_PORT || '3030' }}
+  APP_PORT: ${{ vars.APP_PORT || '3031' }}
 
 jobs:
   # ---------------------------------------------------------------------------
