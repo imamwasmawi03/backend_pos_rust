@@ -8,7 +8,7 @@ routes/  ->  handlers/  ->  services/  ->  repositories/  ->  entity/ (SeaORM)
 
 Semua handler mengembalikan format JSON konsisten (`status`, `message`, `data`) dan terdokumentasi OpenAPI/Swagger di `/swagger-ui/` (`/api-docs/openapi.json`).
 
----
+--- 
 
 ## 1. Ringkasan Teknologi
 
