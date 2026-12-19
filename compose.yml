@@ -59,7 +59,7 @@ services:
       redis:
         condition: service_healthy
     ports:
-      - "${APP_PORT:-3030}:3030"
+      - "${APP_PORT:-3031}:3031"
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-trixora}:${POSTGRES_PASSWORD:-trixora_pass}@db:5432/${POSTGRES_DB:-db_pos_trixora}
       DATABASE_SCHEMA: ${DATABASE_SCHEMA:-public}
