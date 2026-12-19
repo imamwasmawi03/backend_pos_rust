@@ -58,7 +58,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let whatsapp_manager = state.whatsapp.get().cloned();
     let app = routes::app::build_app(state);
 
-    let addr = SocketAddr::from(([0, 0, 0, 0], 3030));
+    let addr = SocketAddr::from(([0, 0, 0, 0], 3031));
     let listener = tokio::net::TcpListener::bind(addr).await?;
     let port = listener.local_addr()?.port();
     println!("🚀 Server running on http://localhost:{port}  (Swagger: http://localhost:{port}/swagger-ui/)");
