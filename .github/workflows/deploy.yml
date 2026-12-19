@@ -1,0 +1,320 @@
+name: Deploy Production
+
+# CI/CD backend_pos_rust (Trixora POS API):
+#   1. quality : cargo fmt / clippy / build / migrasi + unit test (PostgreSQL + Redis)
+#   2. image   : build & push image ke GitHub Container Registry (GHCR)
+#   3. deploy  : SSH ke server produksi -> pull image -> migrate -> restart app -> health check
+#
+# Repository Variables (Settings > Variables):
+#   PRODUCTION_PATH     - folder project di server (default: /var/www/api-app.trixora.id/trixora_backend)
+#   PRODUCTION_URL      - URL publik API, mis. https://api-app.trixora.id (opsional; jika kosong,
+#                         verifikasi domain publik dilewati dan hanya health check lokal yang dijalankan)
+#   PRODUCTION_SSH_PORT - port SSH server (default: 22)
+#   APP_PORT            - port host aplikasi yang di-expose compose (default: 3030)
+#
+# Repository Secrets (Settings > Secrets):
+#   PRODUCTION_HOST, PRODUCTION_USER, PRODUCTION_SSH_KEY
+#   GHCR_USERNAME, GHCR_TOKEN (opsional; dibutuhkan bila package GHCR private)
+#
+# Prasyarat di server produksi (folder PRODUCTION_PATH):
+#   - compose.yml (service db, redis, migrate, app)
+#   - .env.production berisi POSTGRES_USER/POSTGRES_PASSWORD/POSTGRES_DB, JWT_SECRET, dll.
+#   - public/models/w600k_r50.onnx (174 MB, tidak ikut git) beserta model ONNX lain;
+#     file ini di-mount read-only ke container karena `load_models()` wajib memuatnya.
+#   - Docker Engine + Docker Compose v2
+#
+# Catatan: compose.yml memakai image `trixora-pos-api:latest`; workflow ini
+# menarik image GHCR lalu me-retag-nya ke nama tersebut sebelum deploy.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+  # Folder project di server produksi (berisi compose.yml + .env.production).
+  DEPLOY_PATH: ${{ vars.PRODUCTION_PATH || '/var/www/api-app.trixora.id/trixora_backend' }}
+  # Domain publik produksi. Boleh dikosongkan bila belum ada reverse proxy.
+  PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+  APP_PORT: ${{ vars.APP_PORT || '3030' }}
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. CI: format, lint, build, migrasi, dan test
+  # ---------------------------------------------------------------------------
+  quality:
+    name: CI - Quality & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:19-alpine
+        env:
+          POSTGRES_USER: trixora
+          POSTGRES_PASSWORD: trixora_ci_password
+          POSTGRES_DB: db_pos_trixora
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U trixora -d db_pos_trixora"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgres://trixora:trixora_ci_password@127.0.0.1:5432/db_pos_trixora
+      DATABASE_SCHEMA: public
+      REDIS_URL: redis://127.0.0.1:6379
+      JWT_SECRET: ci-secret-0123456789abcdef0123456789abcdef
+      PUBLIC_API_KEY: f40e750a-ac71-44a0-a475-4875bda31c9d
+      API_KEY: ci-api-key-0123456789abcdef
+      APP_ENV: test
+      COOKIE_SECURE: "false"
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
+      # Matikan integrasi WhatsApp agar CI tidak membuka SQLite/sesi WhatsApp.
+      WHATSAPP_ENABLED: "false"
+      WHATSAPP_AUTOSTART: "false"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target"
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      # Catatan: saat ini clippy masih menghasilkan warning lama (dead_code,
+      # unused dependency, dll). Jangan pakai `-D warnings` sampai backlog
+      # warning tersebut dibersihkan, agar pipeline tidak merah.
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets
+
+      - name: Build workspace
+        run: cargo build --workspace --locked
+
+      - name: Run migrations (CI database)
+        run: cargo run -p migration --locked -- up
+
+      # tests/test.rs adalah integration test yang membutuhkan server hidup di
+      # :3030 + model ONNX (tidak ikut ter-commit). Di CI hanya di-compile,
+      # sedangkan unit test lib/bin dijalankan.
+      - name: Compile all test targets
+        run: cargo test --workspace --locked --no-run
+
+      - name: Run unit tests
+        run: cargo test --workspace --locked --lib --bins
+
+  # ---------------------------------------------------------------------------
+  # 2. Build & push Docker image ke GHCR
+  # ---------------------------------------------------------------------------
+  build-image:
+    name: Build & Push Image
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      image: ${{ steps.meta.outputs.tags }}
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=sha,format=long,prefix=sha-
+            type=ref,event=branch
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ---------------------------------------------------------------------------
+  # 3. Deploy ke server produksi via SSH
+  # ---------------------------------------------------------------------------
+  deploy:
+    name: Deploy Production
+    needs: [quality, build-image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: production
+      url: ${{ env.PRODUCTION_URL }}
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1
+        env:
+          IMAGE_DIGEST: ${{ needs.build-image.outputs.digest }}
+          REGISTRY_TOKEN: ${{ secrets.GHCR_TOKEN }}
+          REGISTRY_USER: ${{ secrets.GHCR_USERNAME }}
+          ACTOR: ${{ github.actor }}
+          PUBLIC_URL: ${{ env.PRODUCTION_URL }}
+        with:
+          host: ${{ secrets.PRODUCTION_HOST }}
+          username: ${{ secrets.PRODUCTION_USER }}
+          key: ${{ secrets.PRODUCTION_SSH_KEY }}
+          port: ${{ vars.PRODUCTION_SSH_PORT || 22 }}
+          command_timeout: 20m
+          envs: IMAGE_DIGEST,REGISTRY_TOKEN,REGISTRY_USER,ACTOR,DEPLOY_PATH,REGISTRY,IMAGE_NAME,PUBLIC_URL,APP_PORT
+          script: |
+            set -eu
+            cd "$DEPLOY_PATH"
+
+            COMPOSE_FILE="compose.yml"
+            if [ ! -f "$COMPOSE_FILE" ]; then
+              echo "File $COMPOSE_FILE tidak ditemukan di $DEPLOY_PATH" >&2
+              exit 1
+            fi
+            if [ ! -f .env.production ]; then
+              echo "File .env.production tidak ditemukan di $DEPLOY_PATH" >&2
+              exit 1
+            fi
+
+            # w600k_r50.onnx (~174 MB) tidak ikut git/image CI, sehingga
+            # di-mount read-only dari host. Tanpa file ini load_models() gagal
+            # dan container app tidak bisa start.
+            MODELS_DIR="$DEPLOY_PATH/public/models"
+            for model in silent_face.onnx w600k_r50.onnx det_10g.onnx AntiSpoofing_bin_1.5_128.onnx; do
+              if [ ! -f "$MODELS_DIR/$model" ]; then
+                echo "Model $MODELS_DIR/$model tidak ditemukan." >&2
+                echo "Letakkan seluruh model ONNX di $MODELS_DIR sebelum deploy." >&2
+                exit 1
+              fi
+            done
+            cat > .compose.models.yml <<'YAML'
+            services:
+              app:
+                volumes:
+                  - ./public/models:/app/public/models:ro
+            YAML
+            COMPOSE_FILES="-f $COMPOSE_FILE -f .compose.models.yml"
+
+            IMAGE="${REGISTRY}/${IMAGE_NAME}"
+            if [ -n "${IMAGE_DIGEST:-}" ]; then
+              IMAGE="${IMAGE}@${IMAGE_DIGEST}"
+            fi
+
+            # Muat .env.production agar kredensial DB sama dengan docker compose.
+            set -a
+            . ./.env.production
+            set +a
+            APP_PORT="${APP_PORT:-3030}"
+
+            # Default kredensial DB untuk compose (dipakai migrate saat run --rm).
+            export POSTGRES_USER="${POSTGRES_USER:-trixora}"
+            export POSTGRES_PASSWORD="${POSTGRES_PASSWORD:?POSTGRES_PASSWORD kosong di .env.production}"
+            export POSTGRES_DB="${POSTGRES_DB:-db_pos_trixora}"
+            export APP_PORT
+
+            echo "==> Pastikan database & redis berjalan"
+            docker compose $COMPOSE_FILES up -d db redis
+
+            if [ -n "${REGISTRY_TOKEN:-}" ]; then
+              echo "==> Login ke registry"
+              echo "$REGISTRY_TOKEN" | docker login "$REGISTRY" -u "${REGISTRY_USER:-$ACTOR}" --password-stdin
+            fi
+
+            echo "==> Pull image: $IMAGE"
+            docker pull "$IMAGE"
+
+            # compose.yml memakai image lokal `trixora-pos-api:latest`; samakan
+            # tag tersebut dengan image yang baru ditarik agar `compose up`
+            # memakai image hasil build CI (bukan build ulang di server).
+            docker tag "$IMAGE" trixora-pos-api:latest
+
+            echo "==> Jalankan migrasi database"
+            docker rm -f trixora_migrate >/dev/null 2>&1 || true
+            docker compose $COMPOSE_FILES run --rm migrate
+
+            echo "==> Deploy aplikasi"
+            docker compose $COMPOSE_FILES up -d --no-deps --remove-orphans app
+
+            echo "==> Menunggu health check lokal"
+            HEALTH_URL="http://127.0.0.1:${APP_PORT}/api-docs/openapi.json"
+            ok=0
+            for i in $(seq 1 40); do
+              if curl -fsS --max-time 5 "$HEALTH_URL" | grep -q '"openapi"'; then
+                ok=1
+                break
+              fi
+              sleep 3
+            done
+
+            if [ "$ok" -ne 1 ]; then
+              echo "Health check lokal gagal, menampilkan log terakhir:" >&2
+              docker compose $COMPOSE_FILES logs --tail=100 app >&2
+              exit 1
+            fi
+            echo "Health check lokal OK ($HEALTH_URL)"
+
+            if [ -n "${PUBLIC_URL:-}" ]; then
+              PUBLIC_HEALTH_URL="${PUBLIC_URL%/}/api-docs/openapi.json"
+              echo "==> Verifikasi domain publik: $PUBLIC_HEALTH_URL"
+              public_ok=0
+              for i in $(seq 1 10); do
+                if curl -fsS --max-time 5 "$PUBLIC_HEALTH_URL" | grep -q '"openapi"'; then
+                  public_ok=1
+                  break
+                fi
+                sleep 3
+              done
+              if [ "$public_ok" -ne 1 ]; then
+                echo "Health check publik gagal: $PUBLIC_HEALTH_URL (cek DNS/reverse proxy TLS)" >&2
+                exit 1
+              fi
+              echo "Health check publik OK"
+            else
+              echo "PRODUCTION_URL kosong; verifikasi domain publik dilewati."
+            fi
+
+            docker image prune -f >/dev/null 2>&1 || true

@@ -6,8 +6,11 @@
 **/*.rs.bk
 
 # Cargo lock
-# Hapus komentar jika ini library
-Cargo.lock
+# Ini aplikasi binary: Cargo.lock WAJIB di-commit agar build reproducible.
+# (Aktifkan baris di bawah hanya jika repo ini dijadikan library.)
+# Cargo.lock
+
+*.txt
 
 # Environment files
 .env
