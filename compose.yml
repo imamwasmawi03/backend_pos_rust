@@ -67,7 +67,7 @@ services:
       DATABASE_BACKUP_DIR: /app/storage/backups/database
       APP_ENV: ${APP_ENV:-production}
     volumes:
-      - uploads:/app/public/uploads
+      - ./public/uploads:/app/public/uploads
       - logs:/app/src/storage
       - backups:/app/storage
 
