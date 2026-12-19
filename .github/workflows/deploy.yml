@@ -1,26 +1,26 @@
 name: Deploy Production
 
 # CI/CD backend_pos_rust (Trixora POS API):
-#   1. quality : cargo fmt / clippy / build / migrasi + unit test (PostgreSQL + Redis)
-#   2. image   : build & push image ke GitHub Container Registry (GHCR)
-#   3. deploy  : SSH ke server produksi -> pull image -> migrate -> restart app -> health check
+#   1. quality  : cargo fmt / clippy / build / migrasi + unit test (PostgreSQL + Redis)
+#   2. image    : build & push image ke GitHub Container Registry (GHCR)
+#   3. deploy   : SSH ke server produksi -> pull image -> migrate -> restart app -> health check
+#
+# Domain produksi: https://api-casier.trixora.id
 #
 # Repository Variables (Settings > Variables):
-#   PRODUCTION_PATH     - folder project di server (default: /var/www/api-app.trixora.id/trixora_backend)
-#   PRODUCTION_URL      - URL publik API, mis. https://api-app.trixora.id (opsional; jika kosong,
-#                         verifikasi domain publik dilewati dan hanya health check lokal yang dijalankan)
+#   PRODUCTION_PATH     - folder project di server (default: /opt/backend_pos_rust)
+#   PRODUCTION_URL      - URL publik aplikasi (default: https://api-casier.trixora.id)
 #   PRODUCTION_SSH_PORT - port SSH server (default: 22)
 #   APP_PORT            - port host aplikasi yang di-expose compose (default: 3030)
 #
 # Repository Secrets (Settings > Secrets):
 #   PRODUCTION_HOST, PRODUCTION_USER, PRODUCTION_SSH_KEY
-#   GHCR_USERNAME, GHCR_TOKEN (opsional; dibutuhkan bila package GHCR private)
+#   GHCR_USERNAME, GHCR_TOKEN (opsional; dibutuhkan bila server harus login ke GHCR)
 #
-# Prasyarat di server produksi (folder PRODUCTION_PATH):
+# Prasyarat di server produksi (folder /opt/backend_pos_rust):
 #   - compose.yml (service db, redis, migrate, app)
 #   - .env.production berisi POSTGRES_USER/POSTGRES_PASSWORD/POSTGRES_DB, JWT_SECRET, dll.
-#   - public/models/w600k_r50.onnx (174 MB, tidak ikut git) beserta model ONNX lain;
-#     file ini di-mount read-only ke container karena `load_models()` wajib memuatnya.
+#   - public/models/*.onnx (tidak ikut git), di-mount read-only ke container
 #   - Docker Engine + Docker Compose v2
 #
 # Catatan: compose.yml memakai image `trixora-pos-api:latest`; workflow ini
@@ -44,10 +44,10 @@ env:
   RUST_BACKTRACE: 1
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
-  # Folder project di server produksi (berisi compose.yml + .env.production).
-  DEPLOY_PATH: ${{ vars.PRODUCTION_PATH || '/var/www/api-app.trixora.id/trixora_backend' }}
-  # Domain publik produksi. Boleh dikosongkan bila belum ada reverse proxy.
-  PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+  # Direktori project di server produksi (berisi compose.yml + .env.production).
+  DEPLOY_PATH: ${{ vars.PRODUCTION_PATH || '/opt/backend_pos_rust' }}
+  # Domain publik produksi (dipakai untuk tampilan environment & health check).
+  PRODUCTION_URL: ${{ vars.PRODUCTION_URL || 'https://api-casier.trixora.id' }}
   APP_PORT: ${{ vars.APP_PORT || '3030' }}
 
 jobs:
@@ -91,7 +91,6 @@ jobs:
       APP_ENV: test
       COOKIE_SECURE: "false"
       CORS_ALLOWED_ORIGINS: http://localhost:5173
-      # Matikan integrasi WhatsApp agar CI tidak membuka SQLite/sesi WhatsApp.
       WHATSAPP_ENABLED: "false"
       WHATSAPP_AUTOSTART: "false"
     steps:
@@ -111,9 +110,8 @@ jobs:
       - name: Check formatting
         run: cargo fmt --all -- --check
 
-      # Catatan: saat ini clippy masih menghasilkan warning lama (dead_code,
-      # unused dependency, dll). Jangan pakai `-D warnings` sampai backlog
-      # warning tersebut dibersihkan, agar pipeline tidak merah.
+      # Belum pakai `-D warnings` karena masih ada backlog warning lama
+      # (dead_code, unused dependency). Aktifkan seperti di RAG setelah bersih.
       - name: Clippy
         run: cargo clippy --workspace --all-targets
 
@@ -123,9 +121,7 @@ jobs:
       - name: Run migrations (CI database)
         run: cargo run -p migration --locked -- up
 
-      # tests/test.rs adalah integration test yang membutuhkan server hidup di
-      # :3030 + model ONNX (tidak ikut ter-commit). Di CI hanya di-compile,
-      # sedangkan unit test lib/bin dijalankan.
+      # tests/test.rs butuh server hidup di :3030 + model ONNX, jadi hanya di-compile.
       - name: Compile all test targets
         run: cargo test --workspace --locked --no-run
 
@@ -182,17 +178,14 @@ jobs:
   # ---------------------------------------------------------------------------
   # 3. Deploy ke server produksi via SSH
   # ---------------------------------------------------------------------------
-  
   deploy:
     name: Deploy Production
     needs: [quality, build-image]
     runs-on: ubuntu-latest
     timeout-minutes: 25
-
     environment:
       name: production
-      url: ${{ vars.PRODUCTION_URL }}
-
+      url: ${{ env.PRODUCTION_URL }}
     steps:
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1
@@ -201,183 +194,114 @@ jobs:
           REGISTRY_TOKEN: ${{ secrets.GHCR_TOKEN }}
           REGISTRY_USER: ${{ secrets.GHCR_USERNAME }}
           ACTOR: ${{ github.actor }}
-          PUBLIC_URL: ${{ vars.PRODUCTION_URL }}
-          DEPLOY_PATH: ${{ vars.PRODUCTION_PATH || '/var/www/api-app.trixora.id/trixora_backend' }}
-          REGISTRY: ghcr.io
-          IMAGE_NAME: ${{ github.repository }}
-          APP_PORT: ${{ vars.APP_PORT || '3030' }}
-
+          PUBLIC_URL: ${{ env.PRODUCTION_URL }}
         with:
           host: ${{ secrets.PRODUCTION_HOST }}
           username: ${{ secrets.PRODUCTION_USER }}
           key: ${{ secrets.PRODUCTION_SSH_KEY }}
-          port: ${{ vars.PRODUCTION_SSH_PORT || '22' }}
-          timeout: 30s
+          port: ${{ vars.PRODUCTION_SSH_PORT || 22 }}
           command_timeout: 20m
-
-          envs: IMAGE_DIGEST,REGISTRY_TOKEN,REGISTRY_USER,ACTOR,PUBLIC_URL,DEPLOY_PATH,REGISTRY,IMAGE_NAME,APP_PORT
-
+          envs: IMAGE_DIGEST,REGISTRY_TOKEN,REGISTRY_USER,ACTOR,DEPLOY_PATH,REGISTRY,IMAGE_NAME,PUBLIC_URL,APP_PORT
           script: |
-            set -eu
-
-            echo "=================================="
-            echo "TRIXORA POS API DEPLOYMENT"
-            echo "=================================="
-
-            echo "User: $(whoami)"
-            echo "Server: $(hostname)"
-
+            set -euo pipefail
             cd "$DEPLOY_PATH"
 
-            echo "Project: $DEPLOY_PATH"
-
-            if [ ! -f compose.yml ]; then
-              echo "ERROR: compose.yml tidak ditemukan"
+            COMPOSE_FILE="compose.yml"
+            if [ ! -f "$COMPOSE_FILE" ]; then
+              echo "File $COMPOSE_FILE tidak ditemukan di $DEPLOY_PATH" >&2
               exit 1
             fi
-
             if [ ! -f .env.production ]; then
-              echo "ERROR: .env.production tidak ditemukan"
+              echo "File .env.production tidak ditemukan di $DEPLOY_PATH" >&2
               exit 1
             fi
 
-            # Validasi model ONNX
+            # Validasi model ONNX (tidak ikut git, wajib ada di server)
             MODELS_DIR="$DEPLOY_PATH/public/models"
-
-            for model in \
-              silent_face.onnx \
-              w600k_r50.onnx \
-              det_10g.onnx \
-              AntiSpoofing_bin_1.5_128.onnx
-            do
+            for model in silent_face.onnx w600k_r50.onnx det_10g.onnx AntiSpoofing_bin_1.5_128.onnx; do
               if [ ! -f "$MODELS_DIR/$model" ]; then
-                echo "ERROR: Model tidak ditemukan: $model"
+                echo "Model tidak ditemukan: $MODELS_DIR/$model" >&2
                 exit 1
               fi
             done
 
-            # Mount model ONNX
+            # Mount model ONNX read-only ke container app
             cat > .compose.models.yml <<'YAML'
             services:
               app:
                 volumes:
                   - ./public/models:/app/public/models:ro
             YAML
+            COMPOSE="docker compose -f $COMPOSE_FILE -f .compose.models.yml"
 
-            COMPOSE_FILES="-f compose.yml -f .compose.models.yml"
-
-            # Load environment
-            set -a
-            . ./.env.production
-            set +a
-
-            APP_PORT="${APP_PORT:-3030}"
-
-            export POSTGRES_USER="${POSTGRES_USER:-trixora}"
-            export POSTGRES_PASSWORD="${POSTGRES_PASSWORD:?POSTGRES_PASSWORD kosong}"
-            export POSTGRES_DB="${POSTGRES_DB:-db_pos_trixora}"
-            export APP_PORT
-
-            # Tentukan image
             IMAGE="${REGISTRY}/${IMAGE_NAME}"
-
             if [ -n "${IMAGE_DIGEST:-}" ]; then
               IMAGE="${IMAGE}@${IMAGE_DIGEST}"
             fi
 
-            echo "==> Image: $IMAGE"
+            # Muat .env.production agar kredensial DB & APP_PORT sama dengan docker compose.
+            set -a
+            . ./.env.production
+            set +a
+            APP_PORT="${APP_PORT:-3030}"
 
-            # Login GHCR jika private
+            # Default kredensial DB untuk compose (dipakai migrate saat run --rm).
+            export POSTGRES_USER="${POSTGRES_USER:-trixora}"
+            export POSTGRES_PASSWORD="${POSTGRES_PASSWORD:?POSTGRES_PASSWORD kosong di .env.production}"
+            export POSTGRES_DB="${POSTGRES_DB:-db_pos_trixora}"
+            export APP_PORT
+
+            echo "==> Pastikan database & Redis berjalan"
+            $COMPOSE up -d db redis
+
             if [ -n "${REGISTRY_TOKEN:-}" ]; then
-              echo "==> Login GHCR"
-
-              echo "$REGISTRY_TOKEN" | docker login "$REGISTRY" \
-                -u "${REGISTRY_USER:-$ACTOR}" \
-                --password-stdin
+              echo "==> Login ke registry"
+              echo "$REGISTRY_TOKEN" | docker login "$REGISTRY" -u "${REGISTRY_USER:-$ACTOR}" --password-stdin
             fi
 
-            echo "==> Starting database and Redis"
-
-            docker compose $COMPOSE_FILES up -d db redis
-
-            echo "==> Pulling Docker image"
-
+            echo "==> Pull image: $IMAGE"
             docker pull "$IMAGE"
-
             docker tag "$IMAGE" trixora-pos-api:latest
 
-            echo "==> Running database migration"
-
+            echo "==> Jalankan migrasi database"
             docker rm -f trixora_migrate >/dev/null 2>&1 || true
+            $COMPOSE run --rm migrate
 
-            docker compose $COMPOSE_FILES run --rm migrate
+            echo "==> Deploy aplikasi"
+            $COMPOSE up -d --no-deps --remove-orphans app
 
-            echo "==> Restarting application"
-
-            docker compose $COMPOSE_FILES up \
-              -d \
-              --no-deps \
-              --remove-orphans \
-              app
-
-            echo "==> Local health check"
-
+            echo "==> Menunggu health check"
             HEALTH_URL="http://127.0.0.1:${APP_PORT}/api-docs/openapi.json"
-
-            OK=0
-
+            PUBLIC_HEALTH_URL="${PUBLIC_URL%/}/api-docs/openapi.json"
+            ok=0
             for i in $(seq 1 40); do
               if curl -fsS --max-time 5 "$HEALTH_URL" | grep -q '"openapi"'; then
-                OK=1
+                ok=1
                 break
               fi
-
               sleep 3
             done
 
-            if [ "$OK" -ne 1 ]; then
-              echo "ERROR: Local health check failed"
-
-              docker compose $COMPOSE_FILES logs --tail=100 app
-
+            if [ "$ok" -ne 1 ]; then
+              echo "Health check lokal gagal, menampilkan log terakhir:" >&2
+              $COMPOSE logs --tail=100 app >&2
               exit 1
             fi
+            echo "Health check lokal OK ($HEALTH_URL)"
 
-            echo "Local health check OK"
-
-            # Public health check
-            if [ -n "${PUBLIC_URL:-}" ]; then
-
-              PUBLIC_HEALTH_URL="${PUBLIC_URL%/}/api-docs/openapi.json"
-
-              echo "==> Public health check"
-
-              PUBLIC_OK=0
-
-              for i in $(seq 1 10); do
-                if curl -fsS --max-time 5 "$PUBLIC_HEALTH_URL" | grep -q '"openapi"'; then
-                  PUBLIC_OK=1
-                  break
-                fi
-
-                sleep 3
-              done
-
-              if [ "$PUBLIC_OK" -ne 1 ]; then
-                echo "ERROR: Public health check failed"
-                exit 1
+            echo "==> Verifikasi domain publik: $PUBLIC_HEALTH_URL"
+            public_ok=0
+            for i in $(seq 1 10); do
+              if curl -fsS --max-time 5 "$PUBLIC_HEALTH_URL" | grep -q '"openapi"'; then
+                public_ok=1
+                break
               fi
-
-              echo "Public health check OK"
-
-            else
-              echo "Public URL kosong, dilewati."
+              sleep 3
+            done
+            if [ "$public_ok" -ne 1 ]; then
+              echo "Health check publik gagal: $PUBLIC_HEALTH_URL (cek DNS/reverse proxy TLS)" >&2
+              exit 1
             fi
+            echo "Health check publik OK"
 
-            # Cleanup
             docker image prune -f >/dev/null 2>&1 || true
-
-            echo "=================================="
-            echo "DEPLOYMENT SUCCESS"
-            echo "=================================="
-
