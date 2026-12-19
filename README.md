@@ -2,7 +2,7 @@
 
 Backend API Point of Sale (POS) multi-tenant berbasis **Rust (Axum 0.8 + SeaORM 2 + PostgreSQL)**, dengan arsitektur berlapis:
 
-```
+``` 
 routes/  ->  handlers/  ->  services/  ->  repositories/  ->  entity/ (SeaORM)
 ```
 
