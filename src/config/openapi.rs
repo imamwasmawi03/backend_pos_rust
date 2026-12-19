@@ -39,8 +39,7 @@ use crate::dtos::{
             store management, shift management, and scheduling system."
     ),
     servers(
-        (url = "http://localhost:3030", description = "Local server"),
-        (url = "https://api-app.trixora.id", description = "Production server")
+        (url = "https://api-casier.trixora.id", description = "Production server")
     ),
     paths(
         // REGISTER
